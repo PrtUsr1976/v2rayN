@@ -15,6 +15,17 @@ switch ($Action) {
         if (-not $Read.Count) { throw 'Explicit source/document files are required.' }
         return (WorkflowPlan $Read @('file|'+(ProjectPath (SessionTempPath 'scratch/packages'))) @($Context+(ProjectPath 'ps_scripts/Project-Git.ps1')+(ProjectPath 'ps_scripts/Git-Common.ps1')+(ProjectPath 'ps_scripts/Package-Project.ps1')))
     }
+    'UpstreamUpgrade' {
+        $Dependencies = @($Context+(ProjectPath 'ps_scripts/Project-UpstreamUpgrade.ps1')+(ProjectPath 'ps_scripts/Project-Git.ps1')+(ProjectPath 'ps_scripts/Git-Common.ps1'))
+        if ([string](Field $Request 'operation' 'Inspect') -in @('CreateBranch','Merge')) {
+            $Plan = WorkflowInfrastructurePlan 'Creates the requested v7_25_6 branch or merges the pinned upstream tag, which may replace source and infrastructure paths.'
+            $Plan.context_files = $Dependencies
+            return $Plan
+        }
+        $Read = @('git','project-sources',('file|'+(ProjectPath 'working_data/upstream/v2rayN')),('file|'+(ProjectPath 'working_data/xkeen2_1_conf')))
+        if ([string](Field $Request 'operation' 'Inspect') -eq 'Fetch') { return (WorkflowPlan $Read @('git') $Dependencies) }
+        return (WorkflowPlan $Read @() $Dependencies)
+    }
     'SyncMaster' {
         if (Field $Request 'fetch_only' $false) { return (WorkflowPlan @() @('git') @($Context+(ProjectPath 'ps_scripts/Project-Git.ps1'))) }
         return (WorkflowInfrastructurePlan 'Switches repository branches and can replace the installed runner and path policies.')

@@ -21,6 +21,7 @@ switch ($Action) {
     'GithubInspect' { & (Join-Path $PSScriptRoot 'Inspect-GithubRepository.ps1') -Request $Request; break }
     'GitPreflight' { & (Join-Path $PSScriptRoot 'Git-PreCommitCheck.ps1') -Request $Request; break }
     'GitIdentity' { . (Join-Path $PSScriptRoot 'Project-Git.ps1'); AssertProjectGitIdentity; break }
+    'UpstreamUpgrade' { & (Join-Path $PSScriptRoot 'Project-UpstreamUpgrade.ps1') -Request $Request; break }
     'SyncMaster' { . (Join-Path $PSScriptRoot 'Project-Git.ps1'); InvokeProjectSyncMaster $Request; break }
     'TestServiceLib' { . (Join-Path $PSScriptRoot 'Project-V2RayN.ps1'); InvokeV2RayNTests $Request; break }
     'BuildReplacements' { . (Join-Path $PSScriptRoot 'Project-V2RayN.ps1'); InvokeV2RayNBuild $Request; break }

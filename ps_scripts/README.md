@@ -39,6 +39,7 @@
 | GithubInspect | Ограниченные операции просмотра GitHub. |
 | GitPreflight | Проверка отслеживаемых файлов и индекса без коммита; допускает объявленный GlobalHotKeys. |
 | GitIdentity | Проверка действующих автора и коммиттера без раскрытия личного адреса. |
+| UpstreamUpgrade | Ограниченный перенос тега 7.25.6 в v7_25_6: Inspect/CreateBranch/Fetch/Merge/Diff и проверка структуры предоставленных JSON XKeen (InspectRouter). |
 | SyncMaster | Fetch master; с fetch_only=false переключает ветку и выполняет pull --ff-only. |
 | TestServiceLib | Тесты ServiceLib, configuration=Release/Debug, no_restore=false по умолчанию. |
 | BuildReplacements | Сборка Release и пакет в working_data/v2rayn/replacement_bins; skip_build требует совпадения источников и сохранённой квитанции сборки. |

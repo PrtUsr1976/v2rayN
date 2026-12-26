@@ -14,7 +14,7 @@
   "profiles": {},
   "git": {
     "remote": "origin",
-    "branch": "subs-modify",
+    "branch": "v7_25_6",
     "url": "https://github.com/PrtUsr1976/v2rayN.git"
   },
   "v2rayn": {
