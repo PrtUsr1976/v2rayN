@@ -271,8 +271,8 @@
       "encoding": "Utf8",
       "eol": "CRLF",
       "source_copy": false,
-      "bytes": 7767,
-      "sha256": "B033897E34848B774DF5617C717AC2BF79047C2DDDABB34266AF7123A2C97714"
+      "bytes": 7890,
+      "sha256": "2D69A9A2EB21F356FD61E0DC381FC7D94E3E31968CFF7635F86AB661B9852CAB"
     },
     {
       "path": "project_items/README.md",
@@ -295,16 +295,16 @@
       "encoding": "Utf8",
       "eol": "CRLF",
       "source_copy": false,
-      "bytes": 6556,
-      "sha256": "468E50047A4AA6BDDFDD2E3695874FDFBA8D3DA8C141AB6252E0884955998899"
+      "bytes": 7371,
+      "sha256": "73A9681594DCA4B0ECA7F86EC5623AC4F2ECAB1455B31B5C427D852F1F7C1FD1"
     },
     {
       "path": "project_items/v2rayn/docs/HISTORY.md",
       "encoding": "Utf8",
       "eol": "CRLF",
       "source_copy": false,
-      "bytes": 6347,
-      "sha256": "E6D52199E25918F71CFF81802F6E0070B41755126CBE621C8094A3EBD44B0256"
+      "bytes": 7577,
+      "sha256": "9C24DD438ACE897F6E2842EBF128585BE186FE9B19B1E15611A0828BB879490D"
     },
     {
       "path": "project_items/v2rayn/docs/IMPLEMENTATION_PLAN.md",
@@ -438,8 +438,8 @@
       "path": "project_rules/PROJECT.md",
       "encoding": "Utf8",
       "eol": "CRLF",
-      "bytes": 5229,
-      "sha256": "3A1742AD75F83589C13C3ACF18938A500A69F93BB733511F35F5E835430D8412"
+      "bytes": 5316,
+      "sha256": "B2BC1F621DD33232CD08A880A35B79CDCA28B22C9FB40E3A187789E380DD2F1C"
     },
     {
       "path": "SCRIPTS_RULES.md",
