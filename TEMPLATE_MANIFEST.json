@@ -295,16 +295,16 @@
       "encoding": "Utf8",
       "eol": "CRLF",
       "source_copy": false,
-      "bytes": 2987,
-      "sha256": "7A8B58965A49E8BC8C45F53A522F64EB382A40AD30A01517E07FEC7946E5408B"
+      "bytes": 3419,
+      "sha256": "BE2B4EC4336F4EC98E9B496030C3387F0E95495C7E8A94B1375544FFA27C4646"
     },
     {
       "path": "project_items/v2rayn/docs/HISTORY.md",
       "encoding": "Utf8",
       "eol": "CRLF",
       "source_copy": false,
-      "bytes": 4540,
-      "sha256": "B768AD2ED79C338A2F069632281EEF7D278A92FDB396F91D24097384F30212EA"
+      "bytes": 4603,
+      "sha256": "0272E916D187BF1898AD5D3E22BFDA53E9A8B6396B2F10941CB4B3647B35AFD4"
     },
     {
       "path": "project_items/v2rayn/docs/IMPLEMENTATION_PLAN.md",
@@ -312,7 +312,7 @@
       "eol": "CRLF",
       "source_copy": false,
       "bytes": 2234,
-      "sha256": "F23755C602EA57BA4A2A429AD44A4A9A218A003FFED62D2B26788CAD797893B2"
+      "sha256": "2A791776F094E0C187838EB4D013ED227EE8588FE4054A304C387BC27340CA43"
     },
     {
       "path": "project_items/v2rayn/task/REQUIREMENTS.md",
@@ -359,8 +359,8 @@
       "encoding": "Utf8",
       "eol": "CRLF",
       "source_copy": false,
-      "bytes": 7509,
-      "sha256": "DAE65F1D2B9EEB7BD413AE24281CB494FC2D5A69604187137D6F5412099A8B04"
+      "bytes": 7924,
+      "sha256": "425927BA0D44D3D8341EB4DA802A04FB1963F8B3D5DB689480B382D82C3F2372"
     },
     {
       "path": "project_rules/EXTERNAL_TOOLS.md",
@@ -415,8 +415,8 @@
       "encoding": "Utf8",
       "eol": "CRLF",
       "source_copy": false,
-      "bytes": 11339,
-      "sha256": "1528D01A630C62E368045A307006E4A49F7F18E0212AA3F14ADD08B790CA301B"
+      "bytes": 11900,
+      "sha256": "83B7AE66F65E1E374BB0D034E5BE723DD830F13FC8ADAAFDD59A39FE3DCEB373"
     },
     {
       "path": "ps_scripts/WORKFLOW_RUNTIME.json",
@@ -494,8 +494,8 @@
       "path": "README.md",
       "encoding": "Utf8",
       "eol": "CRLF",
-      "bytes": 35547,
-      "sha256": "D2FBDFC704C0B697DF1D56707F5A381EFACBDC204CD1C6003321262441B65842"
+      "bytes": 35976,
+      "sha256": "6C8D5F0A53EF82EC764ABD6D7FC08B6CFD00578E66A2621C9D3CE0A852DB31B3"
     },
     {
       "path": "ps_scripts/Project-LockPolicy.ps1",
@@ -557,8 +557,8 @@
       "path": "project_items/v2rayn/reports/UPGRADE_7.25.6.md",
       "encoding": "Utf8",
       "eol": "CRLF",
-      "bytes": 8393,
-      "sha256": "64AAA59F0F2D12EE7FC3BE581740EFCB268DC331D2A4E84013FB6C920C1E73C3"
+      "bytes": 10478,
+      "sha256": "7E5F1BF7B45FCE02A4A1FDE70D5103EB1FE3DFAC678A41579A1541F67E68D33C"
     }
   ]
 }

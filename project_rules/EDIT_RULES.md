@@ -8,6 +8,8 @@ CODEX_THREAD_ID задаёт префикс command/result/log. Каждый з�
 
 Целевые файлы изменять только файловыми actions. EditFiles обслуживает обычные текстовые форматы; отдельное EditSourceFiles — файлы .cs/.csproj/.props/.targets/.xaml/.axaml/.resx/.slnx только внутри v2rayN/. Оба действия требуют предварительного чтения, SHA, резервного копирования и проверки результата. Встроенный EditFiles нельзя включать в project_action_overrides. Перед изменением прочитать файл и получить SHA-256 через FileHashes. Для существующего файла EditFiles и EditSourceFiles требуют expected_sha256; тексты — Base64 UTF-8 или *_path, точная замена — с expected_count. После записи отдельно ReadText и проверка изменений.
 
+Для нескольких точных замен в одном .NET-файле EditSourceFiles поддерживает ReplaceMany: один SHA исходной версии и список Base64-замен с expected_count; резерв и запись выполняются после проверки всех замен. Для вложенных замен *_path не поддерживается.
+
 Новые MD/JSON/PS — UTF-8 без BOM, CRLF. Для других форматов применять соответствующий навык. Корни, внешние папки и программы — [EXTERNAL_TOOLS.md](EXTERNAL_TOOLS.md). Не выходить через .., .git или reparse points. Удалять только точные явно выбранные файлы.
 
 Большой полный JSON готовить через EditFiles в своём temp_fldr/<chat-id>.scratch/ и передавать -WriteRequestPath. Неполный запрос не выполнять. Важные данные сохранять в project_items соответствующего компонента. working_data и temp_fldr содержат только воспроизводимый служебный кэш.

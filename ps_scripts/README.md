@@ -32,7 +32,7 @@
 | GitDiff | Diff выбранных файлов; check_whitespace=true проверяет пробелы без изменения индекса. |
 | GitInitialize | Инициализация Git по отдельному поручению. |
 | GitConnect | Подключение remote по настроенному профилю и поручению. |
-| GitSave | Коммит явных paths/message; проверяет GitHub noreply, не выполняет push. |
+| GitSave | Коммит явных paths/message; проверяет GitHub noreply, сохраняет уже индексированные удаления без повторного git add; не выполняет push. |
 | GitAmend | Замена проверенной вершины только по отдельному поручению. |
 | GitPush | Отдельная отправка текущей ветки и проверка удалённого SHA. |
 | GitCompareGithub | Сверка коммитов с GitHub. |
@@ -58,6 +58,8 @@
 После завершения отдельно прочитать result по пути из staged и проверить id/chat_id/action/request_sha256/mode/status и action_started. Реестр в `working_data/workflow_state/requests` хранит неизменяемые ID и claims. Не исполнять прежний ID повторно. Совместимый последовательный слот также поддерживается; pending/running не затирать.
 
 Для чтения использовать ReadText; перед изменением существующего файла — ReadText и FileHashes. Для .NET-текстов внутри v2rayN/ использовать EditSourceFiles, для остальных поддерживаемых форматов — EditFiles. Оба действия получают expected_sha256 и UTF-8 Base64 либо поддерживаемый *_path, для Replace также expected_count. После записи отдельно ReadText. Большие полные запросы хранить в собственном scratch и передавать через -WriteRequestPath.
+
+EditSourceFiles также поддерживает ReplaceMany: один expected_sha256 на файл и список replacements с old_text_base64/new_text_base64/expected_count. Все замены проверяются до единственной записи; вложенные *_path не принимаются. Это позволяет точечно менять большие .NET-файлы без ослабления guards.
 
 ## Действия v2rayN
 

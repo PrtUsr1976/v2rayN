@@ -198,6 +198,8 @@ Register each complete request and execute it in a separate runner invocation, u
 
 Project actions include TestServiceLib, BuildReplacements, CompareXKeenSets, FindCustomChanges and RuntimeLog. GitStatus/GitDiff inspect the repository; GitSave creates an explicitly requested commit, and GitPush publishes it separately. The former standalone scripts and their shared task JSON files have been replaced.
 
+The `replacement_bins` directory contains three replacement files. For an upgrade between versions, use a complete build/publish output with its updated dependencies.
+
 BuildReplacements writes to `working_data/v2rayn/replacement_bins`, preserving the existing sibling `../newbins`. Machine-specific tool paths and read-only roots for older local examples are configured in the ignored `toolchains.local.json`; `toolchains.example.json` documents the fields. Canonical runtime checksums and project adaptations are recorded in `ps_scripts/WORKFLOW_RUNTIME.json`.
 
 Unit tests cover TUN startup arguments/settings, subscription headers and nonstandard User-Agent values, TXT subscription import, original/JSON VLESS export, custom JSON SOCKS-port detection, and XKeen selectors, output normalization, readme formatting and ZIP contents.
@@ -354,6 +356,8 @@ pwsh -File .\ps_scripts\Invoke-CodexWorkflow.ps1 -InitializeChat
 Полный запрос с текущим CODEX_THREAD_ID и новым id отдельно регистрируется и отдельно исполняется. После завершения проверяются фактический код возврата и сохранённый result. Порядок — в [AGENTS.md](AGENTS.md), [правилах запуска](project_rules/EDIT_RULES.md) и [каталоге действий](ps_scripts/README.md).
 
 Для проекта доступны TestServiceLib, BuildReplacements, CompareXKeenSets, FindCustomChanges и RuntimeLog. Состояние и diff читаются через GitStatus/GitDiff. GitSave создаёт коммит по явному поручению, а GitPush выполняет отдельную отправку. Прежние самостоятельные скрипты и общие JSON-задания заменены именованными действиями.
+
+Набор `replacement_bins` содержит три файла замены. Для перехода между версиями используйте полный результат build/publish с обновлёнными зависимостями.
 
 BuildReplacements сохраняет пакет в `working_data/v2rayn/replacement_bins`; прежняя соседняя папка `../newbins` не затрагивается. Локальные пути программ и корни чтения старых примеров задаются в игнорируемом `toolchains.local.json`; поля показаны в `toolchains.example.json`. Канонические SHA runtime и проектные адаптации перечислены в `ps_scripts/WORKFLOW_RUNTIME.json`.
 
