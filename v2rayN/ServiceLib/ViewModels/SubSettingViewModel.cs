@@ -1,23 +1,23 @@
 namespace ServiceLib.ViewModels;
 
-public class SubSettingViewModel : MyReactiveObject
+public partial class SubSettingViewModel : MyReactiveObject
 {
     public Interaction<string, bool> ShowYesNoInteraction { get; } = new();
-    public Interaction<string, Unit> ShareSubInteraction { get; } = new();
-    public Interaction<Unit, string?> BrowseSubscriptionFileInteraction { get; } = new();
+    public Interaction<string, RxVoid> ShareSubInteraction { get; } = new();
+    public Interaction<RxVoid, string?> BrowseSubscriptionFileInteraction { get; } = new();
 
-    public IObservableCollection<SubItem> SubItems { get; } = new ObservableCollectionExtended<SubItem>();
+    public BulkObservableCollection<SubItem> SubItems { get; } = [];
 
     [Reactive]
-    public SubItem SelectedSource { get; set; }
+    public partial SubItem SelectedSource { get; set; }
 
     public IList<SubItem> SelectedSources { get; set; }
 
-    public ReactiveCommand<Unit, Unit> SubAddCmd { get; }
-    public ReactiveCommand<Unit, Unit> SubImportFromFileCmd { get; }
-    public ReactiveCommand<Unit, Unit> SubDeleteCmd { get; }
-    public ReactiveCommand<Unit, Unit> SubEditCmd { get; }
-    public ReactiveCommand<Unit, Unit> SubShareCmd { get; }
+    public ReactiveCommand<RxVoid, RxVoid> SubAddCmd { get; }
+    public ReactiveCommand<RxVoid, RxVoid> SubImportFromFileCmd { get; }
+    public ReactiveCommand<RxVoid, RxVoid> SubDeleteCmd { get; }
+    public ReactiveCommand<RxVoid, RxVoid> SubEditCmd { get; }
+    public ReactiveCommand<RxVoid, RxVoid> SubShareCmd { get; }
     public bool IsModified { get; set; }
 
     public SubSettingViewModel()
@@ -34,7 +34,7 @@ public class SubSettingViewModel : MyReactiveObject
         });
         SubImportFromFileCmd = ReactiveCommand.CreateFromTask(async () =>
         {
-            var fileName = await BrowseSubscriptionFileInteraction.Handle(Unit.Default);
+            var fileName = await BrowseSubscriptionFileInteraction.Handle(RxVoid.Default);
             await ImportFromFileAsync(fileName);
         });
         SubDeleteCmd = ReactiveCommand.CreateFromTask(async () =>
@@ -47,7 +47,7 @@ public class SubSettingViewModel : MyReactiveObject
         }, canEditRemove);
         SubShareCmd = ReactiveCommand.CreateFromTask(async () =>
         {
-            await ShareSubInteraction.Handle(SelectedSource?.Url);
+            await ShareSubInteraction.HandleSafe(SelectedSource?.Url);
         }, canEditRemove);
 
         _ = Init();
@@ -62,8 +62,7 @@ public class SubSettingViewModel : MyReactiveObject
 
     public async Task RefreshSubItems()
     {
-        SubItems.Clear();
-        SubItems.AddRange(await AppManager.Instance.SubItems());
+        SubItems.ReplaceRange(await AppManager.Instance.SubItems());
     }
 
     public async Task EditSubAsync(bool blNew)
@@ -107,7 +106,7 @@ public class SubSettingViewModel : MyReactiveObject
 
     private async Task DeleteSubAsync()
     {
-        if (await ShowYesNoInteraction.Handle(ResUI.RemoveServer) == false)
+        if (await ShowYesNoInteraction.HandleSafe(ResUI.RemoveServer) == false)
         {
             return;
         }

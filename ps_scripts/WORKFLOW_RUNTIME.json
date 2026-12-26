@@ -62,7 +62,10 @@
       "source": "assets/runtime/Git-PreCommitCheck.ps1",
       "sha256": "405CEE32C24CB5BD177A3736D219E3824B4DF746D07E3DFDA7C4CEF48148952D",
       "bytes": 1006,
-      "customized": true
+      "customized": true,
+      "installed_sha256": "EBE66ED4E3B57F333CE1869D3173E503017937924FEECD3DB6135DA39F17ADC7",
+      "installed_bytes": 1398,
+      "customization": "Allows only the existing GlobalHotKeys gitlink declared by .gitmodules."
     },
     {
       "path": "ps_scripts/Git-Diff.ps1",
@@ -81,7 +84,10 @@
       "source": "assets/runtime/Project-LockPolicy.ps1",
       "sha256": "6855BE2B62B9611D0E71CE1235D121FCDDD3358F2E29863A87A53DAD37370626",
       "bytes": 941,
-      "customized": true
+      "customized": true,
+      "installed_sha256": "94F2F6A9EA2F41F61B02920688FD64F04974C4BD41DF46D0106AA5BEEDD81A2A",
+      "installed_bytes": 8570,
+      "customization": "Trusted project actions, .NET edits, pinned upstream integration, source/build and external-root resource claims."
     },
     {
       "path": "ps_scripts/Workflow-Requests.ps1",

@@ -48,10 +48,11 @@ function InvokeV2RayNTests($Request) {
     $Settings = V2RayNSettings
     $Output = (DataPaths).component_data + '/tests/' + [string]$Request.id
     [void][IO.Directory]::CreateDirectory((ProjectPath $Output))
-    $Arguments = @('test',(ProjectPath $Settings.test_project),'-c',$Configuration,'--nologo','--results-directory',(ProjectPath $Output),'--logger','trx;LogFileName=servicelib.trx')
+    $Arguments = @('test','--project',(ProjectPath $Settings.test_project),'-c',$Configuration,'--results-directory',(ProjectPath $Output))
     $NoRestore = Field $Request 'no_restore' $false
     if ($NoRestore -isnot [bool]) { throw 'no_restore must be Boolean.' }
     if ($NoRestore) { $Arguments += '--no-restore' }
+    $Arguments += @('--','--report-trx')
     RunTool (ToolPath (LocalTools) 'dotnet') $Arguments $ProjectRoot 'servicelib-tests' @{} @(0) 900
 }
 function InvokeV2RayNBuild($Request) {

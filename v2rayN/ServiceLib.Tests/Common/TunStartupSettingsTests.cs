@@ -1,5 +1,5 @@
 using ServiceLib.Common;
-using Xunit;
+using Assert = Xunit.Assert;
 
 namespace ServiceLib.Tests.Common;
 
@@ -15,7 +15,7 @@ public sealed class TunStartupSettingsTests : IDisposable
         Directory.CreateDirectory(_testDirectory);
     }
 
-    [Fact]
+    [Test]
     public void LoadOrCreate_CreatesMissingFileWithDefaultValue()
     {
         var settings = TunStartupSettings.LoadOrCreate(_testDirectory);
@@ -25,7 +25,7 @@ public sealed class TunStartupSettingsTests : IDisposable
         Assert.Contains("TunStartObservationSeconds=20", File.ReadAllText(_settingsPath));
     }
 
-    [Fact]
+    [Test]
     public void LoadOrCreate_AddsMissingSetting()
     {
         File.WriteAllText(_settingsPath, "; existing settings" + Environment.NewLine);
@@ -36,7 +36,7 @@ public sealed class TunStartupSettingsTests : IDisposable
         Assert.Contains("TunStartObservationSeconds=20", File.ReadAllText(_settingsPath));
     }
 
-    [Fact]
+    [Test]
     public void LoadOrCreate_ReplacesValueBelowMinimum()
     {
         File.WriteAllText(_settingsPath, "TunStartObservationSeconds=6" + Environment.NewLine);
@@ -49,9 +49,9 @@ public sealed class TunStartupSettingsTests : IDisposable
             File.ReadAllText(_settingsPath));
     }
 
-    [Theory]
-    [InlineData("abc")]
-    [InlineData("301")]
+    [Test]
+    [Arguments("abc")]
+    [Arguments("301")]
     public void LoadOrCreate_ReplacesInvalidValue(string value)
     {
         File.WriteAllText(_settingsPath, $"TunStartObservationSeconds={value}{Environment.NewLine}");
@@ -64,7 +64,7 @@ public sealed class TunStartupSettingsTests : IDisposable
             File.ReadAllText(_settingsPath));
     }
 
-    [Fact]
+    [Test]
     public void LoadOrCreate_UsesValidConfiguredValue()
     {
         File.WriteAllText(_settingsPath, "TunStartObservationSeconds=45" + Environment.NewLine);

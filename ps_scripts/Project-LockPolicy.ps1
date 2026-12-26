@@ -8,6 +8,20 @@ if ($Action -in @('GitStatus','GitDiff','GitInitialize','GitConnect','GitSave','
     return $Plan
 }
 switch ($Action) {
+    'EditSourceFiles' {
+        $Write = @()
+        $Read = @()
+        foreach ($Operation in @($Request.operations)) {
+            $File = ActionFilePath $Request ([string]$Operation.path) $true
+            if ((WorkflowLockFile $File) -or (WorkflowJournalFile $File)) { throw 'Protected workflow file.' }
+            $Write += 'file|'+$File
+            foreach ($Property in $Operation.PSObject.Properties) {
+                if ($Property.Name -match '_path$' -and $Property.Value) { $Read += 'file|'+(ProjectPath ([string]$Property.Value)) }
+            }
+        }
+        if (-not $Write.Count) { throw 'Explicit file operations required.' }
+        return (WorkflowPlan $Read $Write @($Context+(ProjectPath 'ps_scripts/Project-EditFiles.ps1')))
+    }
     'PackageFiles' {
         . (Join-Path $PSScriptRoot 'Project-Git.ps1')
         AssertProjectGitPaths $Request

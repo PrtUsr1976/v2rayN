@@ -1,10 +1,10 @@
-using Xunit;
+using Assert = Xunit.Assert;
 
 namespace ServiceLib.Tests.Services;
 
 public class SubscriptionFileImportServiceTests
 {
-    [Fact]
+    [Test]
     public void ParseUsesDomainAndAddsSequentialSuffixes()
     {
         var lines = new[]
@@ -23,7 +23,7 @@ public class SubscriptionFileImportServiceTests
             item => Assert.Equal("example", item.Remarks));
     }
 
-    [Fact]
+    [Test]
     public void ParseIgnoresBlankCommentsAndInvalidUrls()
     {
         var lines = new[]
@@ -44,7 +44,7 @@ public class SubscriptionFileImportServiceTests
         Assert.Equal("https://Example.COM/sub/value", item.Url);
     }
 
-    [Fact]
+    [Test]
     public void ParseTreatsExistingNamesCaseInsensitively()
     {
         var result = SubscriptionFileImportService.Parse(

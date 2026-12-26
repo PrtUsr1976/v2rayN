@@ -105,7 +105,19 @@ public static class SubscriptionVlessExportService
         var security = streamSettings?["security"]?.ToString();
         security = string.IsNullOrWhiteSpace(security) ? "none" : security;
 
-        if (outbound["settings"]?["vnext"] is not JsonArray servers)
+        var settings = outbound["settings"] as JsonObject;
+        var servers = settings?["vnext"] as JsonArray;
+        if (servers is null && settings?["id"] is not null)
+        {
+            // New Xray outbounds store the endpoint and user directly in settings.
+            servers = new JsonArray(new JsonObject
+            {
+                ["address"] = settings["address"]?.DeepClone(),
+                ["port"] = settings["port"]?.DeepClone(),
+                ["users"] = new JsonArray(settings.DeepClone())
+            });
+        }
+        if (servers is null)
         {
             return;
         }

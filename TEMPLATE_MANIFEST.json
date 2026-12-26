@@ -271,8 +271,8 @@
       "encoding": "Utf8",
       "eol": "CRLF",
       "source_copy": false,
-      "bytes": 7564,
-      "sha256": "C6EF5588F857AA133D7740542AF134A7810DC204F0A0AE10BBE5EC4A50282E74"
+      "bytes": 7767,
+      "sha256": "B033897E34848B774DF5617C717AC2BF79047C2DDDABB34266AF7123A2C97714"
     },
     {
       "path": "project_items/README.md",
@@ -295,32 +295,32 @@
       "encoding": "Utf8",
       "eol": "CRLF",
       "source_copy": false,
-      "bytes": 3224,
-      "sha256": "D41E3A0489A3F037DF5774EFB77E7BE6040D856CC097A9BB99213DD8C7F39935"
+      "bytes": 2987,
+      "sha256": "7A8B58965A49E8BC8C45F53A522F64EB382A40AD30A01517E07FEC7946E5408B"
     },
     {
       "path": "project_items/v2rayn/docs/HISTORY.md",
       "encoding": "Utf8",
       "eol": "CRLF",
       "source_copy": false,
-      "bytes": 3430,
-      "sha256": "0EA4272180CCF03190778D0186B3DCD78F3D0C4EE07A6848032618EC43B69CE5"
+      "bytes": 4540,
+      "sha256": "B768AD2ED79C338A2F069632281EEF7D278A92FDB396F91D24097384F30212EA"
     },
     {
       "path": "project_items/v2rayn/docs/IMPLEMENTATION_PLAN.md",
       "encoding": "Utf8",
       "eol": "CRLF",
       "source_copy": false,
-      "bytes": 1526,
-      "sha256": "56A7F3CC7285B22E61774BB6FB25B1CA96909AE5C8184798256112DAFC113D60"
+      "bytes": 2234,
+      "sha256": "F23755C602EA57BA4A2A429AD44A4A9A218A003FFED62D2B26788CAD797893B2"
     },
     {
       "path": "project_items/v2rayn/task/REQUIREMENTS.md",
       "encoding": "Utf8",
       "eol": "CRLF",
       "source_copy": false,
-      "bytes": 2103,
-      "sha256": "DB86B7A8B8CEE09DB37A7C87BE67E2AE7909D4099009566B99E8790CFEC4D331"
+      "bytes": 4020,
+      "sha256": "FBD2A3288FFC1F1FAE09F7A4B22DFF940EE8673033135C7178AE6004E8C83533"
     },
     {
       "path": "project_rules/CHECKLIST.md",
@@ -359,8 +359,8 @@
       "encoding": "Utf8",
       "eol": "CRLF",
       "source_copy": false,
-      "bytes": 7002,
-      "sha256": "53C0924671C7FC88DA8D631A5A9731D2CEAF1FF4647DC8093CF1AFB17725A7AC"
+      "bytes": 7509,
+      "sha256": "DAE65F1D2B9EEB7BD413AE24281CB494FC2D5A69604187137D6F5412099A8B04"
     },
     {
       "path": "project_rules/EXTERNAL_TOOLS.md",
@@ -415,16 +415,16 @@
       "encoding": "Utf8",
       "eol": "CRLF",
       "source_copy": false,
-      "bytes": 10698,
-      "sha256": "EFB8560357B38913D2C0D217C17B0A1FDC4E4BFB345F882195E818AC93BD2CE1"
+      "bytes": 11339,
+      "sha256": "1528D01A630C62E368045A307006E4A49F7F18E0212AA3F14ADD08B790CA301B"
     },
     {
       "path": "ps_scripts/WORKFLOW_RUNTIME.json",
       "encoding": "Utf8",
       "eol": "CRLF",
       "source_copy": false,
-      "bytes": 8347,
-      "sha256": "8153840CD32CB6169804C286D134BE8FFF29DE7A49F2DDD6EBB0BEA15808B159"
+      "bytes": 8841,
+      "sha256": "B163B8E27968111CF5D73D8D4DF6CCAD96B298DA96359D072241D49E3BBA2862"
     },
     {
       "path": ".gitignore",
@@ -438,8 +438,8 @@
       "path": "project_rules/PROJECT.md",
       "encoding": "Utf8",
       "eol": "CRLF",
-      "bytes": 4578,
-      "sha256": "7C6D44CE60056568DF3E7CCA502C05E9459D337C908AA1D1C538EFDFB4F3AE72"
+      "bytes": 5229,
+      "sha256": "3A1742AD75F83589C13C3ACF18938A500A69F93BB733511F35F5E835430D8412"
     },
     {
       "path": "SCRIPTS_RULES.md",
@@ -466,43 +466,43 @@
       "path": "ps_scripts/Project-Actions.ps1",
       "encoding": "Utf8",
       "eol": "CRLF",
-      "bytes": 3726,
-      "sha256": "FD7A62DDCA8FFFBBC03C9F90FA472D0D097BFD32F572DBCB6FD9A6765389A4A8"
+      "bytes": 3785,
+      "sha256": "48C52EAD544862958324624EAF49BB2074064775B2804C846BE70259B89A8508"
     },
     {
       "path": "ps_scripts/Project-V2RayN.ps1",
       "encoding": "Utf8",
       "eol": "CRLF",
-      "bytes": 10347,
-      "sha256": "C0C631690D7412EAAEA03E9F018588E3A973621650580097BBC029094C8DB0E2"
+      "bytes": 10346,
+      "sha256": "04D1D252617E522283BA822DCE7C17E3087997F43DEB66959226887D60376844"
     },
     {
       "path": "ps_scripts/Project-Git.ps1",
       "encoding": "Utf8",
       "eol": "CRLF",
-      "bytes": 2479,
-      "sha256": "A70A632F4FAD63F2626A9116273F7150C398A1DA311E83455666B0C302A050CA"
+      "bytes": 4185,
+      "sha256": "61353729EB8E5F46562C126D7BEE994E23EE8FAFCD8310441255AE7E00091A8C"
     },
     {
       "path": "ps_scripts/Project-WorkflowValidation.ps1",
       "encoding": "Utf8",
       "eol": "CRLF",
-      "bytes": 3273,
-      "sha256": "B48E50AB5BA8A9371142505C8E63B98C667F3D021E4B4A9ADFECF5F179AD1081"
+      "bytes": 3540,
+      "sha256": "F3B4AE0D8248AF3F47DE10AEAFFB3C6D2FC19D887FB19E0A39BB7A0CE29343F4"
     },
     {
       "path": "README.md",
       "encoding": "Utf8",
       "eol": "CRLF",
-      "bytes": 34333,
-      "sha256": "F21228DCB311CCA066D06C849147C7CC3B1EF6152FEF876E09D0E1574F00DD7C"
+      "bytes": 35547,
+      "sha256": "D2FBDFC704C0B697DF1D56707F5A381EFACBDC204CD1C6003321262441B65842"
     },
     {
       "path": "ps_scripts/Project-LockPolicy.ps1",
       "encoding": "Utf8",
       "eol": "CRLF",
-      "bytes": 7797,
-      "sha256": "5112F4243ABDE670E93A24AF1B40F802BA2BAA31839F5605380F0BE35B4795FA"
+      "bytes": 8570,
+      "sha256": "94F2F6A9EA2F41F61B02920688FD64F04974C4BD41DF46D0106AA5BEEDD81A2A"
     },
     {
       "path": "project_items/v2rayn/reports/SOURCE_BASELINE.json",
@@ -545,6 +545,20 @@
       "eol": "CRLF",
       "bytes": 5794,
       "sha256": "B766738C9EEA305023173AFF341039098B0745B63374EA28AB12A22DF8DD74A7"
+    },
+    {
+      "path": "ps_scripts/Project-EditFiles.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "bytes": 4302,
+      "sha256": "CAED3C7C24B970C4C4B64C7B356FB98B11DA1FBBD230F629513D6F585D53D53F"
+    },
+    {
+      "path": "project_items/v2rayn/reports/UPGRADE_7.25.6.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "bytes": 8393,
+      "sha256": "64AAA59F0F2D12EE7FC3BE581740EFCB268DC331D2A4E84013FB6C920C1E73C3"
     }
   ]
 }

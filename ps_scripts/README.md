@@ -13,7 +13,8 @@
 | ListProjectFiles | Список проектных файлов. |
 | FindProjectFiles | Поиск путей. |
 | FindText | Поиск текста с text_masks и сводкой полноты. |
-| EditFiles | Правки с SHA-256 исходного файла и резервом. |
+| EditFiles | Правки стандартных текстовых форматов с SHA-256 и резервом. |
+| EditSourceFiles | Правки .NET-текстов только в v2rayN/: .cs/.csproj/.props/.targets/.xaml/.axaml/.resx/.slnx; SHA-256, резерв, точное число замен. |
 | ConvertTextEncoding | Явное преобразование кодировки. |
 | NormalizeLineEndings | Явная нормализация переносов строк. |
 | ScriptCheck | Разбор выбранных PS1 парсером. |
@@ -47,7 +48,7 @@
 | FindCustomChanges | Поиск собственных доработок в исходниках и истории Git. |
 | RuntimeLog | Последний guiLogs/*.txt из настроенного корня; поля runtime_root/runtime_path/last/pattern. |
 | V2RayNStatus | Пути .NET-проектов и фактическая версия SDK. |
-| WorkflowVerify | SHA канонического runtime, неизменность исходников по резервному списку и повторная инициализация. |
+| WorkflowVerify | SHA канонического runtime и повторная инициализация; по умолчанию также проверяет старый миграционный список исходников. runtime_only=true используется после намеренного обновления приложения. |
 | WorkflowRegression | Изолированная регрессия ресурсов и протокола из исходного комплекта new-project. |
 
 ## Запросы и результаты
@@ -56,11 +57,11 @@
 
 После завершения отдельно прочитать result по пути из staged и проверить id/chat_id/action/request_sha256/mode/status и action_started. Реестр в `working_data/workflow_state/requests` хранит неизменяемые ID и claims. Не исполнять прежний ID повторно. Совместимый последовательный слот также поддерживается; pending/running не затирать.
 
-Для чтения использовать ReadText; перед изменением существующего файла — ReadText и FileHashes. EditFiles получает expected_sha256 и UTF-8 Base64 либо поддерживаемый *_path, для Replace также expected_count. После записи отдельно ReadText. Большие полные запросы хранить в собственном scratch и передавать через -WriteRequestPath.
+Для чтения использовать ReadText; перед изменением существующего файла — ReadText и FileHashes. Для .NET-текстов внутри v2rayN/ использовать EditSourceFiles, для остальных поддерживаемых форматов — EditFiles. Оба действия получают expected_sha256 и UTF-8 Base64 либо поддерживаемый *_path, для Replace также expected_count. После записи отдельно ReadText. Большие полные запросы хранить в собственном scratch и передавать через -WriteRequestPath.
 
 ## Действия v2rayN
 
-TestServiceLib сохраняет TRX в `working_data/v2rayn/tests/<request-id>`. BuildReplacements пересоздаёт только настроенную папку `working_data/v2rayn/replacement_bins`, копирует три заменяемых бинарных файла и имеющиеся локальные `agent_v`/`hwid`. Прежняя соседняя папка `../newbins` остаётся нетронутой.
+TestServiceLib запускает TUnit через Microsoft.Testing.Platform и сохраняет TRX в `working_data/v2rayn/tests/<request-id>`. BuildReplacements пересоздаёт только настроенную папку `working_data/v2rayn/replacement_bins`, копирует три заменяемых бинарных файла и имеющиеся локальные `agent_v`/`hwid`. Прежняя соседняя папка `../newbins` остаётся нетронутой.
 
 CompareXKeenSets принимает `reference_root`, `reference_path`, `actual_root`, `actual_path`. По умолчанию используется доступный только для чтения корень `legacy_workspace` с путями `examples/xkeen_sets` и `examples/xkeen_sets_new`; для файлов внутри проекта указывать корень `project`. Внешние пути настраиваются в игнорируемом `toolchains.local.json`. Сравнение сохраняет локальный JSON-отчёт и возвращает ошибку при различиях.
 

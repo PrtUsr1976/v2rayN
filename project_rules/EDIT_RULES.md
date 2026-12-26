@@ -6,7 +6,7 @@
 
 CODEX_THREAD_ID задаёт префикс command/result/log. Каждый запрос содержит новый id, текущий chat_id и action. Сначала проверить status=staged и exit code записи, затем отдельно выполнить действие и проверить новый result.json. Старый ответ не подтверждает новый запрос.
 
-Целевые файлы изменять только файловыми actions. Перед изменением прочитать файл и получить SHA-256 через FileHashes. Для существующего файла EditFiles требует expected_sha256; тексты — Base64 UTF-8 или *_path, точная замена — с expected_count. После записи отдельно ReadText и проверка изменений.
+Целевые файлы изменять только файловыми actions. EditFiles обслуживает обычные текстовые форматы; отдельное EditSourceFiles — файлы .cs/.csproj/.props/.targets/.xaml/.axaml/.resx/.slnx только внутри v2rayN/. Оба действия требуют предварительного чтения, SHA, резервного копирования и проверки результата. Встроенный EditFiles нельзя включать в project_action_overrides. Перед изменением прочитать файл и получить SHA-256 через FileHashes. Для существующего файла EditFiles и EditSourceFiles требуют expected_sha256; тексты — Base64 UTF-8 или *_path, точная замена — с expected_count. После записи отдельно ReadText и проверка изменений.
 
 Новые MD/JSON/PS — UTF-8 без BOM, CRLF. Для других форматов применять соответствующий навык. Корни, внешние папки и программы — [EXTERNAL_TOOLS.md](EXTERNAL_TOOLS.md). Не выходить через .., .git или reparse points. Удалять только точные явно выбранные файлы.
 

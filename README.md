@@ -1,3 +1,4 @@
+
 # v2rayN — custom Windows build
 
 <p align="center">
@@ -16,7 +17,7 @@
 
 ## Custom Windows build
 
-This repository contains a customized Windows build based on v2rayN 7.24.1, focused on subscription automation, XKeen export, more reliable TUN startup, custom subscription HTTP headers, improved diagnostics, and selectable Windows packages.
+This repository contains a customized Windows build based on v2rayN 7.25.6, focused on subscription automation, XKeen export, more reliable TUN startup, custom subscription HTTP headers, improved diagnostics, and selectable Windows packages.
 
 ### Differences from upstream
 
@@ -30,7 +31,7 @@ Compared with the upstream `2dust/v2rayN` project, this repository adds:
 - delayed, observed, and retried Windows TUN startup with fallback to a normal connection;
 - SOCKS-port detection and TUN pre-core recovery for custom Xray/HAPP JSON profiles;
 - core reload queue handling that discards requests for an outdated server or TUN state;
-- the `7.24.1.alex` product/informational version shown in the window title and file properties;
+- the `7.25.6.alex` product/informational version shown in the window title and file properties;
 - manual Windows x64 Light, Medium, and Full build workflows;
 - repository maintenance, build, and comparison scripts in `ps_scripts`.
 
@@ -130,6 +131,9 @@ The former **Promotion** command is replaced by **XKeen** in both supported user
 The application reads `xkeen_sets.ini` strictly from the directory containing `v2rayN.exe`. The tracked [xkeen_sets.ini](xkeen_sets.ini) file is an example:
 
 ```ini
+[Params]
+new_format=0
+
 [set.1]
 content = xtls(vk, de, es, nl, ch, fr, hk)
 content = un1c4d3(sw3)
@@ -137,7 +141,9 @@ content = arza(se1)
 content = arza(no1), spx=""
 ```
 
-Each section creates `set_N`. Each server selector in parentheses creates the next numbered directory in declaration order. A reference such as `xtls(de)` first selects subscription `xtls` and a profile whose server address starts with `de.`.
+In `[Params]`, `new_format=0` keeps the previous nested `settings.vnext` format in `04_outbounds.json`. Missing `[Params]` or `new_format` also means `0`. Set `new_format=1` to export flat `settings` for Xray 26.12.22. The option applies to all XKeen sets and does not change the application's own core configuration. Numbered directories, readme files, ZIP archives and connection parameters are preserved.
+
+Each `[set.N]` section creates `set_N`. Each server selector in parentheses creates the next numbered directory in declaration order. A reference such as `xtls(de)` first selects subscription `xtls` and a profile whose server address starts with `de.`.
 
 If no address matches, the selector is checked against the profile display name. Conditions separated by `&&` must all match as whole terms, ignoring case. For example, `content = arza(Sweden&&RU)` selects the first profile in `arza` whose display name contains both `Sweden` and `RU`, such as `Sweden | RU`. An address-prefix match takes priority over a display-name match; when several profiles match, the first is used.
 
@@ -162,11 +168,11 @@ Every `04_outbounds.json` is generated from the current v2rayN profile through t
 
 ### Custom version
 
-The application uses `7.24.1.alex` as its informational/product version. This value is visible in the main window title and in Windows file properties. The numeric file and assembly version remains `7.24.1.0` for compatibility.
+The application uses `7.25.6.alex` as its informational/product version. This value is visible in the main window title and in Windows file properties. The numeric file and assembly version remains `7.25.6.0` for compatibility.
 
 ### Windows packages
 
-A lightweight Windows x64 package is available in [GitHub Releases](https://github.com/PrtUsr1976/v2rayN/releases). It does not bundle .NET or proxy cores, so the required .NET Desktop Runtime and cores must be installed or added separately.
+Build `7.25.6.alex` using the manual workflows below and select branch `v7_25_6`. [GitHub Releases](https://github.com/PrtUsr1976/v2rayN/releases) contains previously published builds; check their version before installing. The Light package requires a separately installed .NET Desktop Runtime and proxy cores.
 
 The following manual GitHub Actions workflows are also available:
 
@@ -208,7 +214,7 @@ Unit tests cover TUN startup arguments/settings, subscription headers and nonsta
 
 ### Отличия от оригинального v2rayN
 
-По сравнению с исходным проектом [2dust/v2rayN](https://github.com/2dust/v2rayN) версии 7.24.1 в этой сборке добавлены:
+По сравнению с исходным проектом [2dust/v2rayN](https://github.com/2dust/v2rayN) версии 7.25.6 в этой сборке добавлены:
 
 - импорт адресов подписок из текстового файла;
 - формирование имён подписок из доменов;
@@ -218,7 +224,7 @@ Unit tests cover TUN startup arguments/settings, subscription headers and nonsta
 - отложенный и контролируемый запуск TUN с повторными попытками и резервным обычным подключением;
 - определение SOCKS-порта и восстановление запуска вспомогательного TUN-ядра для пользовательских JSON-профилей Xray/HAPP;
 - очередь перезапусков ядра с отбрасыванием запросов для устаревшего сервера или состояния TUN;
-- версия `7.24.1.alex` в заголовке программы и свойствах файлов;
+- версия `7.25.6.alex` в заголовке программы и свойствах файлов;
 - ручные варианты сборки Windows x64 Light, Medium и Full;
 - PowerShell-скрипты обслуживания, сборки и сравнения в `ps_scripts`.
 
@@ -295,6 +301,9 @@ subs_links/<имя-подписки>.txt
 Программа ищет `xkeen_sets.ini` строго рядом с `v2rayN.exe`. Корневой файл [xkeen_sets.ini](xkeen_sets.ini) служит примером формата:
 
 ```ini
+[Params]
+new_format=0
+
 [set.1]
 content = xtls(vk, de, es, nl, ch, fr, hk)
 content = un1c4d3(sw3)
@@ -302,7 +311,9 @@ content = arza(se1)
 content = arza(no1), spx=""
 ```
 
-Каждая секция создаёт набор `set_N`. Для каждого селектора сервера в скобках последовательно создаётся отдельная нумерованная папка. Запись `xtls(de)` сначала ищет подписку `xtls` и профиль, адрес сервера которого начинается с `de.`.
+В `[Params]` параметр `new_format=0` сохраняет прежний вложенный `settings.vnext` в `04_outbounds.json`. Если секции или параметра нет, также используется `0`. Для плоского `settings`, который требуется Xray 26.12.22, задайте `new_format=1`. Параметр общий для всех наборов XKeen и не меняет конфигурацию ядра самого приложения. Нумерация папок, readme, ZIP и параметры подключения сохраняются.
+
+Каждая секция `[set.N]` создаёт набор `set_N`. Для каждого селектора сервера в скобках последовательно создаётся отдельная нумерованная папка. Запись `xtls(de)` сначала ищет подписку `xtls` и профиль, адрес сервера которого начинается с `de.`.
 
 Если совпадения по адресу нет, селектор проверяется по отображаемому имени профиля. Все условия, разделённые `&&`, должны встречаться в имени как отдельные слова или фразы; регистр не учитывается. Например, `content = arza(Sweden&&RU)` выбирает первый профиль подписки `arza`, имя которого содержит и `Sweden`, и `RU`, например `Sweden | RU`. Совпадение по префиксу адреса имеет приоритет перед поиском по имени; при нескольких совпадениях используется первый профиль.
 
@@ -322,11 +333,11 @@ content = arza(no1), spx=""
 
 ### Версия сборки
 
-Информационная и продуктовая версия изменена на `7.24.1.alex`. Она отображается в заголовке главного окна и свойствах EXE/DLL. Числовая версия файлов и сборок сохранена как `7.24.1.0` для совместимости.
+Информационная и продуктовая версия изменена на `7.25.6.alex`. Она отображается в заголовке главного окна и свойствах EXE/DLL. Числовая версия файлов и сборок сохранена как `7.25.6.0` для совместимости.
 
 ### Сборки Windows
 
-В [GitHub Releases](https://github.com/PrtUsr1976/v2rayN/releases) опубликована лёгкая Windows x64-сборка без встроенного .NET и без прокси-ядер. Ручные workflow в [GitHub Actions](https://github.com/PrtUsr1976/v2rayN/actions) позволяют также собрать варианты Medium и Full.
+Для сборки `7.25.6.alex` запустите нужный ручной workflow в [GitHub Actions](https://github.com/PrtUsr1976/v2rayN/actions), выбрав ветку `v7_25_6`. В [GitHub Releases](https://github.com/PrtUsr1976/v2rayN/releases) размещены ранее опубликованные сборки; перед установкой проверьте их версию.
 
 Во все три варианта Windows x64 включается `agent_v` рядом с `v2rayN.exe`. Light содержит приложение и библиотеки и требует установленного .NET 10 Desktop Runtime и отдельно добавленных прокси-ядер; Medium включает .NET, но требует ядер; Full включает и .NET, и ядра.
 

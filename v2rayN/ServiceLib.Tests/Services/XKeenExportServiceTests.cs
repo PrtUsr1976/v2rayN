@@ -1,11 +1,11 @@
 using System.IO.Compression;
-using Xunit;
+using Assert = Xunit.Assert;
 
 namespace ServiceLib.Tests.Services;
 
 public class XKeenExportServiceTests
 {
-    [Fact]
+    [Test]
     public void FormatReadmeNames_WritesTwoServersPerLine()
     {
         var result = XKeenExportService.FormatReadmeNames(
@@ -20,7 +20,7 @@ public class XKeenExportServiceTests
             result);
     }
 
-    [Fact]
+    [Test]
     public void Parse_PreservesContentOrderAcrossLines()
     {
         var result = XKeenExportService.Parse(
@@ -42,7 +42,7 @@ public class XKeenExportServiceTests
         Assert.Equal(string.Empty, set.Servers[8].SpiderXOverride);
     }
 
-    [Fact]
+    [Test]
     public void Parse_ReportsInvalidLinesAndContinues()
     {
         var result = XKeenExportService.Parse(
@@ -58,7 +58,7 @@ public class XKeenExportServiceTests
         Assert.Single(result.Sets[0].Servers);
     }
 
-    [Fact]
+    [Test]
     public void FindProfile_MatchesAddressPrefixOnly()
     {
         var expected = new ProfileItem { Address = "fn.example.com" };
@@ -73,7 +73,7 @@ public class XKeenExportServiceTests
         Assert.Null(XKeenExportService.FindProfile(profiles, "missing"));
     }
 
-    [Fact]
+    [Test]
     public void FindProfile_FallsBackToAndConditionsInRemarks()
     {
         var expected = new ProfileItem
@@ -91,7 +91,7 @@ public class XKeenExportServiceTests
         Assert.Same(expected, XKeenExportService.FindProfile(profiles, "Sweden&&RU"));
     }
 
-    [Fact]
+    [Test]
     public void Result_UsesRequiredSuccessMessage()
     {
         var result = new XKeenExportResult([]);
@@ -100,16 +100,16 @@ public class XKeenExportServiceTests
         Assert.Equal("Экспорт конфигов успешно завершен!", result.GetMessage());
     }
 
-    [Theory]
-    [InlineData("vless://id@host:443?spx=%2F&type=tcp", "/")]
-    [InlineData("vless://id@host:443?spx=&type=tcp", "")]
-    [InlineData("vless://id@host:443?type=tcp", "/")]
+    [Test]
+    [Arguments("vless://id@host:443?spx=%2F&type=tcp", "/")]
+    [Arguments("vless://id@host:443?spx=&type=tcp", "")]
+    [Arguments("vless://id@host:443?type=tcp", "/")]
     public void GetSpiderXFromOriginalLinkDistinguishesMissingAndEmpty(string link, string expected)
     {
         Assert.Equal(expected, XKeenExportService.GetSpiderXFromOriginalLink(link));
     }
 
-    [Fact]
+    [Test]
     public void NormalizeOutboundsForXKeen_MatchesReferenceShape()
     {
         var source = JsonNode.Parse("""
@@ -163,7 +163,7 @@ public class XKeenExportServiceTests
         Assert.Equal("http", block["settings"]?["response"]?["type"]?.GetValue<string>());
     }
 
-    [Fact]
+    [Test]
     public void NormalizeOutboundsForXKeen_UsesProfileSpiderXWhenNoOriginalLink()
     {
         var source = JsonNode.Parse("""
@@ -184,7 +184,7 @@ public class XKeenExportServiceTests
         Assert.Equal("/from-profile", reality?["spiderX"]?.GetValue<string>());
     }
 
-    [Fact]
+    [Test]
     public void NormalizeOutboundsForXKeen_UsesExplicitEmptySpiderXOverride()
     {
         var source = JsonNode.Parse("""
@@ -204,7 +204,7 @@ public class XKeenExportServiceTests
         Assert.Equal(string.Empty, reality?["spiderX"]?.GetValue<string>());
     }
 
-    [Fact]
+    [Test]
     public void CreateSetArchive_IncludesNumberedFoldersAndReadme()
     {
         var root = Path.Combine(Path.GetTempPath(), "xkeen-test-" + Guid.NewGuid());

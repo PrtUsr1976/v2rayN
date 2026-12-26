@@ -1,10 +1,10 @@
-using Xunit;
+using Assert = Xunit.Assert;
 
 namespace ServiceLib.Tests.Services;
 
 public class AgentVSubscriptionServiceTests
 {
-    [Fact]
+    [Test]
     public void Load_ReadsAndNormalizesHeaders()
     {
         var tempDirectory = Directory.CreateTempSubdirectory("v2rayn-agent-v-");
@@ -30,7 +30,7 @@ public class AgentVSubscriptionServiceTests
         }
     }
 
-    [Fact]
+    [Test]
     public void Load_PrefersHwidAndSupportsWhitespaceSeparatedHeaders()
     {
         var tempDirectory = Directory.CreateTempSubdirectory("v2rayn-hwid-");
@@ -57,7 +57,7 @@ public class AgentVSubscriptionServiceTests
         }
     }
 
-    [Fact]
+    [Test]
     public void Load_FallsBackToAgentVAndAcceptsHwidFormat()
     {
         var tempDirectory = Directory.CreateTempSubdirectory("v2rayn-agent-v-fallback-");
@@ -78,7 +78,7 @@ public class AgentVSubscriptionServiceTests
         }
     }
 
-    [Fact]
+    [Test]
     public void Load_LastDuplicateHeaderWinsIgnoringCase()
     {
         var tempDirectory = Directory.CreateTempSubdirectory("v2rayn-header-duplicate-");
@@ -98,7 +98,7 @@ public class AgentVSubscriptionServiceTests
         }
     }
 
-    [Fact]
+    [Test]
     public void Downloaders_PreserveNonStandardUserAgentExactly()
     {
         const string userAgent = "Happ/3.3.6/Windows/2607171516600";
@@ -112,7 +112,7 @@ public class AgentVSubscriptionServiceTests
         Assert.Equal(userAgent, headers[System.Net.HttpRequestHeader.UserAgent]);
     }
 
-    [Fact]
+    [Test]
     public void Load_ReturnsEmptyWhenFileDoesNotExist()
     {
         var result = AgentVSubscriptionService.Load(Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N")));
@@ -120,7 +120,7 @@ public class AgentVSubscriptionServiceTests
         Assert.True(result.IsEmpty);
     }
 
-    [Fact]
+    [Test]
     public void BuildRequestHeadersLog_ContainsUserAgentAndCustomHeaders()
     {
         var headers = new Dictionary<string, string>
@@ -150,7 +150,7 @@ public class AgentVSubscriptionServiceTests
         Assert.DoesNotContain("secret-api-key", message);
     }
 
-    [Fact]
+    [Test]
     public void BuildRequestHeadersLog_LogsUserAgentWithoutAgentVHeaders()
     {
         var message = AgentVSubscriptionService.BuildRequestHeadersLog(

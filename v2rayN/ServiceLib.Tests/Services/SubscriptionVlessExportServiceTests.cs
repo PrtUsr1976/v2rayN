@@ -1,10 +1,46 @@
-using Xunit;
+using Assert = Xunit.Assert;
 
 namespace ServiceLib.Tests.Services;
 
 public class SubscriptionVlessExportServiceTests
 {
-    [Fact]
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public void ExtractVlessLinksFromFlatXrayJsonPreservesRealityAndEmptySpiderX(bool asArray)
+    {
+        var configuration = JsonNode.Parse("""
+        {
+          "remarks": "Flat profile",
+          "outbounds": [{
+            "protocol": "vless",
+            "settings": {
+              "address": "edge.example.test", "port": 443,
+              "id": "00000000-0000-0000-0000-000000000001",
+              "encryption": "none", "flow": "xtls-rprx-vision"
+            },
+            "streamSettings": {
+              "network": "tcp", "security": "reality",
+              "realitySettings": {
+                "serverName": "www.example.test", "fingerprint": "chrome",
+                "publicKey": "test-key", "shortId": "00", "spiderX": ""
+              }
+            }
+          }]
+        }
+        """)!;
+        var content = asArray ? new JsonArray(configuration).ToJsonString() : configuration.ToJsonString();
+
+        var links = SubscriptionVlessExportService.ExtractVlessLinksFromXrayJson(content);
+
+        Assert.Equal(
+            "vless://00000000-0000-0000-0000-000000000001@edge.example.test:443?"
+            + "encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.example.test"
+            + "&fp=chrome&pbk=test-key&sid=00&spx=&type=tcp&headerType=none#Flat%20profile",
+            Assert.Single(links));
+    }
+
+    [Test]
     public void BuildSortedLinksIncludesOnlyVlessAndSortsAlphabetically()
     {
         var profiles = new[]
@@ -43,7 +79,7 @@ public class SubscriptionVlessExportServiceTests
         Assert.Contains("Zulu", Uri.UnescapeDataString(new Uri(result[1]).Fragment));
     }
 
-    [Fact]
+    [Test]
     public void ExtractOriginalVlessLinksPreservesExactParameters()
     {
         const string first = "vless://0000@a.example:443?spx=&type=tcp#%F0%9F%87%A9%F0%9F%87%AA%20Alpha";
@@ -58,7 +94,7 @@ public class SubscriptionVlessExportServiceTests
         Assert.Equal("\U0001F1E9\U0001F1EA Alpha", SubscriptionVlessExportService.GetLinkSortKey(first));
     }
 
-    [Fact]
+    [Test]
     public void ExtractVlessLinksFromXrayJsonBuildsShareLink()
     {
         const string content = """
@@ -103,7 +139,7 @@ public class SubscriptionVlessExportServiceTests
         Assert.Equal("DE Germany", SubscriptionVlessExportService.GetLinkSortKey(link));
     }
 
-    [Fact]
+    [Test]
     public void ExtractVlessLinksFromXrayJsonPreservesGrpcParameters()
     {
         const string content = """
@@ -145,7 +181,7 @@ public class SubscriptionVlessExportServiceTests
         Assert.Contains("security=reality", decoded);
     }
 
-    [Fact]
+    [Test]
     public void ExtractVlessLinksFromXrayJsonPreservesXhttpTlsParameters()
     {
         const string content = """
@@ -192,7 +228,7 @@ public class SubscriptionVlessExportServiceTests
         Assert.Contains("""extra={"noSSEHeader":true}""", decoded);
     }
 
-    [Fact]
+    [Test]
     public void ExtractVlessLinksFromXrayJsonUsesOnePrimaryOutboundPerConfiguration()
     {
         const string content = """
@@ -227,10 +263,10 @@ public class SubscriptionVlessExportServiceTests
         Assert.Equal("Auto select", SubscriptionVlessExportService.GetLinkSortKey(link));
     }
 
-    [Theory]
-    [InlineData("xtls", "xtls")]
-    [InlineData("  xtls-2  ", "xtls-2")]
-    [InlineData("", "subscription")]
+    [Test]
+    [Arguments("xtls", "xtls")]
+    [Arguments("  xtls-2  ", "xtls-2")]
+    [Arguments("", "subscription")]
     public void GetSafeFileNameReturnsUsableName(string remarks, string expected)
     {
         Assert.Equal(expected, SubscriptionVlessExportService.GetSafeFileName(remarks));

@@ -20,12 +20,16 @@ foreach ($Entry in $Imports.files) {
     if ((Get-FileHash -LiteralPath $File -Algorithm SHA256).Hash -cne $Entry.sha256 -or (Get-Item -LiteralPath $File).Length -ne $Entry.bytes) { throw ('Canonical runtime differs: '+$Entry.path) }
     $Canonical++
 }
-$Baseline = 'project_items/v2rayn/reports/SOURCE_BASELINE.json'
-$Before = @(ReadWorkflowText (ProjectPath $Baseline) $Utf8 | ConvertFrom-Json)
+$RuntimeOnly = Field $Request 'runtime_only' $false
+if ($RuntimeOnly -isnot [bool]) { throw 'runtime_only must be Boolean.' }
 $Current = @(V2RayNFiles @('v2rayN'))
-if ($Before.Count -ne $Current.Count -or @(Compare-Object @($Before.path) $Current).Count) { throw 'Application source membership differs from migration baseline.' }
-foreach ($Entry in $Before) {
-    if ((Get-FileHash -LiteralPath (ProjectPath $Entry.path) -Algorithm SHA256).Hash -cne $Entry.sha256) { throw ('Application source changed: '+$Entry.path) }
+if (-not $RuntimeOnly) {
+    $Baseline = 'project_items/v2rayn/reports/SOURCE_BASELINE.json'
+    $Before = @(ReadWorkflowText (ProjectPath $Baseline) $Utf8 | ConvertFrom-Json)
+    if ($Before.Count -ne $Current.Count -or @(Compare-Object @($Before.path) $Current).Count) { throw 'Application source membership differs from migration baseline.' }
+    foreach ($Entry in $Before) {
+        if ((Get-FileHash -LiteralPath (ProjectPath $Entry.path) -Algorithm SHA256).Hash -cne $Entry.sha256) { throw ('Application source changed: '+$Entry.path) }
+    }
 }
 function ServiceState {
     $Map = [ordered]@{}
@@ -43,6 +47,6 @@ for ($Index=0;$Index -lt 2;$Index++) {
     if ($Reply.chat_id -cne (CurrentChatId)) { throw 'Initialization chat mismatch.' }
 }
 if ((ServiceState) -cne $Initial) { throw 'Repeated initialization changed command/result bytes or timestamps.' }
-$Result = [ordered]@{canonical_runtime_files=$Canonical;application_source_files=$Before.Count;application_sources_unchanged=$true;initialization_idempotent=$true;git_changes_performed=$false;application_build='not performed by WorkflowVerify'}
+$Result = [ordered]@{canonical_runtime_files=$Canonical;application_source_files=$Current.Count;application_baseline_checked=(-not $RuntimeOnly);application_sources_unchanged=$(if ($RuntimeOnly) {$null} else {$true});initialization_idempotent=$true;git_changes_performed=$false;application_build='not performed by WorkflowVerify'}
 SaveText (SessionTempPath 'scratch/workflow-verification.json') ($Result|ConvertTo-Json)
 Write-Output ($Result|ConvertTo-Json -Compress)

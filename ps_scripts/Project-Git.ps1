@@ -35,3 +35,28 @@ function InvokeProjectSyncMaster($Request) {
     }
     Write-Output (GitResult @('status','--short','--branch')).stdout
 }
+
+function InvokeProjectGitSave($Request) {
+    AssertGitRoot
+    $Paths = @(GitPaths $Request)
+    $Untrack = @(Field $Request 'untrack_paths' @())
+    if ((-not $Paths.Count -and -not $Untrack.Count) -or -not (Field $Request 'message' '')) { throw 'Explicit source paths or untrack_paths and message required.' }
+    foreach ($Relative in $Untrack) {
+        [void](ProjectPath ([string]$Relative))
+        if (-not (LocalDataPath ([string]$Relative))) { throw 'untrack_paths must name excluded local data.' }
+    }
+    $Selected = @($Paths) + @($Untrack)
+    $Staged = (GitResult @('diff','--cached','--name-only','-z')).stdout.Split([char]0,[StringSplitOptions]::RemoveEmptyEntries)
+    if (@($Staged | Where-Object { $_ -notin $Selected }).Count) { throw 'Other staged changes exist; refusing mixed commit.' }
+    if ($Untrack.Count) {
+        & (Join-Path $PSScriptRoot 'Git-Untrack.ps1') -Request ([pscustomobject]@{paths=$Untrack;allowed_staged_paths=$Paths})
+    }
+    # Already staged deletions remain selected and reviewed, but no longer match git add's index pathspec.
+    $Deleted = (GitResult @('diff','--cached','--no-renames','--name-only','--diff-filter=D','-z')).stdout.Split([char]0,[StringSplitOptions]::RemoveEmptyEntries)
+    $ToStage = @($Paths | Where-Object { $_ -notin $Deleted })
+    if ($ToStage.Count) { GitStagePaths $ToStage }
+    & (Join-Path $PSScriptRoot 'Git-PreCommitCheck.ps1') -Request $Request
+    $MessageFile = SessionTempPath ('git/commit-message-'+[Guid]::NewGuid().ToString('N')+'.txt')
+    SaveText $MessageFile ([string]$Request.message) 'Utf8' 'LF'
+    Write-Output (GitResult @('commit','--file',(ProjectPath $MessageFile))).stdout
+}

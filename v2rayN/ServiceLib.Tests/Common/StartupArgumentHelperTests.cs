@@ -1,10 +1,10 @@
-using Xunit;
+using Assert = Xunit.Assert;
 
 namespace ServiceLib.Tests.Common;
 
 public class StartupArgumentHelperTests
 {
-    [Fact]
+    [Test]
     public void ParseTunDelay_ReturnsNotSpecifiedWhenOptionIsAbsent()
     {
         var result = StartupArgumentHelper.ParseTunDelay(["rebootas"]);
@@ -14,7 +14,7 @@ public class StartupArgumentHelperTests
         Assert.Null(result.ParseError);
     }
 
-    [Fact]
+    [Test]
     public void ParseTunDelay_ReadsDelayInSeconds()
     {
         var result = StartupArgumentHelper.ParseTunDelay(["-tundelay", "30"]);
@@ -24,7 +24,7 @@ public class StartupArgumentHelperTests
         Assert.Null(result.ParseError);
     }
 
-    [Fact]
+    [Test]
     public void ParseTunDelay_ZeroMeansManualEnableOnly()
     {
         var result = StartupArgumentHelper.ParseTunDelay(["-tundelay", "0"]);
@@ -34,7 +34,7 @@ public class StartupArgumentHelperTests
         Assert.Null(result.ParseError);
     }
 
-    [Fact]
+    [Test]
     public void ParseTunDelay_SupportsEqualsSyntax()
     {
         var result = StartupArgumentHelper.ParseTunDelay(["-tundelay=15"]);
@@ -44,10 +44,10 @@ public class StartupArgumentHelperTests
         Assert.Null(result.ParseError);
     }
 
-    [Theory]
-    [InlineData("-1")]
-    [InlineData("abc")]
-    [InlineData("")]
+    [Test]
+    [Arguments("-1")]
+    [Arguments("abc")]
+    [Arguments("")]
     public void ParseTunDelay_InvalidValueDisablesAutomaticEnable(string value)
     {
         var result = StartupArgumentHelper.ParseTunDelay(["-tundelay", value]);
@@ -57,7 +57,7 @@ public class StartupArgumentHelperTests
         Assert.NotNull(result.ParseError);
     }
 
-    [Fact]
+    [Test]
     public void ParseTunDelay_MissingValueDisablesAutomaticEnable()
     {
         var result = StartupArgumentHelper.ParseTunDelay(["-tundelay"]);

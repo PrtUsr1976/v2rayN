@@ -1,13 +1,13 @@
 <Project>
 
     <PropertyGroup>
-        <Version>7.24.1</Version>
-        <AssemblyVersion>7.24.1.0</AssemblyVersion>
-        <FileVersion>7.24.1.0</FileVersion>
-        <InformationalVersion>7.24.1.alex</InformationalVersion>
+        <Version>7.25.6</Version>
+        <AssemblyVersion>7.25.6.0</AssemblyVersion>
+        <FileVersion>7.25.6.0</FileVersion>
+        <InformationalVersion>7.25.6.alex</InformationalVersion>
         <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
-        <Product>v2rayN 7.24.1.alex</Product>
-        <AssemblyTitle>v2rayN 7.24.1.alex</AssemblyTitle>
+        <Product>v2rayN 7.25.6.alex</Product>
+        <AssemblyTitle>v2rayN 7.25.6.alex</AssemblyTitle>
     </PropertyGroup>
 
     <PropertyGroup>

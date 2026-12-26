@@ -14,7 +14,7 @@ CODEX_HOME/CODEX_THREAD_ID брать из среды; физический пу
 
 Проверять реальный exit code и собственный result из staged: id/chat_id/action/request_sha256/mode/status, учитывать action_started. ID и claims не очищать и не повторять. После сбоя сначала изучить результат и контрольные точки.
 
-Чтение — ReadText. Правка — EditFiles: предварительные ReadText/FileHashes, expected_sha256, для точной Replace также expected_count; после записи отдельно ReadText. Новые MD/JSON/PS — UTF-8 без BOM, CRLF. Кодировку обрабатывает раннер: не настраивать Console.OutputEncoding, не создавать объекты кодировки во внешней команде, не менять режим защиты.
+Чтение — ReadText. Правка — EditFiles; для .NET-исходников внутри v2rayN/ — EditSourceFiles: предварительные ReadText/FileHashes, expected_sha256, для точной Replace также expected_count; после записи отдельно ReadText. Файлы редактировать только через зарегистрированные действия раннера. Новые MD/JSON/PS — UTF-8 без BOM, CRLF. Кодировку обрабатывает раннер: не настраивать Console.OutputEncoding, не создавать объекты кодировки во внешней команде, не менять режим защиты.
 
 Один общий раннер берётся из assets/runtime навыка new-project. Дополнительные именованные actions — в Project-Actions.ps1 и каталоге ps_scripts/README.md; неизвестные отклонять без Legacy fallback. До запуска описывать read_keys, write_keys и context_files в доверенной Project-LockPolicy.ps1. Infrastructure/Legacy требуют конкретной причины; ядро и политики менять под Infrastructure. Режим из JSON не принимать; занятые, чужие и общие lock не удалять.
 
@@ -26,7 +26,7 @@ CODEX_HOME/CODEX_THREAD_ID брать из среды; физический пу
 
 ## Правила этого проекта
 
-Проект — неофициальная Windows-модификация v2rayN 7.24.1. Исходники и solution остаются в `v2rayN/`; профиль путей и рабочая ветка находятся в `project-layout.json`. Текущая разработка ведётся в `subs-modify`. Ветка `backup-before-workflow-experiments-20260720` не является рабочей.
+Проект — неофициальная Windows-модификация v2rayN 7.25.6. Исходники и solution остаются в `v2rayN/`; профиль путей и рабочая ветка находятся в `project-layout.json`. Текущая разработка ведётся в `v7_25_6`. Ветка `backup-before-workflow-experiments-20260720` не является рабочей.
 
 Перед изменением поведения читать [PROJECT.md](project_rules/PROJECT.md). Сохранять пользовательские `hwid`/`agent_v`, исходные ссылки и параметры конфигураций. Не добавлять реальные идентификаторы и секреты в Git. Сохранять GPL и указание upstream, ручные workflow и существующие варианты Windows-сборок.
 

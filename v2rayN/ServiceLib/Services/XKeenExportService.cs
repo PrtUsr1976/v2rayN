@@ -34,10 +34,12 @@ public class XKeenExportService
         }
 
         IReadOnlyList<XKeenSetDefinition> sets;
+        var newFormat = false;
         try
         {
             var parseResult = Parse(File.ReadAllLines(settingsPath));
             sets = parseResult.Sets;
+            newFormat = parseResult.NewFormat;
             errors.AddRange(parseResult.Errors);
         }
         catch (Exception ex)
@@ -123,7 +125,8 @@ public class XKeenExportService
                     var json = await BuildOutboundsJsonAsync(
                         AppManager.Instance.Config,
                         profile,
-                        spiderXOverride);
+                        spiderXOverride,
+                        newFormat);
                     await File.WriteAllTextAsync(Path.Combine(itemDirectory, "04_outbounds.json"), json);
                     readmeNames.Add($"{position} - {profile.Remarks}({reference.SubscriptionName})");
                     var link = originalLink ?? FmtHandler.GetShareUri(profile);
@@ -169,7 +172,7 @@ public class XKeenExportService
             names.Chunk(2).Select(pair => string.Join(", ", pair)));
     }
 
-    public static (IReadOnlyList<XKeenSetDefinition> Sets, IReadOnlyList<string> Errors) Parse(
+    public static (IReadOnlyList<XKeenSetDefinition> Sets, IReadOnlyList<string> Errors, bool NewFormat) Parse(
         IEnumerable<string> lines)
     {
         var sets = new List<XKeenSetDefinition>();
@@ -177,6 +180,8 @@ public class XKeenExportService
         string? currentName = null;
         List<XKeenServerReference>? currentServers = null;
         var lineNumber = 0;
+        var newFormat = false;
+        var inParams = false;
 
         foreach (var sourceLine in lines)
         {
@@ -187,6 +192,32 @@ public class XKeenExportService
                 continue;
             }
 
+            if (line.Equals("[Params]", StringComparison.OrdinalIgnoreCase))
+            {
+                if (currentName is not null && currentServers is not null)
+                {
+                    sets.Add(new(currentName, currentServers));
+                }
+                currentName = null;
+                currentServers = null;
+                inParams = true;
+                continue;
+            }
+
+            if (inParams && !line.StartsWith('['))
+            {
+                var parameter = Regex.Match(line, @"^new_format\s*=\s*([01])$", RegexOptions.IgnoreCase);
+                if (parameter.Success)
+                {
+                    newFormat = parameter.Groups[1].Value == "1";
+                }
+                else
+                {
+                    errors.Add($"Строка {lineNumber}: ожидается new_format=0 или new_format=1 в секции [Params].");
+                }
+                continue;
+            }
+
             var sectionMatch = Regex.Match(line, @"^\[(set\.\d+)\]$", RegexOptions.IgnoreCase);
             if (sectionMatch.Success)
             {
@@ -194,6 +225,7 @@ public class XKeenExportService
                 {
                     sets.Add(new(currentName, currentServers));
                 }
+                inParams = false;
                 currentName = sectionMatch.Groups[1].Value;
                 currentServers = [];
                 continue;
@@ -236,7 +268,7 @@ public class XKeenExportService
             sets.Add(new(currentName, currentServers));
         }
 
-        return (sets, errors);
+        return (sets, errors, newFormat);
     }
 
     public static ProfileItem? FindProfile(IEnumerable<ProfileItem> profiles, string serverPrefix)
@@ -324,22 +356,15 @@ public class XKeenExportService
         return "/";
     }
 
-    public static JsonObject NormalizeOutboundsForXKeen(JsonNode sourceProxy, string? spiderXOverride = null)
+    public static JsonObject NormalizeOutboundsForXKeen(JsonNode sourceProxy, string? spiderXOverride = null, bool newFormat = false)
     {
         var proxy = sourceProxy.DeepClone();
         proxy["tag"] = "vless-reality";
         proxy.AsObject().Remove("mux");
 
-        var vnext = proxy["settings"]?["vnext"] as JsonArray;
-        var users = vnext?.FirstOrDefault()?["users"] as JsonArray;
-        if (users is not null)
+        if (proxy["settings"] is JsonObject settings)
         {
-            foreach (var user in users.OfType<JsonObject>())
-            {
-                user.Remove("email");
-                user.Remove("security");
-                user["level"] = 0;
-            }
+            proxy["settings"] = FormatProxySettings((JsonObject)settings.DeepClone(), proxy["protocol"]?.GetValue<string>(), newFormat);
         }
 
         if (proxy["streamSettings"] is JsonObject streamSettings)
@@ -387,6 +412,114 @@ public class XKeenExportService
             ["outbounds"] = new JsonArray(proxy, direct, block)
         };
     }
+    private static JsonObject FormatProxySettings(JsonObject settings, string? protocol, bool newFormat)
+    {
+        var usesVnext = protocol is "vless" or "vmess" || settings["vnext"] is JsonArray;
+        var usesServers = protocol is "shadowsocks" or "trojan" or "socks" or "http"
+                          || settings["servers"] is JsonArray;
+        if (!usesVnext && !usesServers)
+        {
+            return settings;
+        }
+
+        var arrayName = usesVnext ? "vnext" : "servers";
+        if (newFormat && settings[arrayName] is JsonArray endpoints)
+        {
+            var endpoint = SingleSettingsObject(endpoints, arrayName);
+            var flat = new JsonObject();
+            foreach (var pair in settings.Where(pair => pair.Key != arrayName))
+            {
+                flat[pair.Key] = pair.Value?.DeepClone();
+            }
+            foreach (var pair in endpoint.Where(pair => pair.Key != "users"))
+            {
+                flat[pair.Key] = pair.Value?.DeepClone();
+            }
+            if (endpoint["users"] is JsonArray users)
+            {
+                foreach (var pair in SingleSettingsObject(users, "users"))
+                {
+                    flat[pair.Key] = pair.Value?.DeepClone();
+                }
+            }
+            settings = flat;
+        }
+        else if (!newFormat && settings[arrayName] is not JsonArray)
+        {
+            var endpoint = new JsonObject();
+            if (usesVnext)
+            {
+                endpoint["address"] = settings["address"]?.DeepClone();
+                endpoint["port"] = settings["port"]?.DeepClone();
+                var user = new JsonObject();
+                foreach (var pair in settings.Where(pair => pair.Key is not ("address" or "port")))
+                {
+                    user[pair.Key] = pair.Value?.DeepClone();
+                }
+                endpoint["users"] = new JsonArray(user);
+            }
+            else
+            {
+                foreach (var pair in settings)
+                {
+                    endpoint[pair.Key] = pair.Value?.DeepClone();
+                }
+                if ((protocol is "socks" or "http") && (settings["user"] != null || settings["pass"] != null))
+                {
+                    var user = new JsonObject();
+                    foreach (var key in new[] { "user", "pass", "level", "email" })
+                    {
+                        if (endpoint.TryGetPropertyValue(key, out var value))
+                        {
+                            endpoint.Remove(key);
+                            user[key] = value;
+                        }
+                    }
+                    endpoint["users"] = new JsonArray(user);
+                }
+            }
+            settings = new JsonObject { [arrayName] = new JsonArray(endpoint) };
+        }
+
+        if (usesVnext)
+        {
+            if (settings["vnext"] is JsonArray vnext)
+            {
+                foreach (var endpoint in vnext.OfType<JsonObject>())
+                {
+                    if (endpoint["users"] is JsonArray users)
+                    {
+                        foreach (var user in users.OfType<JsonObject>())
+                        {
+                            NormalizeUser(user);
+                        }
+                    }
+                }
+            }
+            else
+            {
+                NormalizeUser(settings);
+            }
+        }
+        return settings;
+    }
+
+    private static JsonObject SingleSettingsObject(JsonArray items, string name)
+    {
+        if (items.Count != 1 || items[0] is not JsonObject item)
+        {
+            throw new InvalidOperationException($"Нельзя преобразовать {name}: требуется ровно один объект.");
+        }
+        return item;
+    }
+
+    private static void NormalizeUser(JsonObject user)
+    {
+        user.Remove("email");
+        user.Remove("security");
+        user["level"] = 0;
+    }
+
     public static void CreateSetArchive(string setDirectory, string archivePath, int folderCount)
     {
         if (File.Exists(archivePath))
@@ -426,7 +559,8 @@ public class XKeenExportService
     private static async Task<string> BuildOutboundsJsonAsync(
         Config config,
         ProfileItem profile,
-        string? spiderXOverride)
+        string? spiderXOverride,
+        bool newFormat)
     {
         var builderResult = await CoreConfigContextBuilder.Build(config, profile);
         var result = new CoreConfigV2rayService(builderResult.Context).GenerateClientConfigContent();
@@ -446,7 +580,7 @@ public class XKeenExportService
             throw new InvalidOperationException("Прокси-outbound не сформирован.");
         }
 
-        return JsonUtils.Serialize(NormalizeOutboundsForXKeen(proxy, spiderXOverride));
+        return JsonUtils.Serialize(NormalizeOutboundsForXKeen(proxy, spiderXOverride, newFormat));
     }
 
     private static string NormalizeSetDirectoryName(string sectionName)
