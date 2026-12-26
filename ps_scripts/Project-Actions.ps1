@@ -28,6 +28,7 @@ switch ($Action) {
     'BuildReplacements' { . (Join-Path $PSScriptRoot 'Project-V2RayN.ps1'); InvokeV2RayNBuild $Request; break }
     'CompareXKeenSets' { . (Join-Path $PSScriptRoot 'Project-V2RayN.ps1'); InvokeV2RayNCompare $Request; break }
     'FindCustomChanges' { . (Join-Path $PSScriptRoot 'Project-V2RayN.ps1'); InvokeV2RayNFind $Request; break }
+    'InspectRuntime' { & (Join-Path $PSScriptRoot 'Project-RuntimeAudit.ps1') -Request $Request; break }
     'RuntimeLog' { . (Join-Path $PSScriptRoot 'Project-V2RayN.ps1'); InvokeV2RayNRuntimeLog $Request; break }
     'V2RayNStatus' { . (Join-Path $PSScriptRoot 'Project-V2RayN.ps1'); Write-Output ((V2RayNSettings)|ConvertTo-Json -Compress); RunTool (ToolPath (LocalTools) 'dotnet') @('--version') $ProjectRoot 'dotnet-version' @{} @(0) 60; break }
     'WorkflowVerify' { & (Join-Path $PSScriptRoot 'Project-WorkflowValidation.ps1') -Mode Verify -Request $Request; break }

@@ -22,7 +22,8 @@
     "application_project": "v2rayN/v2rayN/v2rayN.csproj",
     "test_project": "v2rayN/ServiceLib.Tests/ServiceLib.Tests.csproj",
     "replacement_output": "working_data/v2rayn/replacement_bins",
-    "framework": "net10.0-windows10.0.19041.0"
+    "framework": "net10.0-windows10.0.19041.0",
+    "replacement_delivery_root": "replacement_bins"
   },
   "runner": {
     "project_action_overrides": [

@@ -35,11 +35,13 @@ Compared with the upstream `2dust/v2rayN` project, this repository adds:
 - manual Windows x64 Light, Medium, and Full build workflows;
 - repository maintenance, build, and comparison scripts in `ps_scripts`.
 
+Detailed behavior, limits, source files and checks are indexed in [Custom features](project_items/v2rayn/docs/CUSTOM_FEATURES.md) (Russian).
+
 ### TUN startup reliability
 
 This build addresses cases where v2rayN TUN mode does not start reliably after Windows logon or on the first application launch and begins working only after restarting v2rayN.
 
-The custom startup flow supports delayed TUN activation:
+The Windows WPF application supports delayed TUN activation:
 
 ```text
 v2rayN.exe -tundelay <seconds>
@@ -60,7 +62,7 @@ The observation period is stored in `finetunes.ini`:
 TunStartObservationSeconds=20
 ```
 
-Valid values are 20–300 seconds. These changes improve startup recovery but do not guarantee that every possible Windows, driver, network, Xray, or sing-box TUN problem is fixed.
+Valid values are 20–300 seconds; restart the application after changing this setting. These changes improve startup recovery but do not guarantee that every possible Windows, driver, network, Xray, or sing-box TUN problem is fixed.
 
 Custom Xray JSON profiles, including HAPP configurations, retain the first valid SOCKS inbound port for the TUN pre-core connection. The application starts the main core, waits for its proxy port, then applies the same observation and retry policy to the TUN pre-core. Disabling TUN cancels pending observation or retry delays so the queued reload without TUN can proceed.
 
@@ -74,7 +76,7 @@ Logs identify the reload request number and source, core load number, main/pre-c
 
 ### HWID and custom subscription HTTP headers
 
-Subscription requests can use custom HTTP headers loaded from `hwid` or `agent_v` next to the application. The application checks `hwid` first and falls back to `agent_v`. It logs the safe server address and effective request headers for diagnostics; credentials and URL query parameters are not logged.
+Subscription requests can use custom HTTP headers loaded from `hwid` or `agent_v` next to the application. The application checks `hwid` first and falls back to `agent_v`. The `SUBSCRIPTION REQUEST` diagnostic block records the server origin, selected User-Agent and file headers, masking recognized sensitive headers. It omits the URL path, user information and query; it is not a complete HTTP-request dump.
 
 The `x_hwid` or `x-hwid` entry supplies the device identifier sent in the `x-hwid` request header. The same file can supply the User-Agent, operating system and device model headers.
 
@@ -102,11 +104,15 @@ Both files accept either `key=value` or the preferred `key value` format. One or
 
 Custom User-Agent values are passed unchanged through both HTTP download paths, including values outside the standard User-Agent product format. The HttpClient download path also automatically decompresses HTTP responses.
 
+File headers override matching per-subscription headers without case sensitivity. User-Agent is selected from the file, then the subscription User-Agent, then the application version. An existing empty or unreadable `hwid` does not cause fallback to `agent_v`. Changes are read at the next subscription-update cycle.
+
+`x-hwid`, device headers and User-Agent remain visible in this diagnostic block. Other log messages, including failed subscription imports, may contain private configuration data; review logs before sharing.
+
 ### Subscription import and VLESS export
 
-The subscription settings window can import subscription URLs from a plain-text file. Put one URL on each line. Blank lines and comments are skipped.
+In subscription settings, click **Import subscriptions from file** and select a UTF-8 text file with one absolute HTTP/HTTPS URL per line. Blank lines, comments and invalid URLs are skipped. This adds subscription entries; update them separately to download profiles.
 
-Subscription names are derived from the main domain label. For example, `ent.xtls.win` produces `xtls`. If that name already exists, the next names are `xtls-2`, `xtls-3`, and so on; the suffix `-1` is not used.
+Subscription names use the penultimate domain label; public suffixes are not analyzed. For example, `ent.xtls.win` produces `xtls`. If that name already exists, the next names are `xtls-2`, `xtls-3`, and so on; the suffix `-1` is not used.
 
 After every successful subscription update, the application creates or refreshes:
 
@@ -120,7 +126,7 @@ The exporter uses the first available source in this order:
 2. A single Xray JSON configuration or an array of configurations. Each configuration contributes at most one link: the first usable server/user from its first VLESS outbound. The JSON `remarks` supplies the display name, falling back to the server address.
 3. VLESS links rebuilt from the imported v2rayN profiles.
 
-For Xray JSON input, supported fields include TLS/Reality settings, TCP, WebSocket, xHTTP and gRPC transport options, `finalmask` exported as `fm`, and xHTTP `extra`. An explicitly empty Reality `spiderX` is preserved as `spx=`; gRPC `mode` or `multiMode` is mapped to `multi` or `gun`.
+For Xray JSON link extraction, both legacy `settings.vnext` and flat `settings` are supported. A complete imported `Custom` JSON is passed to the core without automatic migration between these formats; its startup compatibility depends on the selected core. Supported link fields include TLS/Reality settings, TCP, WebSocket, xHTTP and gRPC transport options, `finalmask` exported as `fm`, and xHTTP `extra`. An explicitly empty Reality `spiderX` is preserved as `spx=`; gRPC `mode` or `multiMode` is mapped to `multi` or `gun`.
 
 Links are sorted by the complete decoded name after `#`, trimmed of surrounding whitespace, using ordinal comparison without case sensitivity. Leading flags and symbols remain part of the name; an absent or empty name uses the server host. Equal names are ordered by the complete link for deterministic output. Existing files are replaced. The `subs_links` directory and local subscription input/download files are runtime data and are not intended to be committed to Git.
 
@@ -128,7 +134,7 @@ Links are sorted by the complete decoded name after `#`, trimmed of surrounding 
 
 The former **Promotion** command is replaced by **XKeen** in both supported user interfaces. In the Windows toolbar it uses a router icon.
 
-The application reads `xkeen_sets.ini` strictly from the directory containing `v2rayN.exe`. The tracked [xkeen_sets.ini](xkeen_sets.ini) file is an example:
+XKeen reads `xkeen_sets.ini` from the application data directory: normally the EXE directory in portable mode, or `%LOCALAPPDATA%/v2rayN` when data is stored there. The tracked [xkeen_sets.ini](xkeen_sets.ini) file is an example:
 
 ```ini
 [Params]
@@ -149,7 +155,7 @@ If no address matches, the selector is checked against the profile display name.
 
 The optional suffix `, spx="value"` applies an explicit `spiderX` override to every server listed on that `content` line; `spx=""` deliberately writes an empty value. If a subscription or server is not found, its numbered directory remains empty and the problem is included in the final report.
 
-The export recreates the `xkeen_sets` directory next to the application:
+The export deletes previous results and recreates `xkeen_sets` in the same data directory after reading the INI and finding at least one set. Save any results you need before exporting again:
 
 ```text
 xkeen_sets/
@@ -182,7 +188,7 @@ The following manual GitHub Actions workflows are also available:
 | [Medium](https://github.com/PrtUsr1976/v2rayN/actions/workflows/build-windows-self-contained.yml) | Application and bundled .NET; no proxy cores | Add the required cores |
 | [Full](https://github.com/PrtUsr1976/v2rayN/actions/workflows/build-windows-full.yml) | Application, bundled .NET, and proxy cores | Ready-to-use package |
 
-All three custom workflows target Windows x64 and include `agent_v` next to `v2rayN.exe`.
+All three custom workflows target Windows x64 and include the AmazTool updater and `agent_v` next to `v2rayN.exe`. Their contents are described here; GitHub Actions were not run during the documentation audit.
 
 ### Project structure and workflow
 
@@ -196,11 +202,11 @@ pwsh -File .\ps_scripts\Invoke-CodexWorkflow.ps1 -InitializeChat
 
 Register each complete request and execute it in a separate runner invocation, using the current CODEX_THREAD_ID and a fresh request ID. Check the actual exit code and the saved result. See [AGENTS.md](AGENTS.md), the [workflow rules](project_rules/EDIT_RULES.md) and the [action catalog](ps_scripts/README.md).
 
-Project actions include TestServiceLib, BuildReplacements, CompareXKeenSets, FindCustomChanges and RuntimeLog. GitStatus/GitDiff inspect the repository; GitSave creates an explicitly requested commit, and GitPush publishes it separately. The former standalone scripts and their shared task JSON files have been replaced.
+Project actions include TestServiceLib, BuildReplacements, CompareXKeenSets, InspectRuntime, FindCustomChanges and RuntimeLog. GitStatus/GitDiff inspect the repository; GitSave creates an explicitly requested commit, and GitPush publishes it separately. The former standalone scripts and their shared task JSON files have been replaced.
 
-The `replacement_bins` directory contains three replacement files. For an upgrade between versions, use a complete build/publish output with its updated dependencies.
+BuildReplacements publishes the complete framework-dependent Windows x64 application and AmazTool updater into a fresh `working_data/v2rayn/replacement_bins/<request-id>` directory, including dependencies, native libraries, translations, deps.json and runtimeconfig.json.
 
-BuildReplacements writes to `working_data/v2rayn/replacement_bins`, preserving the existing sibling `../newbins`. Machine-specific tool paths and read-only roots for older local examples are configured in the ignored `toolchains.local.json`; `toolchains.example.json` documents the fields. Canonical runtime checksums and project adaptations are recorded in `ps_scripts/WORKFLOW_RUNTIME.json`.
+When the writable `replacement_bins` file root is configured in the ignored `toolchains.local.json`, BuildReplacements delivers only files added or changed since the last verified delivery, using SHA-256. The complete baseline is stored in `working_data/v2rayn/build/replacement-receipt.json`, independently of the delivery directory. An unchanged build copies nothing; missing baseline means an initial full delivery. `toolchains.example.json` documents the fields. User HWID files and runtime settings are preserved. `replacement-manifest.json` records the delivered file set. Canonical runtime checksums and project adaptations are recorded in `ps_scripts/WORKFLOW_RUNTIME.json`.
 
 Unit tests cover TUN startup arguments/settings, subscription headers and nonstandard User-Agent values, TXT subscription import, original/JSON VLESS export, custom JSON SOCKS-port detection, and XKeen selectors, output normalization, readme formatting and ZIP contents.
 
@@ -230,11 +236,13 @@ Unit tests cover TUN startup arguments/settings, subscription headers and nonsta
 - ручные варианты сборки Windows x64 Light, Medium и Full;
 - PowerShell-скрипты обслуживания, сборки и сравнения в `ps_scripts`.
 
+Полная карта доработок, их ограничений, исходников и проверок — в [CUSTOM_FEATURES.md](project_items/v2rayn/docs/CUSTOM_FEATURES.md).
+
 ### Исправление запуска TUN
 
 Эта модификация предназначена для случаев, когда режим TUN в v2rayN не запускается после входа в Windows, не работает при первом запуске или начинает работать только после повторного запуска программы.
 
-Параметр:
+В Windows WPF параметр:
 
 ```text
 v2rayN.exe -tundelay <секунды>
@@ -242,7 +250,7 @@ v2rayN.exe -tundelay <секунды>
 
 позволяет сначала запустить программу без TUN, а затем включить TUN с заданной задержкой. При `-tundelay 0` автоматическое включение TUN отключено.
 
-Для Xray и sing-box в Windows также добавлены наблюдение за запуском TUN, до трёх попыток с паузой пять секунд и переход к запуску выбранного сервера без TUN, если все попытки завершились неудачно. Время наблюдения задаётся параметром `TunStartObservationSeconds` в файле `finetunes.ini`.
+Для Xray и sing-box в Windows также добавлены наблюдение за запуском TUN, до трёх попыток с паузой пять секунд и переход к запуску выбранного сервера без TUN, если все попытки завершились неудачно. Время наблюдения задаётся параметром `TunStartObservationSeconds` в файле `finetunes.ini`: допустимы 20–300 секунд, по умолчанию 20. После изменения перезапустите приложение.
 
 Изменения повышают надёжность запуска и упрощают диагностику, но не гарантируют устранение всех возможных проблем TUN, драйверов или сети.
 
@@ -258,7 +266,7 @@ v2rayN.exe -tundelay <секунды>
 
 ### HWID и пользовательские заголовки подписки
 
-Добавлена загрузка HWID и произвольных пользовательских HTTP-заголовков запросов подписки из файлов `hwid` и `agent_v`. Программа сначала ищет файл `hwid` рядом с `v2rayN.exe`, а при его отсутствии использует `agent_v`. Значение `x_hwid` или `x-hwid` из выбранного файла передаётся серверу в заголовке `x-hwid`; в том же файле можно указать User-Agent, ОС и модель устройства. В журнал записываются безопасный адрес сервера и итоговые заголовки; данные авторизации и параметры URL не раскрываются.
+Добавлена загрузка HWID и произвольных пользовательских HTTP-заголовков запросов подписки из файлов `hwid` и `agent_v`. Программа сначала ищет файл `hwid` рядом с `v2rayN.exe`, а при его отсутствии использует `agent_v`. Значение `x_hwid` или `x-hwid` из выбранного файла передаётся серверу в заголовке `x-hwid`; в том же файле можно указать User-Agent, ОС и модель устройства. Блок `SUBSCRIPTION REQUEST` содержит адрес сервера без пути, userinfo и query, выбранный User-Agent и заголовки файла. Распознаваемые чувствительные заголовки маскируются; этот блок не является полным дампом HTTP-запроса.
 
 Пример файла `hwid` (в `agent_v` используется тот же формат; идентификатор ниже условный):
 
@@ -274,11 +282,15 @@ x_device_model VirtualBox
 
 Нестандартные значения User-Agent передаются без преобразования обоими способами HTTP-загрузки. При загрузке через HttpClient также включена автоматическая распаковка HTTP-ответов.
 
+Заголовки файла имеют приоритет над одноимёнными заголовками отдельной подписки без учёта регистра. User-Agent выбирается из файла, затем из настройки User-Agent подписки, затем используется версия приложения. Существующий пустой или недоступный `hwid` не переключает чтение на `agent_v`. Изменения файла читаются при следующем цикле обновления подписок.
+
+Значения `x-hwid`, заголовков устройства и User-Agent в этом блоке не маскируются. Другие сообщения журнала, включая ошибки импорта подписок, могут содержать приватные конфигурации; проверяйте журнал перед передачей.
+
 ### Импорт и экспорт подписок
 
-В окне настройки подписок можно импортировать текстовый файл, содержащий по одному URL в строке. Пустые строки и комментарии пропускаются.
+В окне настройки подписок нажмите **Import subscriptions from file** и выберите UTF-8 TXT: один абсолютный HTTP/HTTPS URL в строке. Пустые строки, комментарии и неверные URL пропускаются. Импорт добавляет записи подписок; для скачивания профилей затем выполните их обновление.
 
-Имя подписки создаётся из основной части домена. Например, для `ent.xtls.win` используется имя `xtls`. При совпадении имён создаются `xtls-2`, `xtls-3` и далее; имя `xtls-1` не используется.
+Имя подписки создаётся из предпоследней части домена без анализа публичных суффиксов. Например, для `ent.xtls.win` используется имя `xtls`. При совпадении имён создаются `xtls-2`, `xtls-3` и далее; имя `xtls-1` не используется.
 
 После каждого успешного обновления подписки рядом с программой создаётся или обновляется:
 
@@ -292,7 +304,7 @@ subs_links/<имя-подписки>.txt
 2. Одна конфигурация Xray JSON или массив конфигураций. Для каждой берётся не более одной ссылки: первый пригодный сервер/пользователь из первого VLESS-outbound. Имя берётся из `remarks`, а при его отсутствии — из адреса сервера.
 3. VLESS-ссылки, сформированные из импортированных профилей v2rayN.
 
-Для Xray JSON поддерживаются поля TLS/Reality, параметры транспортов TCP, WebSocket, xHTTP и gRPC, `finalmask` с экспортом в `fm` и xHTTP `extra`. Явно пустой Reality `spiderX` сохраняется как `spx=`; gRPC `mode` или `multiMode` преобразуется в `multi` либо `gun`.
+При извлечении VLESS-ссылок из Xray JSON поддерживаются старый `settings.vnext` и плоский `settings`. Полный импортированный `Custom` JSON передаётся ядру без автоматической миграции между форматами; совместимость его запуска зависит от выбранного ядра. Для ссылок поддерживаются поля TLS/Reality, параметры транспортов TCP, WebSocket, xHTTP и gRPC, `finalmask` с экспортом в `fm` и xHTTP `extra`. Явно пустой Reality `spiderX` сохраняется как `spx=`; gRPC `mode` или `multiMode` преобразуется в `multi` либо `gun`.
 
 Ссылки сортируются по полному декодированному имени после `#` без окружающих пробелов, с порядковым сравнением без учёта регистра. Начальные флаги и значки участвуют в сортировке; при отсутствии или пустом имени используется адрес хоста. При одинаковых именах порядок определяется полной ссылкой. Старое содержимое файла перезаписывается. Папка `subs_links`, входные файлы подписок и загруженные конфигурации являются локальными данными и не предназначены для Git.
 
@@ -300,7 +312,7 @@ subs_links/<имя-подписки>.txt
 
 Команда «Продвижение» заменена кнопкой **XKeen**. Функция доступна в WPF и Avalonia; в панели Windows используется значок роутера.
 
-Программа ищет `xkeen_sets.ini` строго рядом с `v2rayN.exe`. Корневой файл [xkeen_sets.ini](xkeen_sets.ini) служит примером формата:
+XKeen читает `xkeen_sets.ini` из рабочей папки приложения: в портативном режиме это папка EXE, при хранении данных в AppData — `%LOCALAPPDATA%/v2rayN`. Корневой файл [xkeen_sets.ini](xkeen_sets.ini) служит примером формата:
 
 ```ini
 [Params]
@@ -321,7 +333,7 @@ content = arza(no1), spx=""
 
 Необязательное окончание `, spx="значение"` явно переопределяет `spiderX` для всех серверов в этой строке `content`; запись `spx=""` намеренно задаёт пустое значение.
 
-Перед экспортом старая папка `xkeen_sets` полностью очищается. В найденных позициях создаётся `04_outbounds.json` на основе актуального профиля и штатного генератора Xray. Результат содержит прокси-outbound с тегом `vless-reality`, а также outbounds `direct` и `block`. Для `spiderX` действует приоритет: явное значение `spx` из `xkeen_sets.ini`; точная исходная VLESS-ссылка из `subs_links`; профиль v2rayN, если сохранённая ссылка не найдена. В найденной исходной ссылке `spx=%2F` преобразуется в `/`, явно указанный `spx=` остаётся пустым, а при отсутствии параметра `spx` используется значение по умолчанию `/`. Если подписка или сервер не найдены, соответствующая папка остаётся пустой, а ошибка добавляется в итоговый отчёт.
+После чтения INI и обнаружения хотя бы одного набора старая папка `xkeen_sets` в той же рабочей папке полностью очищается. Сохраните нужные результаты до повторного экспорта. В найденных позициях создаётся `04_outbounds.json` на основе актуального профиля и штатного генератора Xray. Результат содержит прокси-outbound с тегом `vless-reality`, а также outbounds `direct` и `block`. Для `spiderX` действует приоритет: явное значение `spx` из `xkeen_sets.ini`; точная исходная VLESS-ссылка из `subs_links`; профиль v2rayN, если сохранённая ссылка не найдена. В найденной исходной ссылке `spx=%2F` преобразуется в `/`, явно указанный `spx=` остаётся пустым, а при отсутствии параметра `spx` используется значение по умолчанию `/`. Если подписка или сервер не найдены, соответствующая папка остаётся пустой, а ошибка добавляется в итоговый отчёт.
 
 В корне каждого `set_N` создаётся `readme.txt`: сначала нумерованный список имён серверов с именами подписок, по две записи в строке, затем через пустую строку — доступные VLESS-ссылки. Приоритет у исходных ссылок из `subs_links`. Рядом создаётся архив `set_N.zip`, содержащий `readme.txt` и все нумерованные папки, включая пустые.
 
@@ -341,7 +353,7 @@ content = arza(no1), spx=""
 
 Для сборки `7.25.6.alex` запустите нужный ручной workflow в [GitHub Actions](https://github.com/PrtUsr1976/v2rayN/actions), выбрав ветку `v7_25_6`. В [GitHub Releases](https://github.com/PrtUsr1976/v2rayN/releases) размещены ранее опубликованные сборки; перед установкой проверьте их версию.
 
-Во все три варианта Windows x64 включается `agent_v` рядом с `v2rayN.exe`. Light содержит приложение и библиотеки и требует установленного .NET 10 Desktop Runtime и отдельно добавленных прокси-ядер; Medium включает .NET, но требует ядер; Full включает и .NET, и ядра.
+Во все три варианта Windows x64 включаются помощник обновления AmazTool и `agent_v` рядом с `v2rayN.exe`. Здесь описан состав workflow; при проверке документации GitHub Actions не запускались. Light содержит приложение и библиотеки и требует установленного .NET 10 Desktop Runtime и отдельно добавленных прокси-ядер; Medium включает .NET, но требует ядер; Full включает и .NET, и ядра.
 
 ### Структура проекта и общий раннер
 
@@ -355,11 +367,11 @@ pwsh -File .\ps_scripts\Invoke-CodexWorkflow.ps1 -InitializeChat
 
 Полный запрос с текущим CODEX_THREAD_ID и новым id отдельно регистрируется и отдельно исполняется. После завершения проверяются фактический код возврата и сохранённый result. Порядок — в [AGENTS.md](AGENTS.md), [правилах запуска](project_rules/EDIT_RULES.md) и [каталоге действий](ps_scripts/README.md).
 
-Для проекта доступны TestServiceLib, BuildReplacements, CompareXKeenSets, FindCustomChanges и RuntimeLog. Состояние и diff читаются через GitStatus/GitDiff. GitSave создаёт коммит по явному поручению, а GitPush выполняет отдельную отправку. Прежние самостоятельные скрипты и общие JSON-задания заменены именованными действиями.
+Для проекта доступны TestServiceLib, BuildReplacements, CompareXKeenSets, InspectRuntime, FindCustomChanges и RuntimeLog. Состояние и diff читаются через GitStatus/GitDiff. GitSave создаёт коммит по явному поручению, а GitPush выполняет отдельную отправку. Прежние самостоятельные скрипты и общие JSON-задания заменены именованными действиями.
 
-Набор `replacement_bins` содержит три файла замены. Для перехода между версиями используйте полный результат build/publish с обновлёнными зависимостями.
+BuildReplacements формирует полный framework-dependent Windows x64 publish приложения и помощника обновления AmazTool в новой папке `working_data/v2rayn/replacement_bins/<request-id>`. В комплект входят зависимости, нативные библиотеки, переводы, deps.json и runtimeconfig.json.
 
-BuildReplacements сохраняет пакет в `working_data/v2rayn/replacement_bins`; прежняя соседняя папка `../newbins` не затрагивается. Локальные пути программ и корни чтения старых примеров задаются в игнорируемом `toolchains.local.json`; поля показаны в `toolchains.example.json`. Канонические SHA runtime и проектные адаптации перечислены в `ps_scripts/WORKFLOW_RUNTIME.json`.
+Если в игнорируемом `toolchains.local.json` настроен корень записи `replacement_bins`, BuildReplacements копирует туда только новые и изменённые с последней подтверждённой поставки файлы, сравнивая SHA-256. Полный эталон хранится в `working_data/v2rayn/build/replacement-receipt.json` отдельно от папки доставки. При отсутствии изменений ничего не копируется; при отсутствии эталона выполняется начальная полная поставка. Поля показаны в `toolchains.example.json`. Пользовательские HWID и рабочие настройки сохраняются; состав комплекта записывается в `replacement-manifest.json`. Канонические SHA runtime и проектные адаптации перечислены в `ps_scripts/WORKFLOW_RUNTIME.json`.
 
 Модульные тесты проверяют параметры и настройки запуска TUN, заголовки подписки и нестандартный User-Agent, импорт TXT, экспорт исходных/JSON VLESS-ссылок, определение SOCKS-порта пользовательских JSON-конфигураций, селекторы XKeen, нормализацию конфигов, оформление readme и содержимое ZIP.
 

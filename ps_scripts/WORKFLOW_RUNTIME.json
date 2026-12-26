@@ -85,9 +85,9 @@
       "sha256": "6855BE2B62B9611D0E71CE1235D121FCDDD3358F2E29863A87A53DAD37370626",
       "bytes": 941,
       "customized": true,
-      "installed_sha256": "94F2F6A9EA2F41F61B02920688FD64F04974C4BD41DF46D0106AA5BEEDD81A2A",
-      "installed_bytes": 8570,
-      "customization": "Trusted project actions, .NET edits, pinned upstream integration, source/build and external-root resource claims."
+      "installed_sha256": "03AC6D27F1EE9ED7113DAC46C16E9BAA405C6691951CE73E7607913AC661735A",
+      "installed_bytes": 9206,
+      "customization": "Trusted project actions, .NET edits, pinned integration, full app/updater publish, delta delivery and read-only runtime inspection."
     },
     {
       "path": "ps_scripts/Workflow-Requests.ps1",

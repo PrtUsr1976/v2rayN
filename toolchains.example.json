@@ -19,6 +19,12 @@
       "toolchain_key": "legacy_workspace_root",
       "ready": false,
       "writable": false
+    },
+    "replacement_bins": {
+      "toolchain_key": "replacement_bins_root",
+      "ready": false,
+      "writable": true
     }
-  }
+  },
+  "replacement_bins_root": null
 }

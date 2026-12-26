@@ -55,44 +55,109 @@ function InvokeV2RayNTests($Request) {
     $Arguments += @('--','--report-trx')
     RunTool (ToolPath (LocalTools) 'dotnet') $Arguments $ProjectRoot 'servicelib-tests' @{} @(0) 900
 }
+function V2RayNDelivery {
+    $Name = [string](Field (V2RayNSettings) 'replacement_delivery_root' '')
+    if (-not $Name) { return $null }
+    $Profile = Field (Field (LocalTools) 'file_roots') $Name
+    if (-not (Field $Profile 'ready' $false)) { return $null }
+    return FileRoot ([pscustomobject]@{root=$Name}) $true
+}
+function V2RayNDeliveryPlan($Records,$Previous,[string]$Destination) {
+    $PriorFiles = @{}
+    $BaselineKnown = $false
+    if ($null -ne $Previous -and (Field $Previous 'schema_version' 0) -eq 2 -and (Field $Previous 'delivery' '') -ieq $Destination) {
+        $OldFiles = @(Field $Previous 'files' @())
+        $Verified = (Field $Previous 'delivery_verified' $false) -eq $true
+        # Migrate the previous successful full delivery without relying on newbins.
+        if (-not $Verified) { $Verified = $OldFiles.Count -gt 0 -and (Field $Previous 'delivered_files' -1) -eq $OldFiles.Count }
+        if ($Verified) {
+            foreach ($File in $OldFiles) {
+                if ($File.sha256 -notmatch '^[A-Fa-f0-9]{64}$' -or $PriorFiles.ContainsKey($File.path)) { throw 'Invalid previous delivery receipt.' }
+                $PriorFiles[$File.path] = $File.sha256
+            }
+            $BaselineKnown = $true
+        }
+    }
+    $CurrentFiles = @{}
+    $Selected = [Collections.Generic.List[object]]::new()
+    $New = [Collections.Generic.List[string]]::new()
+    $Changed = [Collections.Generic.List[string]]::new()
+    foreach ($File in $Records) {
+        $CurrentFiles[$File.path] = $true
+        if (-not $PriorFiles.ContainsKey($File.path)) { $New.Add($File.path); $Selected.Add($File) }
+        elseif ($File.sha256 -ine $PriorFiles[$File.path]) { $Changed.Add($File.path); $Selected.Add($File) }
+    }
+    $Removed = @($PriorFiles.Keys | Where-Object { -not $CurrentFiles.ContainsKey($_) } | Sort-Object)
+    return [pscustomobject]@{files=@($Selected.ToArray());new_files=@($New.ToArray());changed_files=@($Changed.ToArray());removed_files=$Removed;baseline_known=$BaselineKnown}
+}
 function InvokeV2RayNBuild($Request) {
     $Settings = V2RayNSettings
     $Skip = Field $Request 'skip_build' $false
     if ($Skip -isnot [bool]) { throw 'skip_build must be Boolean.' }
     $Digest = V2RayNDigest
     $Receipt = (DataPaths).component_data + '/build/replacement-receipt.json'
-    $Build = ProjectPath ('v2rayN/v2rayN/bin/Release/' + $Settings.framework)
-    $Names = @('v2rayN.exe','v2rayN.dll','ServiceLib.dll')
-    if ($Skip) {
-        $Previous = ReadWorkflowText (ProjectPath $Receipt) $Utf8 | ConvertFrom-Json
-        if ($Previous.source_sha256 -ne $Digest) { throw 'Source differs from the previous verified build; rebuild first.' }
-        foreach ($Name in $Names) {
-            if ((Get-FileHash -LiteralPath (Join-Path $Build $Name) -Algorithm SHA256).Hash -ne $Previous.artifacts.$Name) { throw 'Existing build artifacts changed; rebuild first.' }
-        }
-    } else {
-        RunTool (ToolPath (LocalTools) 'dotnet') @('build',(ProjectPath $Settings.application_project),'-c','Release','-p:EnableWindowsTargeting=true','--nologo') $ProjectRoot 'v2rayn-release' @{} @(0) 900
-    }
-    foreach ($Name in $Names) { if (-not (Test-Path -LiteralPath (Join-Path $Build $Name) -PathType Leaf)) { throw ('Missing build artifact: '+$Name) } }
-    if ((V2RayNDigest) -ne $Digest) { throw 'Application sources changed during build.' }
-    $Relative = [string]$Settings.replacement_output
-    $Output = ProjectPath $Relative
+    $Previous = $null
+    if (Test-Path -LiteralPath (ProjectPath $Receipt) -PathType Leaf) { $Previous = ReadWorkflowText (ProjectPath $Receipt) $Utf8 | ConvertFrom-Json }
+    $Base = [string]$Settings.replacement_output
     $Data = (ProjectPath ([string](DataPaths).component_data)).TrimEnd('\') + '\'
-    if (-not (LocalDataPath $Relative) -or -not $Output.StartsWith($Data,[StringComparison]::OrdinalIgnoreCase)) { throw 'Replacement output must remain inside component working_data.' }
-    if (Test-Path -LiteralPath $Output) { Remove-Item -LiteralPath $Output -Recurse -Force }
-    [void][IO.Directory]::CreateDirectory($Output)
-    $Hashes = [ordered]@{}
-    foreach ($Name in $Names) {
-        $Source = Join-Path $Build $Name
-        [IO.File]::Copy($Source,(Join-Path $Output $Name),$false)
-        $Hashes[$Name] = (Get-FileHash -LiteralPath $Source -Algorithm SHA256).Hash
+    if (-not (LocalDataPath $Base) -or -not (ProjectPath $Base).StartsWith($Data,[StringComparison]::OrdinalIgnoreCase)) { throw 'Replacement output must remain inside component working_data.' }
+    if ($Skip) {
+        if ((Field $Previous 'schema_version' 0) -ne 2 -or $Previous.source_sha256 -ne $Digest) { throw 'A complete publish receipt for the current sources is required; rebuild first.' }
+        $Relative = [string]$Previous.output
+        if (-not $Relative.StartsWith($Base+'/',[StringComparison]::OrdinalIgnoreCase)) { throw 'Invalid publish receipt path.' }
+        $Output = ProjectPath $Relative
+    } else {
+        $Relative = $Base + '/' + [string]$Request.id
+        $Output = ProjectPath $Relative
+        if (Test-Path -LiteralPath $Output) { throw 'Publish directory already exists; use a new request ID.' }
+        [void][IO.Directory]::CreateDirectory($Output)
+        $Arguments = @('publish',(ProjectPath $Settings.application_project),'-c','Release','-r','win-x64','--self-contained','false','-p:PublishSingleFile=false','-p:EnableWindowsTargeting=true','--nologo','-o',$Output)
+        RunTool (ToolPath (LocalTools) 'dotnet') $Arguments $ProjectRoot 'v2rayn-publish' @{} @(0) 900
+        $UpdaterProject = ProjectPath 'v2rayN/AmazTool/AmazTool.csproj'
+        $UpdaterArguments = @('publish',$UpdaterProject,'-c','Release','-r','win-x64','--self-contained','false','-p:PublishSingleFile=false','--nologo','-o',$Output)
+        RunTool (ToolPath (LocalTools) 'dotnet') $UpdaterArguments $ProjectRoot 'amaztool-publish' @{} @(0) 900
     }
-    foreach ($Name in @('agent_v','hwid')) {
-        $Source = ProjectPath $Name
-        if (Test-Path -LiteralPath $Source -PathType Leaf) { [IO.File]::Copy($Source,(Join-Path $Output $Name),$false) }
+    $Files = @(Get-ChildItem -LiteralPath $Output -Recurse -Force | Sort-Object FullName)
+    if (@($Files | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint }).Count) { throw 'Reparse point in publish output.' }
+    $Records = @($Files | Where-Object { -not $_.PSIsContainer } | ForEach-Object {
+        $Name = [IO.Path]::GetRelativePath($Output,$_.FullName).Replace('\','/')
+        if ($Name -match '(^|/)(hwid|agent_v|guiConfigs|guiLogs|xkeen_sets\.ini)(/|$)') { throw ('Private/runtime file in publish output: '+$Name) }
+        [pscustomobject]@{path=$Name;bytes=$_.Length;sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash}
+    })
+    foreach ($Name in @('v2rayN.exe','v2rayN.dll','ServiceLib.dll','v2rayN.deps.json','v2rayN.runtimeconfig.json','AmazTool.exe','AmazTool.dll','AmazTool.deps.json','AmazTool.runtimeconfig.json')) {
+        if ($Name -notin $Records.path) { throw ('Missing publish artifact: '+$Name) }
     }
-    $Result = [ordered]@{source_sha256=$Digest;artifacts=$Hashes;output=$Relative;configuration='Release'}
-    SaveText $Receipt ($Result|ConvertTo-Json -Depth 6)
-    Write-Output ('REPLACEMENT_BINS_OK '+$Relative)
+    if ($Skip) {
+        if ($Records.Count -ne @($Previous.files).Count) { throw 'Publish file set changed; rebuild first.' }
+        foreach ($Record in $Records) {
+            $Prior = @($Previous.files | Where-Object path -CEQ $Record.path)
+            if ($Prior.Count -ne 1 -or $Prior[0].sha256 -cne $Record.sha256) { throw ('Publish artifact changed: '+$Record.path) }
+        }
+    }
+    if ((V2RayNDigest) -ne $Digest) { throw 'Application sources changed during publish.' }
+    $Delivery = V2RayNDelivery
+    $Plan = $null
+    if ($null -ne $Delivery) {
+        $Plan = V2RayNDeliveryPlan $Records $Previous $Delivery.path
+        $DestinationRequest = [pscustomobject]@{root=$Delivery.name}
+        foreach ($Record in $Plan.files) { [void](ActionFilePath $DestinationRequest $Record.path $true) }
+        if ($Plan.files.Count -gt 0 -or $Plan.removed_files.Count -gt 0) { [void](ActionFilePath $DestinationRequest 'replacement-manifest.json' $true) }
+        foreach ($Record in $Plan.files) {
+            $Destination = ActionFilePath $DestinationRequest $Record.path $true
+            [void][IO.Directory]::CreateDirectory((Split-Path -Parent $Destination))
+            [IO.File]::Copy((Join-Path $Output $Record.path),$Destination,$true)
+            if ((Get-FileHash -LiteralPath $Destination -Algorithm SHA256).Hash -cne $Record.sha256) { throw ('Delivery hash mismatch: '+$Record.path) }
+        }
+        if ($Plan.files.Count -gt 0 -or $Plan.removed_files.Count -gt 0) {
+            $DeltaManifest = [ordered]@{schema_version=1;mode='delta';source_sha256=$Digest;publish_files=$Records.Count;files=$Plan.files;new_files=$Plan.new_files;changed_files=$Plan.changed_files;removed_files=$Plan.removed_files}
+            SaveActionText $DestinationRequest 'replacement-manifest.json' ($DeltaManifest|ConvertTo-Json -Depth 8)
+        }
+    }
+    $Result = [ordered]@{schema_version=2;source_sha256=$Digest;output=$Relative;configuration='Release';runtime='win-x64';self_contained=$false;files=$Records;delivery=$(if ($null -ne $Delivery) { $Delivery.path } else { $null });delivery_mode='delta';delivery_verified=($null -ne $Delivery);delivered_files=$(if ($null -ne $Plan) { $Plan.files.Count } else { 0 });new_files=$(if ($null -ne $Plan) { $Plan.new_files } else { @() });changed_files=$(if ($null -ne $Plan) { $Plan.changed_files } else { @() });removed_files=$(if ($null -ne $Plan) { $Plan.removed_files } else { @() })}
+    # The complete baseline is kept outside the user-cleared delivery directory.
+    SaveText $Receipt ($Result|ConvertTo-Json -Depth 8)
+    $Summary = [ordered]@{output=$Relative;publish_files=$Records.Count;delivery=$Result.delivery;delivery_mode='delta';baseline_known=$(if ($null -ne $Plan) { $Plan.baseline_known } else { $false });delivered_files=$Result.delivered_files;new_files=$Result.new_files;changed_files=$Result.changed_files;removed_files=$Result.removed_files}
+    Write-Output ('REPLACEMENT_BINS_OK '+($Summary|ConvertTo-Json -Compress -Depth 8))
 }
 function V2RayNCanonical($Value) {
     if ($null -eq $Value) { return $null }

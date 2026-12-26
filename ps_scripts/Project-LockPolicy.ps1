@@ -57,14 +57,22 @@ switch ($Action) {
         # The build receipt hashes the complete application source tree.
         $Sources = @('ps_scripts/Project-Actions.ps1','ps_scripts/Project-V2RayN.ps1') + @(V2RayNFiles @('v2rayN'))
         $Read = @('file|'+(Split-Path -Parent (ToolPath (LocalTools) 'dotnet')))
-        foreach ($Name in @('agent_v','hwid')) { $Read += 'file|'+(ProjectPath $Name) }
+        $Delivery = V2RayNDelivery
         $Write = @('v2rayn-dotnet-environment',('file|'+(Join-Path ([Environment]::GetFolderPath('UserProfile')) '.nuget/packages')),('file|'+(ProjectPath ([string](V2RayNSettings).replacement_output))),('file|'+(ProjectPath ((DataPaths).component_data+'/build'))))
-        foreach ($Project in @('ServiceLib','ServiceLib.UdpTest','v2rayN')) { foreach ($Directory in @('bin','obj')) { $Write += 'file|'+(ProjectPath ('v2rayN/'+$Project+'/'+$Directory)) } }
+        if ($null -ne $Delivery) { $Write += 'file|'+$Delivery.path }
+        foreach ($Project in @('ServiceLib','ServiceLib.UdpTest','v2rayN','AmazTool')) { foreach ($Directory in @('bin','obj')) { $Write += 'file|'+(ProjectPath ('v2rayN/'+$Project+'/'+$Directory)) } }
         return (WorkflowSourcePlan $Sources $Read $Write $Context)
     }
     'CompareXKeenSets' {
         $Read = @(('file|'+(V2RayNExternalPath $Request 'reference_root' 'reference_path' 'examples/xkeen_sets')),('file|'+(V2RayNExternalPath $Request 'actual_root' 'actual_path' 'examples/xkeen_sets_new')))
         return (WorkflowSourcePlan @('ps_scripts/Project-Actions.ps1','ps_scripts/Project-V2RayN.ps1') $Read @('file|'+(ProjectPath (SessionTempPath 'scratch/xkeen-comparison.json'))) $Context)
+    }
+    'InspectRuntime' {
+        $Relative = [string](Field $Request 'runtime_path' 'working_data/v_work/v2rayN')
+        if (-not (LocalDataPath $Relative)) { throw 'Runtime inspection is limited to working_data.' }
+        $Read = @('file|'+(ProjectPath $Relative),('file|'+(ProjectPath ((DataPaths).component_data+'/build/replacement-receipt.json'))))
+        $Write = @('file|'+(ProjectPath ((DataPaths).component_data+'/runtime_audit/'+$Request.id+'.json')))
+        return (WorkflowSourcePlan @('ps_scripts/Project-Actions.ps1','ps_scripts/Project-RuntimeAudit.ps1') $Read $Write $Context)
     }
     'RuntimeLog' {
         $Directory = V2RayNExternalPath $Request 'runtime_root' 'runtime_path' '.'
