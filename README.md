@@ -63,7 +63,7 @@ Valid values are 20–300 seconds. These changes improve startup recovery but do
 
 Custom Xray JSON profiles, including HAPP configurations, retain the first valid SOCKS inbound port for the TUN pre-core connection. The application starts the main core, waits for its proxy port, then applies the same observation and retry policy to the TUN pre-core. Disabling TUN cancels pending observation or retry delays so the queued reload without TUN can proceed.
 
-See [TUN startup fix and diagnostics](docs/TUN_STARTUP_FIX.md) for details.
+See [TUN startup fix and diagnostics](project_items/v2rayn/docs/TUN_STARTUP_FIX.md) for details.
 
 ### Core reloads and diagnostics
 
@@ -178,25 +178,23 @@ The following manual GitHub Actions workflows are also available:
 
 All three custom workflows target Windows x64 and include `agent_v` next to `v2rayN.exe`.
 
-### Maintenance scripts and tests
+### Project structure and workflow
 
-Run the PowerShell scripts from the repository root. The [PowerShell script rules](SCRIPTS_RULES.md) describe the fixed commands and local task files.
+The source tree remains in `v2rayN/` so upstream project references, the submodule path and existing GitHub Actions continue to use their original paths. Component documents, requirements and reports are stored in `project_items/v2rayn`; current rules are in `project_rules`. Reproducible data and logs use the ignored `working_data/` and `temp_fldr/` directories.
 
-| Script in `ps_scripts/` | Behavior |
-|---|---|
-| [Git-Status.ps1](ps_scripts/Git-Status.ps1) | Shows the repository, remotes, current branch, working-tree status and recent commits. |
-| [Find-CustomChanges.ps1](ps_scripts/Find-CustomChanges.ps1) | Searches custom implementation areas and matching Git history. |
-| [Codex-Inspect.ps1](ps_scripts/Codex-Inspect.ps1) | Provides status, source search, file-range reading and runtime-log inspection modes. |
-| [Test-ServiceLib.ps1](ps_scripts/Test-ServiceLib.ps1) | Runs ServiceLib tests in Release by default. |
-| [Build-ReplacementBins.ps1](ps_scripts/Build-ReplacementBins.ps1) | Builds Release and recreates `../newbins` with `v2rayN.exe`, `v2rayN.dll` and `ServiceLib.dll`; copies a local repository `hwid` file when present. |
-| [Compare-XKeenSets.ps1](ps_scripts/Compare-XKeenSets.ps1) | Compares reference and generated sets, ignoring JSON object-key order; defaults to `../examples/xkeen_sets` and `../examples/xkeen_sets_new`. |
-| [Edit-RepositoryFiles.ps1](ps_scripts/Edit-RepositoryFiles.ps1) | Applies replacements from the ignored `ps_scripts/edit_operations.json`, checking paths and expected match counts before writing. |
-| [Git-SaveToGithub.ps1](ps_scripts/Git-SaveToGithub.ps1) | Stages explicitly listed paths, creates a commit and pushes the current branch to `origin`; rejects configured private/generated paths and unrelated staged files. |
-| [Sync-Master.ps1](ps_scripts/Sync-Master.ps1) | Requires a clean working tree, fetches `origin/master`, switches to `master` and pulls with `--ff-only`. |
+Local work uses the shared `new-project` runner. Start a chat from the repository root with:
 
-`Git-SaveToGithub.ps1` reads `message` and `paths` from the ignored `ps_scripts/git_task.json` (or prompts for the JSON if it is absent). It deletes the task file after a successful push. Task-file formats and handling rules are documented in [SCRIPTS_RULES.md](SCRIPTS_RULES.md).
+```powershell
+pwsh -File .\ps_scripts\Invoke-CodexWorkflow.ps1 -InitializeChat
+```
 
-Added unit tests cover TUN startup arguments/settings, subscription headers and nonstandard User-Agent values, TXT subscription import, original/JSON VLESS export, custom JSON SOCKS-port detection, and XKeen selectors, output normalization, readme formatting and ZIP contents.
+Register each complete request and execute it in a separate runner invocation, using the current CODEX_THREAD_ID and a fresh request ID. Check the actual exit code and the saved result. See [AGENTS.md](AGENTS.md), the [workflow rules](project_rules/EDIT_RULES.md) and the [action catalog](ps_scripts/README.md).
+
+Project actions include TestServiceLib, BuildReplacements, CompareXKeenSets, FindCustomChanges and RuntimeLog. GitStatus/GitDiff inspect the repository; GitSave creates an explicitly requested commit, and GitPush publishes it separately. The former standalone scripts and their shared task JSON files have been replaced.
+
+BuildReplacements writes to `working_data/v2rayn/replacement_bins`, preserving the existing sibling `../newbins`. Machine-specific tool paths and read-only roots for older local examples are configured in the ignored `toolchains.local.json`; `toolchains.example.json` documents the fields. Canonical runtime checksums and project adaptations are recorded in `ps_scripts/WORKFLOW_RUNTIME.json`.
+
+Unit tests cover TUN startup arguments/settings, subscription headers and nonstandard User-Agent values, TXT subscription import, original/JSON VLESS export, custom JSON SOCKS-port detection, and XKeen selectors, output normalization, readme formatting and ZIP contents.
 
 ### Search terms
 
@@ -242,7 +240,7 @@ v2rayN.exe -tundelay <секунды>
 
 При импорте пользовательских JSON-конфигураций Xray, в том числе HAPP, сохраняется первый корректный входящий SOCKS-порт для подключения вспомогательного TUN-ядра. Сначала запускается основное ядро и ожидается его прокси-порт, затем для вспомогательного TUN-ядра выполняются наблюдение и повторные попытки. Ручное отключение TUN отменяет наблюдение или ожидание следующей попытки, позволяя продолжить ожидающий перезапуск без TUN.
 
-Подробности: [docs/TUN_STARTUP_FIX.md](docs/TUN_STARTUP_FIX.md).
+Подробности: [описание запуска TUN](project_items/v2rayn/docs/TUN_STARTUP_FIX.md).
 
 ### Перезапуски ядра и диагностика
 
@@ -332,25 +330,23 @@ content = arza(no1), spx=""
 
 Во все три варианта Windows x64 включается `agent_v` рядом с `v2rayN.exe`. Light содержит приложение и библиотеки и требует установленного .NET 10 Desktop Runtime и отдельно добавленных прокси-ядер; Medium включает .NET, но требует ядер; Full включает и .NET, и ядра.
 
-### Скрипты сопровождения и тесты
+### Структура проекта и общий раннер
 
-PowerShell-скрипты запускаются из корня репозитория. Правила фиксированных команд и локальных файлов заданий описаны в [SCRIPTS_RULES.md](SCRIPTS_RULES.md).
+Исходники остаются в `v2rayN/`, сохраняя пути проектов upstream, подмодуля и GitHub Actions. Документация, требования и существенные отчёты компонента находятся в `project_items/v2rayn`, действующие правила — в `project_rules`. Воспроизводимые данные и журналы размещаются в полностью исключённых из Git папках `working_data/` и `temp_fldr/`.
 
-| Скрипт в `ps_scripts/` | Действие |
-|---|---|
-| [Git-Status.ps1](ps_scripts/Git-Status.ps1) | Показывает репозиторий, удалённые адреса, текущую ветку, состояние файлов и последние коммиты. |
-| [Find-CustomChanges.ps1](ps_scripts/Find-CustomChanges.ps1) | Ищет собственные доработки в исходниках и соответствующей истории Git. |
-| [Codex-Inspect.ps1](ps_scripts/Codex-Inspect.ps1) | Предоставляет режимы проверки состояния, поиска, чтения диапазона строк и просмотра журналов программы. |
-| [Test-ServiceLib.ps1](ps_scripts/Test-ServiceLib.ps1) | Запускает тесты ServiceLib, по умолчанию в Release. |
-| [Build-ReplacementBins.ps1](ps_scripts/Build-ReplacementBins.ps1) | Собирает Release и пересоздаёт `../newbins` с `v2rayN.exe`, `v2rayN.dll`, `ServiceLib.dll`; при наличии копирует локальный файл `hwid` из репозитория. |
-| [Compare-XKeenSets.ps1](ps_scripts/Compare-XKeenSets.ps1) | Сравнивает эталонные и созданные наборы без учёта порядка ключей JSON; по умолчанию — `../examples/xkeen_sets` и `../examples/xkeen_sets_new`. |
-| [Edit-RepositoryFiles.ps1](ps_scripts/Edit-RepositoryFiles.ps1) | Выполняет замены из игнорируемого `ps_scripts/edit_operations.json`, проверяя пути и число совпадений до записи. |
-| [Git-SaveToGithub.ps1](ps_scripts/Git-SaveToGithub.ps1) | Добавляет явно перечисленные пути, создаёт коммит и отправляет текущую ветку в `origin`; отклоняет заданные приватные/генерируемые пути и посторонние файлы в индексе. |
-| [Sync-Master.ps1](ps_scripts/Sync-Master.ps1) | Требует чистого рабочего дерева, получает `origin/master`, переключается на `master` и выполняет обновление с `--ff-only`. |
+Работа выполняется через общий раннер `new-project`. Начало работы чата из корня репозитория:
 
-`Git-SaveToGithub.ps1` читает поля `message` и `paths` из игнорируемого `ps_scripts/git_task.json` либо запрашивает JSON, если файла нет. После успешной отправки файл задания удаляется. Форматы и правила работы с заданиями описаны в [SCRIPTS_RULES.md](SCRIPTS_RULES.md).
+```powershell
+pwsh -File .\ps_scripts\Invoke-CodexWorkflow.ps1 -InitializeChat
+```
 
-Добавлены модульные тесты параметров и настроек запуска TUN, заголовков подписки и нестандартного User-Agent, импорта TXT, экспорта исходных/JSON VLESS-ссылок, определения SOCKS-порта пользовательских JSON-конфигураций, а также селекторов XKeen, нормализации конфигов, оформления readme и содержимого ZIP.
+Полный запрос с текущим CODEX_THREAD_ID и новым id отдельно регистрируется и отдельно исполняется. После завершения проверяются фактический код возврата и сохранённый result. Порядок — в [AGENTS.md](AGENTS.md), [правилах запуска](project_rules/EDIT_RULES.md) и [каталоге действий](ps_scripts/README.md).
+
+Для проекта доступны TestServiceLib, BuildReplacements, CompareXKeenSets, FindCustomChanges и RuntimeLog. Состояние и diff читаются через GitStatus/GitDiff. GitSave создаёт коммит по явному поручению, а GitPush выполняет отдельную отправку. Прежние самостоятельные скрипты и общие JSON-задания заменены именованными действиями.
+
+BuildReplacements сохраняет пакет в `working_data/v2rayn/replacement_bins`; прежняя соседняя папка `../newbins` не затрагивается. Локальные пути программ и корни чтения старых примеров задаются в игнорируемом `toolchains.local.json`; поля показаны в `toolchains.example.json`. Канонические SHA runtime и проектные адаптации перечислены в `ps_scripts/WORKFLOW_RUNTIME.json`.
+
+Модульные тесты проверяют параметры и настройки запуска TUN, заголовки подписки и нестандартный User-Agent, импорт TXT, экспорт исходных/JSON VLESS-ссылок, определение SOCKS-порта пользовательских JSON-конфигураций, селекторы XKeen, нормализацию конфигов, оформление readme и содержимое ZIP.
 
 **Ключевые слова:** `v2rayN TUN не запускается`, `v2rayN зависает TUN`, `v2rayN TUN запускается только со второго раза`, `v2rayN agent_v`, `v2rayN пользовательские HTTP-заголовки`.
 

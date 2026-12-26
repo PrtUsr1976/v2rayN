@@ -1,0 +1,2232 @@
+[
+  {
+    "path": "v2rayN/.gitignore",
+    "bytes": 91,
+    "sha256": "F44C524A4C8F81620BB49A3B68562B090F436326FDC7D168A0604CE612FEE926"
+  },
+  {
+    "path": "v2rayN/AmazTool/AmazTool.csproj",
+    "bytes": 505,
+    "sha256": "B5ADA6239D1C179FB3894295C4DAB7C0D1916EF82D534EB4C413D8E94AE029E8"
+  },
+  {
+    "path": "v2rayN/AmazTool/Program.cs",
+    "bytes": 2687,
+    "sha256": "D31724B0E3237B1E7C976D1989554BCF3796FD831936D4CB77E4EADE14293E7E"
+  },
+  {
+    "path": "v2rayN/AmazTool/Resx/Resource.Designer.cs",
+    "bytes": 6762,
+    "sha256": "321FAC91F7C3DB6F4076AACC094243771E440401CAB1C65A739A262C48EE23F3"
+  },
+  {
+    "path": "v2rayN/AmazTool/Resx/Resource.resx",
+    "bytes": 7243,
+    "sha256": "7B558ADDF86BE766C050E0A609D8D9414B5BE82F34BBD276EAED4EBD28D01E1E"
+  },
+  {
+    "path": "v2rayN/AmazTool/Resx/Resource.zh-Hans.resx",
+    "bytes": 7169,
+    "sha256": "302A87B943A6DD91867A05934B57932471F5F2A1856329C0EA923C676D54F697"
+  },
+  {
+    "path": "v2rayN/AmazTool/Resx/Resource.zh-Hant.resx",
+    "bytes": 7178,
+    "sha256": "5FD54D986E3A1686CBA57FE0CDBBED71EA308F24AE8CBD03DAD757FFACEDDB46"
+  },
+  {
+    "path": "v2rayN/AmazTool/UpgradeApp.cs",
+    "bytes": 3892,
+    "sha256": "534AA8106AD02F8BDBDDB77FE2EBBA1DAC84635CDA5427B8CE78363C68FDD60D"
+  },
+  {
+    "path": "v2rayN/AmazTool/Utils.cs",
+    "bytes": 1179,
+    "sha256": "2C2395C37957E8A4516158A79021C688C90F366C5684E28D2D931A862A2FD344"
+  },
+  {
+    "path": "v2rayN/Directory.Build.props",
+    "bytes": 1755,
+    "sha256": "5516C790D6D1EAB04D308408DC4FB76724555303555DBB1871B246D634F145FB"
+  },
+  {
+    "path": "v2rayN/Directory.Packages.props",
+    "bytes": 2409,
+    "sha256": "23D7304D19BE9AD07A8CB646B9794C2798035F344885074A27FFC2E866D6E5D9"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/.editorconfig",
+    "bytes": 9203,
+    "sha256": "DC8D70F6131B5C908773CA5B2CBDF42ACF1F5432A7032220E55FCDE35514A9D7"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/.github/workflows/dotnet.yml",
+    "bytes": 512,
+    "sha256": "98CCCF79D0F834CE65A0F3FC9D60328EA2760472095DAEE8A1905643D5514DCE"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/.gitignore",
+    "bytes": 411,
+    "sha256": "907E10AD5B32D2E823E1D54F495AAE98C17FDAC0B787B2AF355F10863CD82271"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/LICENSE",
+    "bytes": 496,
+    "sha256": "2DE3E602C846AF9D165FA9113F1CCC1286FF3757983B678625F0D0F442CD89DA"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/README.md",
+    "bytes": 3055,
+    "sha256": "D347C650D23C4FC0F46254A986B2919D0FD08A9F3A906630D2CBC7F2AD5CCAFB"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Directory.Packages.props",
+    "bytes": 882,
+    "sha256": "6F02BB3BF2A4E1EC739CBAB5F6DB8B548CD250F2E0CA48CE311FEC03CB1FD631"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/Avalonia/.gitignore",
+    "bytes": 46,
+    "sha256": "D3BA3E4BC0C0FB0075F671A199275A09B8693978B386714EF9313461895BE487"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/Avalonia/App.axaml",
+    "bytes": 283,
+    "sha256": "4E5179BBDD22F9DB8AB9190E880F1A0F4C0192465E20818D8977879560AF4A53"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/Avalonia/App.axaml.cs",
+    "bytes": 1541,
+    "sha256": "09BE1078D628363212F7B7B598304A2983444200CF6FA5099D69EE351FCF9974"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/Avalonia/AvaloniaApp.csproj",
+    "bytes": 499,
+    "sha256": "401099550380BA2D26D1205C208B7A47CB6288759971A019D34D2449ADD2BEF3"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/Avalonia/MainViewModel.cs",
+    "bytes": 819,
+    "sha256": "FFF7B4D84F89715CA098678CFF76C792254E715F900D379AD6B94F7C4FE3B02D"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/Avalonia/MainWindow.axaml",
+    "bytes": 623,
+    "sha256": "6BCD2540CAA2C946B98A15AE0C73067224CF5901AA069B08F80806872C295612"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/Avalonia/MainWindow.axaml.cs",
+    "bytes": 415,
+    "sha256": "29BFDE36FD52F4CEFC26F5350C760E02CA593010A4620DA9942BBDE9E1632A4E"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/Avalonia/Program.cs",
+    "bytes": 683,
+    "sha256": "2321234F8988A374B285E2FB99B9B69BAD7F9CAEA6562E627226224C89AE512F"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/Console/Console.csproj",
+    "bytes": 282,
+    "sha256": "FF63D7ABC1D00AB4955CF558DC1BCA72CDC6038C801558C3C9BA4D780A64E840"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/Console/Program.cs",
+    "bytes": 523,
+    "sha256": "85ABB7AE652B5AC1B9CC691ADD90F5922FBFA0F73944A030C4131FEA68A149A8"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/WinForms/Form1.cs",
+    "bytes": 286,
+    "sha256": "4B8C9BEF1EFBAAC2102896FD29B8474A199BA6DC444001B35524E5F779147612"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/WinForms/Form1.Designer.cs",
+    "bytes": 2476,
+    "sha256": "3FF0649CC4CAE8B2F3CF5B600F831B2A6D832BDE1FF3BE1BCAF695C1B0DB3C4B"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/WinForms/Form1.resx",
+    "bytes": 2816,
+    "sha256": "7003B3E652B7BA6283DA618EEBBB791181DE3479AD7A232BC4EC42C0FEED8DBD"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/WinForms/Program.cs",
+    "bytes": 1342,
+    "sha256": "E679AC580048E63CCAD0A1899BD5B169EBB5A557C34E1DA7F2D47E5301516BFF"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/WinForms/WinForms.csproj",
+    "bytes": 361,
+    "sha256": "DD945642F13664209E645B68CECBC58BCCE5C738DB51401ACA850B06F88C7E05"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/Wpf/App.xaml",
+    "bytes": 328,
+    "sha256": "FCDB95235093B0CDAB8B802857DAAB1A1B6D3DC38C2F5CD6344D03CE18E6A074"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/Wpf/App.xaml.cs",
+    "bytes": 1431,
+    "sha256": "28F6B84DB943828628DF0633E2A632E1EA903F4133A24EAA02D9CC0B3B3FCBFF"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/Wpf/AssemblyInfo.cs",
+    "bytes": 591,
+    "sha256": "EE92E5DAA3059A02338AEDFE53AAE08AFF57385811351E6522CFCA4FC1DBFD6B"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/Wpf/MainViewModel.cs",
+    "bytes": 759,
+    "sha256": "D4B02FE5C9F0AEBA6A96A179EEAF226059D0EE0CA996DDC7EED5A2FB4753277E"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/Wpf/MainWindow.xaml",
+    "bytes": 690,
+    "sha256": "BE3B33DC72C29FF98145AB6EC751A7CAB8207C16D75A605E08651C34BA0087E6"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/Wpf/MainWindow.xaml.cs",
+    "bytes": 280,
+    "sha256": "941A4B0154648CB290B5F9826624F52EB7D35B4164BF18C7FFCB4DDD2D33FD58"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/Examples/Wpf/Wpf.csproj",
+    "bytes": 345,
+    "sha256": "7CC681A104A642AB7E6CF5D63052E8703DA47DB163651CE2DA98F8E5822659BC"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/GlobalHotKeys.sln",
+    "bytes": 8016,
+    "sha256": "B91263CD229C5D90C45C8A13ECA0B501B5D274356024771733B3411427B6D1F7"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/GlobalHotKeys.Test/GlobalHotKeys.Test.csproj",
+    "bytes": 1110,
+    "sha256": "76B1450453CCF17B50EAEDEC2E6BFAC3EC90EFB8CFD617784816F28A2C7EECE3"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/GlobalHotKeys.Test/HotKeyManagerTests.cs",
+    "bytes": 1239,
+    "sha256": "BB71A9DBF77F51602C8E2B060D1B81F2AE9E587F8A464CB86F26F5644A470E41"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/GlobalHotKeys/GlobalHotKeys.csproj",
+    "bytes": 271,
+    "sha256": "DC4984FD8AF6BBF440CF61C29BD85CFD1C9DE85D604CB01A9B3A330379586D6D"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/GlobalHotKeys/HotKey.cs",
+    "bytes": 180,
+    "sha256": "2A219AA791DA95E063B394FC179FFD8F7E5ADB62EAB4C746757ADBD14ADEB63B"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/GlobalHotKeys/HotKeyManager.cs",
+    "bytes": 8634,
+    "sha256": "9170FDCFC5A1AF3AC555B79D66CED2D43AC43D2C9BB700A6A34A573A596448D8"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/GlobalHotKeys/IRegistration.cs",
+    "bytes": 136,
+    "sha256": "6BFC066BCAA90C5B152A898DEB63AE7B4B8DEDE2EAD068C22F6BD2E8C7896A25"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/GlobalHotKeys/NativeFunctions.cs",
+    "bytes": 3907,
+    "sha256": "FF2466EB40C2E29DF910DAACF51B7AEB597EABC7CFFC5050440123D378FBE0F1"
+  },
+  {
+    "path": "v2rayN/GlobalHotKeys/src/GlobalHotKeys/NativeTypes.cs",
+    "bytes": 5950,
+    "sha256": "571926F7947F8DF902B95D84FD2B7473FD1398744DDFCB97EC86C3CDC857F8FC"
+  },
+  {
+    "path": "v2rayN/ServiceLib.Tests/Common/StartupArgumentHelperTests.cs",
+    "bytes": 1992,
+    "sha256": "10AEE59B98B8B42858D52E3845AE138E73FCBB1CAF16DBF80DD5ABA198934DB5"
+  },
+  {
+    "path": "v2rayN/ServiceLib.Tests/Common/TunStartupSettingsTests.cs",
+    "bytes": 2867,
+    "sha256": "47F434549A79C1DED7E0AFE28B780DAE646FC4DEB7F188DD2432B3F3F59C477A"
+  },
+  {
+    "path": "v2rayN/ServiceLib.Tests/CoreConfig/Context/CoreConfigContextBuilderTests.cs",
+    "bytes": 5122,
+    "sha256": "E707E148C9933DB3A2965C3929FFEF099E1583B13872FD55CC8F7BAD3A3E0E72"
+  },
+  {
+    "path": "v2rayN/ServiceLib.Tests/CoreConfig/CoreConfigTestFactory.cs",
+    "bytes": 8639,
+    "sha256": "B2A367D720E75089C11479088E9B31D17DD96170A5A1A1A6D09BA3DBE3983A51"
+  },
+  {
+    "path": "v2rayN/ServiceLib.Tests/CoreConfig/Singbox/CoreConfigSingboxServiceTests.cs",
+    "bytes": 27636,
+    "sha256": "54B68B2E58282534EEC0815233350F6A38AC33CD78DFFB99FBBB63C5C025BD46"
+  },
+  {
+    "path": "v2rayN/ServiceLib.Tests/CoreConfig/V2ray/CoreConfigV2rayServiceTests.cs",
+    "bytes": 27507,
+    "sha256": "4C7FACA24AC85A4A5086FE11477774317EE60AD510572505E3083E0F31FA2884"
+  },
+  {
+    "path": "v2rayN/ServiceLib.Tests/Fmt/FmtHandlerTests.cs",
+    "bytes": 8230,
+    "sha256": "595C00572681ADC421B63CD895ABBBCCDE3C086A3A138BE8F4428C3466F3A18F"
+  },
+  {
+    "path": "v2rayN/ServiceLib.Tests/Fmt/HyRealmTests.cs",
+    "bytes": 3558,
+    "sha256": "ABE4D823665551BBFFD7E4C1450D0AFBF14DB524EFBA373E06A33DBF4469F5CD"
+  },
+  {
+    "path": "v2rayN/ServiceLib.Tests/Fmt/InnerFmtTests.cs",
+    "bytes": 1522,
+    "sha256": "DF4780BA61CBDE48C686F1E8D20CFA6E67BC7A18D46283665F5799E178A4CD27"
+  },
+  {
+    "path": "v2rayN/ServiceLib.Tests/Fmt/WireguardFmtTests.cs",
+    "bytes": 1487,
+    "sha256": "681125969F7DFB85735FDD4E8CE22CE8AB700DFADBAA59E8DAF26832F30D7B1C"
+  },
+  {
+    "path": "v2rayN/ServiceLib.Tests/GlobalUsings.cs",
+    "bytes": 1472,
+    "sha256": "5B2D53EFC1387AB51DB2CEF58E431AED92A3B90FC184D6DDC01E530C2C7123AF"
+  },
+  {
+    "path": "v2rayN/ServiceLib.Tests/ServiceLib.Tests.csproj",
+    "bytes": 723,
+    "sha256": "096A725C70EF4ED6E1C2EAD20C452E9C486FC1FFB818C0C69606C200C76C26BC"
+  },
+  {
+    "path": "v2rayN/ServiceLib.Tests/Services/AgentVSubscriptionServiceTests.cs",
+    "bytes": 5903,
+    "sha256": "37F0241FDA96DF2155C338AC6EE7597E6839BB6A17AE4BF927B0EC2A003D71BB"
+  },
+  {
+    "path": "v2rayN/ServiceLib.Tests/Services/SubscriptionFileImportServiceTests.cs",
+    "bytes": 1515,
+    "sha256": "7151C7B7245785941869579CEAFB45DCE27A0775B04092AE9888A1303766F3DD"
+  },
+  {
+    "path": "v2rayN/ServiceLib.Tests/Services/SubscriptionVlessExportServiceTests.cs",
+    "bytes": 8869,
+    "sha256": "D44DF908ADB31BF10E78CD8721D7D7DF99CEC44143F545C1AFEFBF25DCE7A3C6"
+  },
+  {
+    "path": "v2rayN/ServiceLib.Tests/Services/XKeenExportServiceTests.cs",
+    "bytes": 8077,
+    "sha256": "1C9B2513659BB35E89AFC7862EFDA30DDE50E8A94BBC20E5F8A9B473EF2AD245"
+  },
+  {
+    "path": "v2rayN/ServiceLib.UdpTest/GlobalUsings.cs",
+    "bytes": 158,
+    "sha256": "CF4D9CE8CB480D5FC72C8A0DC16E53A0977DBF87D68CF0E0E538A7BE5B1480AB"
+  },
+  {
+    "path": "v2rayN/ServiceLib.UdpTest/ServiceLib.UdpTest.csproj",
+    "bytes": 133,
+    "sha256": "B1CDC92C4FFA3D62646605DAA646747BF290FA7FECD633581A7685DE327118E5"
+  },
+  {
+    "path": "v2rayN/ServiceLib.UdpTest/Socks5UdpChannel.cs",
+    "bytes": 14878,
+    "sha256": "FBCDE9A4706C964F9A7EF1E51A262F96CCF52936CD97A382CE1E9814FF14FEC7"
+  },
+  {
+    "path": "v2rayN/ServiceLib.UdpTest/Tester/DnsService.cs",
+    "bytes": 2198,
+    "sha256": "978DFB97567F08B31BC8F3C7EFFBF8A242862BD7A082693CBADBD2BE4B805707"
+  },
+  {
+    "path": "v2rayN/ServiceLib.UdpTest/Tester/IUdpTest.cs",
+    "bytes": 280,
+    "sha256": "59D0257E6CDE549203372C1DD9B6A4CF44CC956365417908AE344B5C8892007D"
+  },
+  {
+    "path": "v2rayN/ServiceLib.UdpTest/Tester/McBeService.cs",
+    "bytes": 2691,
+    "sha256": "E59EEA8673213263F5E9631F494BE329224472C1BF9B1CF2745182B088EE2265"
+  },
+  {
+    "path": "v2rayN/ServiceLib.UdpTest/Tester/NtpService.cs",
+    "bytes": 835,
+    "sha256": "AAD8B5057737916FA3594E6D264C776FD6D5BDD80A3859CC2592B569885ABBD7"
+  },
+  {
+    "path": "v2rayN/ServiceLib.UdpTest/Tester/StunService.cs",
+    "bytes": 1404,
+    "sha256": "9FCC4F803FD20A3F2CEF1A1A1B1DDC9C8964CDCCC8AC9A714D42FF632BDF6A7C"
+  },
+  {
+    "path": "v2rayN/ServiceLib.UdpTest/UdpTestService.cs",
+    "bytes": 5632,
+    "sha256": "A7EE04486DDAF768644035CD57740A3D221E7AD4968AF638B874C3DBF8DB3507"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Base/ICloseable.cs",
+    "bytes": 111,
+    "sha256": "AE0525951F3ED37822F72D1CE483B59947126518F9D3ACABC19998A7AC8D9F73"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Base/IWindowDialog.cs",
+    "bytes": 169,
+    "sha256": "FD5F3D2CB74DE1629B3952EC5D0FCCF424F586264C2E1243E5CAF7024E0A01B8"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Base/MyReactiveObject.cs",
+    "bytes": 123,
+    "sha256": "A56816FEC7DF62E87B1B46D3E019C05AA46E2898661F91E578E2D0BC0CD852AC"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Common/CountryExtension.cs",
+    "bytes": 3223,
+    "sha256": "7AE31B346410DD00054BA79FC3E0803385C8725B6D4635C4EF3DB0EEAC720E3D"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Common/EmbedUtils.cs",
+    "bytes": 1494,
+    "sha256": "6BC19B37C95DB9DD595BBCBB48EDB9625215810E1C71B6C3E7ECC36B1A2F93C1"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Common/Extension.cs",
+    "bytes": 3836,
+    "sha256": "FA21110CEA5BE861257C5E20473B5C12951552B7AA4D662E7CEF7CD0CA9EC936"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Common/FileUtils.cs",
+    "bytes": 7781,
+    "sha256": "3389753485BBA51E5A4C944981819AA281A2FF0ED09C1A200D3ED3D660508AD5"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Common/JsonUtils.cs",
+    "bytes": 4959,
+    "sha256": "AA9A060FD68AB7261BD969B8D1A9565FDC738A0C89A6F206E1601DFB56084FDD"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Common/Logging.cs",
+    "bytes": 1447,
+    "sha256": "19CAF2FC1532DC31D7E2F58A359CB1397FFCC434E0ECEA4B30050312F523345E"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Common/ProcUtils.cs",
+    "bytes": 1908,
+    "sha256": "91C783A19DA15B5AFD4C44196B770D493A97606B1CE197006BF80C555242C53C"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Common/QRCodeUtils.cs",
+    "bytes": 3234,
+    "sha256": "AB19648029BE9746BAE450FA492E5CDAA5AE6C573910AAC01B6CF7E1A259D801"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Common/StartupArgumentHelper.cs",
+    "bytes": 1858,
+    "sha256": "C7A06480ADC83AB911E88A2368816F22480FA1638F001D99A4EAB40079E92421"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Common/TunStartupSettings.cs",
+    "bytes": 4316,
+    "sha256": "F7180400F2AD8E9043AA54DC04C4881314087E71679157D61CD45C64C187DE6F"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Common/Utils.cs",
+    "bytes": 38521,
+    "sha256": "AB24ACA9E9827E0AE51A98A06B38031DE7A85952D2F486DD728FD34714AD4341"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Common/WindowsUtils.cs",
+    "bytes": 1343,
+    "sha256": "FD47365BD77D51AC3C3747E42815FFC4422F571901D95216AA95504ADDB49F8D"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Common/YamlUtils.cs",
+    "bytes": 1990,
+    "sha256": "EFB953822458ED37C2970D4C8919848BEBE5BFC303F695A51423ECCFE03E7AF9"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Enums/EConfigType.cs",
+    "bytes": 319,
+    "sha256": "045EC1664538BDBA46DEB030A7D074869D083CE492C1BC9F0825A6656D7E6DC7"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Enums/ECoreType.cs",
+    "bytes": 338,
+    "sha256": "491FCC71DE78DC6B126287951322FD17ACA199A2CCCB58D14681F1C58408C2CD"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Enums/EGirdOrientation.cs",
+    "bytes": 109,
+    "sha256": "5C6B875DA12848AEEE8B801279D83D45DFD303F1E5EA675D17D52006EF2F5F18"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Enums/EGlobalHotkey.cs",
+    "bytes": 191,
+    "sha256": "F6AE32EB78D6C6698D91CE4390DFBB6FED08DE863826E53E09CC52D7D8237608"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Enums/EInboundProtocol.cs",
+    "bytes": 172,
+    "sha256": "93A859D8F3286E59492D53707A6F55DA3853EBE213672A56F1E9E0C7BA95BE06"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Enums/EMove.cs",
+    "bytes": 133,
+    "sha256": "1B4AD4B4347079E84C5B2EE1D0EFE22C4F0CD1E134E8A1B511C153A9E49668A4"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Enums/EMultipleLoad.cs",
+    "bytes": 140,
+    "sha256": "C1AD8C473065A5BE16E8068A53521042699EC6EED7E6DE2F1D17D7433F810874"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Enums/EPresetType.cs",
+    "bytes": 112,
+    "sha256": "723545DF24EA56A419945BA8A5D3FC951D24E43CD130D19AB7606D5CF6CBC391"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Enums/ERuleMode.cs",
+    "bytes": 128,
+    "sha256": "B2F00B77438F0D5D9C647C8F3A40D954339B487BB08B0424446A67BE10ADE6EA"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Enums/ERuleType.cs",
+    "bytes": 106,
+    "sha256": "DF2DAB87F317DFADAC80F5BAA3D2113ED210FC707069559B0295B323666EB6D0"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Enums/EServerColName.cs",
+    "bytes": 291,
+    "sha256": "A42198D1DB2E9A898599EF3C46F17FF621368BF0A39779AF5CC6F3C376F848CF"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Enums/ESpeedActionType.cs",
+    "bytes": 159,
+    "sha256": "5E50C8F16940183193F944AFE95F6CEBE0795DF03D9701FCF1F50884E798891B"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Enums/ESysProxyType.cs",
+    "bytes": 142,
+    "sha256": "2CE2A2068D0323B809AE91D38B8AF94B5E692D090D102687AEA67FAB3C8BAF7B"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Enums/ETheme.cs",
+    "bytes": 151,
+    "sha256": "69E0F6FE14385F0AEB6F3DC8EF0732EB7C916C2542F3BACAB363EB046817F8E8"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Enums/ETransport.cs",
+    "bytes": 161,
+    "sha256": "E8A8F1E7669689F48C4A30612359FCB1D1C202675BE9958A5C8B9C51FD801462"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Events/AppEvents.cs",
+    "bytes": 730,
+    "sha256": "17F722F37E56859E836EE34DA89ED74116208F72EAFD4CDB4EB048CF6C1C318C"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Events/EventChannel.cs",
+    "bytes": 647,
+    "sha256": "5671178B63DAA57FA3C72CD2393A4592A003442FB5DCDC8E536B4702E0E5BD32"
+  },
+  {
+    "path": "v2rayN/ServiceLib/FodyWeavers.xml",
+    "bytes": 144,
+    "sha256": "7E0B889EF2EC0B3F2928AB12D6E8372964CD8ED3371F170BB10D15FA43FF375D"
+  },
+  {
+    "path": "v2rayN/ServiceLib/FodyWeavers.xsd",
+    "bytes": 1257,
+    "sha256": "EBE83D211B3B66854284BE0F25BF1C924496D756E6F9EC413D849D433E69B305"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Global.cs",
+    "bytes": 25335,
+    "sha256": "25C27EF7E6535046C8058CBA3A24194DFDDDD33A2EB5B796ECC18A53171D23DA"
+  },
+  {
+    "path": "v2rayN/ServiceLib/GlobalUsings.cs",
+    "bytes": 1513,
+    "sha256": "0C0C19C74E47BD6731D4B37A220D33A909B90906653CE087B6C61408F45E8039"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/AutoStartupHandler.cs",
+    "bytes": 7619,
+    "sha256": "9E4F8D3B31BC81C2164DB9E32AF04A67D401C0601C6C9D8D8D46AC3DB76F7DDB"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/Builder/CoreConfigContextBuilder.cs",
+    "bytes": 21334,
+    "sha256": "83B7AFE64D3DFBD614BB146C076651B6D0E9057AE2D31AA70FB81B452F1C087F"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/Builder/NodeValidator.cs",
+    "bytes": 8228,
+    "sha256": "8A96FA26DB287D551B7BEAB46A09FB5410E916A8FEB3C4651EA858A0E1CD387F"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/ConfigHandler.cs",
+    "bytes": 104489,
+    "sha256": "0DDC45E036725858E49BE67872F589FF3A1CB40CEB1F8B802B14024B2BF6C58C"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/ConnectionHandler.cs",
+    "bytes": 4265,
+    "sha256": "FC28F210C63A22C9C64B23CB46CC909E3C4F6BD29F08A76C6AF21462376BE8B6"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/CoreConfigHandler.cs",
+    "bytes": 5392,
+    "sha256": "427E63C4A251A786A375BA3CA5EBC48D2B8EAAB29C294B4AA8E4DD1D04B9ED42"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/Fmt/AnytlsFmt.cs",
+    "bytes": 1382,
+    "sha256": "F9B2894C97D2D8414ECFC7E145187C2E32F34A3001F3FD4A5B17BEA08CB42861"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/Fmt/BaseFmt.cs",
+    "bytes": 14174,
+    "sha256": "06A77448714F888A2D0299A77FB9E9B0D48EDFDBBAAD098480E263F0BDDC953E"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/Fmt/ClashFmt.cs",
+    "bytes": 588,
+    "sha256": "A3EA8FF27B8851E46C0F52B5526D9FD6B9F2456B5C2D1A7819C84566ED068BB1"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/Fmt/FmtHandler.cs",
+    "bytes": 4058,
+    "sha256": "1AF10D920A4AC027A93B236CE53CBD3A346A6F297F8832F34AB6D79F13F503B8"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/Fmt/HtmlPageFmt.cs",
+    "bytes": 215,
+    "sha256": "FC786984172DC9F0E10333BBD7ACD717D48DC63D76CBC76D6AFA316AA6F484AF"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/Fmt/Hysteria2Fmt.cs",
+    "bytes": 7814,
+    "sha256": "3BF0701E52523F8FF8F1BC4B5EB8D1398CA45DFEBA37A43463017BA3212F073C"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/Fmt/InnerFmt.cs",
+    "bytes": 11389,
+    "sha256": "C542B8D2D35F153A458F4B4B9E8C8ABF6972B18070CB14993D63412148CFC9BE"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/Fmt/NaiveFmt.cs",
+    "bytes": 2964,
+    "sha256": "325F895E6C049AE7C95FD78BFA2B7F03CC80D72BE7DAEEF6F722F2E149510EEF"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/Fmt/ShadowsocksFmt.cs",
+    "bytes": 11588,
+    "sha256": "9FFCB6361C494BE4A52C0C295C279711DF6B7A9B7F070AD312F67965D215B5F9"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/Fmt/SingboxFmt.cs",
+    "bytes": 1381,
+    "sha256": "8E2C705F5411FE49332491E9E0AAD2FF8E02EE59D221BC231B64A7CEFC521CD6"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/Fmt/SocksFmt.cs",
+    "bytes": 3272,
+    "sha256": "0F4180C600C2229C565F4A88ED17680DB44A31E2423158D486B9F08535CFD1CE"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/Fmt/TrojanFmt.cs",
+    "bytes": 1524,
+    "sha256": "5048C0FC5B98CCF4F34F3FA3A4434B7DEF8BBB88CDF6759F14BD597B5B900F33"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/Fmt/TuicFmt.cs",
+    "bytes": 1880,
+    "sha256": "83D4ED35622177DA1F7000565AB9A6AA2AE4BE2771A77CB28F3C71B2F842EE02"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/Fmt/V2rayFmt.cs",
+    "bytes": 2012,
+    "sha256": "33DEBC37B7029E0CBF7FA6AE738B96CCB45119BEA37C70F68C08DA3275C4D529"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/Fmt/VLESSFmt.cs",
+    "bytes": 1871,
+    "sha256": "A177744B8E18587D9B271D2CA51B90A5FEA9F8F6FD7D688F22EE14FD931EDF4D"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/Fmt/VmessFmt.cs",
+    "bytes": 7330,
+    "sha256": "81BF02334B25C15DC5FB6139DE5D98F14489CDE99D108EB820BC213051642872"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/Fmt/WireguardFmt.cs",
+    "bytes": 7849,
+    "sha256": "B2E6184D2135916A40FD9CC6A84ECF79B5905F006FD468EFEDBD990E47A90252"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/SubscriptionHandler.cs",
+    "bytes": 9449,
+    "sha256": "81E102B6824916D28D31CAD413356E5122CD3A42CD3D51B8A9BB17D588D0D59C"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/SysProxy/ProxySettingLinux.cs",
+    "bytes": 1246,
+    "sha256": "A3E5465B9F2D14A0B1C79ABE5C93A33FFFB1349FEE7F760575ACCBF90C61C40F"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/SysProxy/ProxySettingOSX.cs",
+    "bytes": 1339,
+    "sha256": "CBA1FBF7CF9D9BB747FC574F71A686DBC4F3706E3D68B1A6CCC91C56131B7DF7"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/SysProxy/ProxySettingWindows.cs",
+    "bytes": 14458,
+    "sha256": "F3DE54154AFBE325F2E42BCA750FB37F1311CC55422014A5C27E7E246FE7658E"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Handler/SysProxy/SysProxyHandler.cs",
+    "bytes": 3634,
+    "sha256": "3FBE74E99CC5DF4554BB609A97BA5D5D6226145EC772D95B17BBD98C3FE9256E"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Helper/DownloaderHelper.cs",
+    "bytes": 10962,
+    "sha256": "25672A23BDB3A21ED477B1140C8CDBF3FDDF450D4AFAC58618A43796FCEA1C12"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Helper/HttpClientHelper.cs",
+    "bytes": 2037,
+    "sha256": "B0E12B3D93C27EF40CEC2983F21621C833BE06D6D8AE9A537390AAFBDD4FEC21"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Helper/SqliteHelper.cs",
+    "bytes": 2419,
+    "sha256": "714B49264BC07AA4C8D5FB45370215F6A55513E55A1199FB96C6A30A8D188EBD"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Manager/AppManager.cs",
+    "bytes": 23295,
+    "sha256": "46EDD007CDED102478EF381EB7B12100A08A8EE3FA8477E0FC93BF8D53071146"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Manager/CertPemManager.cs",
+    "bytes": 11555,
+    "sha256": "D8DD31BDBEAF2B826BB9E5F58C23075293B1E8807153AD4102044E67E804373D"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Manager/ClashApiManager.cs",
+    "bytes": 5882,
+    "sha256": "6CD7DE18C4D92F41AEAC5F9289E87D4038EDECC04A38EAAF90582936BBB22293"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Manager/CoreAdminManager.cs",
+    "bytes": 3451,
+    "sha256": "49C6110782E5E4FDCB2918AD72FF8D843E0EA379FFB91B8501F7B31E2F033E46"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Manager/CoreInfoManager.cs",
+    "bytes": 13248,
+    "sha256": "D99C915BD982F44F52C7F1C9F4342E81D3D8B1BE86062FB85E6730E1D1447801"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Manager/CoreManager.cs",
+    "bytes": 27352,
+    "sha256": "A85F7D66AAB016205393F7B5712888424A8878E0EDB4FACC1EEA2D7DB33C88E6"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Manager/GroupProfileManager.cs",
+    "bytes": 4691,
+    "sha256": "378CF217BAADB84D813FAAF2EF46E1BBA4A4692DE9118F589B8662081A60E92E"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Manager/NoticeManager.cs",
+    "bytes": 1785,
+    "sha256": "0FBD685EBB786A594494A3861997845A7E72883BE2AE4165AF02F57C46052781"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Manager/PacManager.cs",
+    "bytes": 3304,
+    "sha256": "0C368E06D09DE383844EA0EB71D0DD8FC37BD347127110EB590895E3C47A6A0C"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Manager/ProfileExManager.cs",
+    "bytes": 4994,
+    "sha256": "5B2EDDFBC935B0EC752821E7A90BC1CB821E61ED7511A0DEFFD4BD49DFFC8083"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Manager/StatisticsManager.cs",
+    "bytes": 5062,
+    "sha256": "805F7525CC8872F42C0A14DFB4B8416A868E93FAE899D8AA5BE9B31394EDF8D8"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Manager/TaskManager.cs",
+    "bytes": 4817,
+    "sha256": "EFD23DE53EBD9F600C96D50F0E7BDF4B24B4D31214FDDC21390D07979DA92800"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Manager/WebDavManager.cs",
+    "bytes": 4928,
+    "sha256": "B37155954B0F12F8B8141A0C14FC70E11C458FDCEA30E178568AC04389FA5EA9"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Configs/Config.cs",
+    "bytes": 1479,
+    "sha256": "17C72D975A35A68EF90D79889910C4F93E31BE4105DCD647C38C18289488A4AA"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Configs/ConfigItems.cs",
+    "bytes": 8709,
+    "sha256": "1A5654B49AA1A3561A18ECE8DEE9EB5BFC65CB6EC910B309705140C326DB4BDC"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/CoreConfigs/CoreConfigContext.cs",
+    "bytes": 1047,
+    "sha256": "7FDB5867FBA96B92BF5D80D3C1DF1DA6FB0A43D2521E511B4C423FB70BEFD433"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/CoreConfigs/CoreInfo.cs",
+    "bytes": 981,
+    "sha256": "E048F722D1DF6149207EE66250589C77B867085B64B9CAEECD961FA05AED4A03"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/CoreConfigs/SingboxConfig.cs",
+    "bytes": 12085,
+    "sha256": "9BF7EC0410159043D17AE01268C10827B86CB14E7A40D8336AD27552F9ED532F"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/CoreConfigs/V2rayConfig.cs",
+    "bytes": 13578,
+    "sha256": "8B37FB49F47D35E64D98B2BB792D6DF36673B3762E8B8A3C4343664DFBC71A9B"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/CoreConfigs/V2rayMetricsVars.cs",
+    "bytes": 378,
+    "sha256": "10A43A48845B238A07FC6C6F47474A64912CF294843BA24404F9D9B543C47752"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/CoreConfigs/V2rayTcpRequest.cs",
+    "bytes": 306,
+    "sha256": "50AA5ED24976B38CA286C56F35AF84EF6F356458E1268ED9E02D7F2C19624D98"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/CheckUpdateModel.cs",
+    "bytes": 455,
+    "sha256": "515AF27B46D27A145D5A41F721C4D077C0419FCB0DCA217BDB3A4E497879EBA9"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/ClashConnectionModel.cs",
+    "bytes": 532,
+    "sha256": "4767C914E5D878C1035A8E6F3241E6D1A52029979FAC1B6041999A6ACD3F1D4E"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/ClashConnections.cs",
+    "bytes": 1159,
+    "sha256": "159085A1C5A2FF809D11AA30D58514DC3ABF898FF42FBD4124D4A8023BD0ADC6"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/ClashProviders.cs",
+    "bytes": 435,
+    "sha256": "0C2312334AA86692ACDD5E6E16822CABA2F8D70B0CD998CDB3DF0EF54E0EE6D6"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/ClashProxies.cs",
+    "bytes": 623,
+    "sha256": "B26AF5A62BFDA6C23B421CF85B29B3E9A15AAE9602FBEDF182394448AC87ED69"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/ClashProxyModel.cs",
+    "bytes": 373,
+    "sha256": "AD8E5248F65FFA9E0FB21E3184E5EE2BCAE7D12FBAAF6E6C31C0F63E5683957F"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/CmdItem.cs",
+    "bytes": 152,
+    "sha256": "00D136DF36C729F92C24DA8EB715C1828ED63E9F3EC2360E9925CDB4C59DFB54"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/ComboItem.cs",
+    "bytes": 182,
+    "sha256": "82872FB19C6BB37EB691FA1DCC17E0BE5477B3F54C8D81277DF2ED9C339EE50B"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/GitHubRelease.cs",
+    "bytes": 2294,
+    "sha256": "F38D3FACB16C59DD09FE940AD568A2ECFFF0288E9C17EB50F2CFD423696ECE09"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/HyRealm.cs",
+    "bytes": 4257,
+    "sha256": "0DEB53402A8837C57409F552F2DAB5D094B4C8FCBC1DE331584725F4D5FB4511"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/IPAPIInfo.cs",
+    "bytes": 794,
+    "sha256": "D195B8A779E1474DFB4BD784B05F8C030E5DA3495C7783A1BF72545C004793DA"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/ProfileItemModel.cs",
+    "bytes": 1312,
+    "sha256": "E1D3C0A5BE59B01C25ADC076881362F7C8E18E8E3698016B778BE42470B94BF6"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/RetResult.cs",
+    "bytes": 429,
+    "sha256": "B767C2B6B224FB2EC6E0D3F18778DF1646044E58186A6AE26F24E74E0C0E3409"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/RoutingItemModel.cs",
+    "bytes": 103,
+    "sha256": "EB47EB3BBA7E49845307A86DA5A160EE8CAFEB85998EFF62169200FD4725B1AD"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/RoutingTemplate.cs",
+    "bytes": 182,
+    "sha256": "BAEF50423C0535A612F03A134350C8991C7D53D29AE83F5422B2AFD48DEF8691"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/RulesItemModel.cs",
+    "bytes": 311,
+    "sha256": "CED1537360EC2F3EAEF4BEADBF49A50F2A91310DE0C42E508CB34744A0AD6DBA"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/SemanticVersion.cs",
+    "bytes": 4531,
+    "sha256": "C09F4D0A5319C5702384A956E1181E2F490699C937C3B87469512F82977CDF26"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/ServerSpeedItem.cs",
+    "bytes": 397,
+    "sha256": "774906A16D3C51D333141D259700F6B25682FE5878116561A6DBF1C348229FE8"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/ServerTestItem.cs",
+    "bytes": 426,
+    "sha256": "6E58D1C563E41E1081FDC4985253C174EE95139501CB77A6383413FB064B49EF"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/SpeedTestResult.cs",
+    "bytes": 257,
+    "sha256": "BB68B66681580D66957B5E65635A211513E644F85554ADE53A9B925C5A9193F9"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/SsSIP008.cs",
+    "bytes": 416,
+    "sha256": "B7E32A592000106EFC252934C5B451C412EAB4A46FC4784769F6B1990C00B8A0"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/UpdateResult.cs",
+    "bytes": 488,
+    "sha256": "1F36F581A65899C134F324F11FBC03E16AFE7FD33F9A86C9FBEABE65388C1C4D"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Dto/VmessQRCode.cs",
+    "bytes": 1421,
+    "sha256": "3F09DCAE17FC186A3B0CB264CB823EAFAC2EA8AB9FDE96863FF33EE6F12B0282"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Entities/DNSItem.cs",
+    "bytes": 514,
+    "sha256": "AC44EB39EF35374734723340AB9C9D724532B500B263826EE130CCCD42C743DC"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Entities/FullConfigTemplateItem.cs",
+    "bytes": 475,
+    "sha256": "8F4197E7361050B6755998A09017A57404A7B451D5FE1197DF949DB3507A3824"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Entities/ProfileExItem.cs",
+    "bytes": 346,
+    "sha256": "64EDE3C96D3D6EBD98203D6914EF734AE9CD1F79862A9AE94C7F33D3D93F07C5"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Entities/ProfileGroupItem.cs",
+    "bytes": 566,
+    "sha256": "4177F80C29623D6E40CE0B73794B963A064AD62CCB8DF64093EDF7AD2DD72BE9"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Entities/ProfileItem.cs",
+    "bytes": 6557,
+    "sha256": "1299EB92944D4D6094AAAE2C0EDAAA421F1020007E0717B54E01BFE0C6EF656B"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Entities/ProtocolExtraItem.cs",
+    "bytes": 1893,
+    "sha256": "CA2C26C94A819BB49353A04613B04A258BE375988912708F494A866EBDDDB5FD"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Entities/RoutingItem.cs",
+    "bytes": 669,
+    "sha256": "43292B2DD9D053C3645FFE4CD02DE4A1556152E6A6E95C33A034AC73B8C5494B"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Entities/RulesItem.cs",
+    "bytes": 662,
+    "sha256": "6464BE0445DB288C7CCDAEEC4C184DDDAEBC32120CAA245695DB910F726FDBF2"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Entities/ServerStatItem.cs",
+    "bytes": 360,
+    "sha256": "0A29392F5AF56D1138CC516401BF9E4A4AEF8987049279750B0056F455FFE7C4"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Entities/SubItem.cs",
+    "bytes": 782,
+    "sha256": "3E2E6F1C0256FDF93C19E7F1A0F92783ACFCCCCE953BE24BDC644D44E9B22D43"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Models/Entities/TransportExtraItem.cs",
+    "bytes": 582,
+    "sha256": "8829A098E72B024B1701C8420056882E83B8883FBBE00E5E77DC4A5946007D90"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Properties/AssemblyInfo.cs",
+    "bytes": 94,
+    "sha256": "3219404A9942B7F094A0308805DD729EBF8A888AD85DEE7B958D7497B0C2C504"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Resx/ResUI.Designer.cs",
+    "bytes": 191135,
+    "sha256": "66C838579F1E0611E3A8A65D84F8B05124EF5D6E4D50BA3CA90800D062BF4EFC"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Resx/ResUI.fa.resx",
+    "bytes": 78344,
+    "sha256": "8D4320E06C6C59D37197C997005F696507774140ACD497437B8B39DA243D839D"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Resx/ResUI.fr.resx",
+    "bytes": 74774,
+    "sha256": "4FA98539C30AB0B953A5103A7CA594F2E556AC3298BA9DA2208FECA96062EDFB"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Resx/ResUI.hu.resx",
+    "bytes": 74267,
+    "sha256": "33A161E27ABD75221498D9F0E8FB892FAA454814AA45510CB65E16C47847E3E5"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Resx/ResUI.id.resx",
+    "bytes": 72546,
+    "sha256": "AAB37013012CB8808753F6F1898427400641F13D0B5DE535F100E297DC48B0E5"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Resx/ResUI.resx",
+    "bytes": 73917,
+    "sha256": "7248428C0C3408B592481C48F73F22381008E9DB9BAB00FCF63E7598AB46826F"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Resx/ResUI.ru.resx",
+    "bytes": 91525,
+    "sha256": "2BA41EA9864A13D520F6EABADEE182045598A3BDF1C168B0AF9FC263C563B6E2"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Resx/ResUI.zh-Hans.resx",
+    "bytes": 72607,
+    "sha256": "90F28A0B93DDA5B660AC06B8C05432ECFAD9510FA3EED878BD37964E2A30E01F"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Resx/ResUI.zh-Hant.resx",
+    "bytes": 72932,
+    "sha256": "F7553A69C5627D1E78F05930ABEDA76798E2A8682EB36AB1ABF1196286F688CE"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/chrome_roots_pem",
+    "bytes": 160424,
+    "sha256": "CF67288BC5715E5EE6E75B2C5BD82D59A4E1B984FE9F7B92D77ACEBA8D2B5DE8"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/clash_mixin_yaml",
+    "bytes": 1286,
+    "sha256": "166B3F3430F81524826862554E6298CAD4961647030D72FF4144BFB161351418"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/clash_tun_yaml",
+    "bytes": 121,
+    "sha256": "4F84C4450FB167AE1BC6CB41D70BFD6431582A7FCAF95DB330561C9BEF9832BD"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/custom_routing_black",
+    "bytes": 3131,
+    "sha256": "B80196ABBA78CEF9819076E739E21F55936DE8294936FADC2127F24438231125"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/custom_routing_global",
+    "bytes": 422,
+    "sha256": "6C38808991E4000B7C1B929D591FC42FE2B4A61F0AF4CA688F051F0441FD8929"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/custom_routing_white",
+    "bytes": 1917,
+    "sha256": "0423DC5A97733CCC5C730805245F1A8F052F713393E413C887A32B8FE42FDBAE"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/dns_singbox_normal",
+    "bytes": 559,
+    "sha256": "0448484E21334C3C962399A328652798B7F66BC8602DC519C2E68C3DC963D5F5"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/dns_v2ray_normal",
+    "bytes": 487,
+    "sha256": "E21D03E6EA12FE335D36B3309ADE567EEA4D653E4F3C75C0659DCB03282D15A5"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/kill_as_sudo_linux_sh",
+    "bytes": 2059,
+    "sha256": "BD66749228601FA2098D0B7D5E30ADA0C607C4757657776714DABAF64EA81FEB"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/kill_as_sudo_osx_sh",
+    "bytes": 2089,
+    "sha256": "B450886A7AC47CFD6FCCAD15B2A46291DAAD616C5F1085B096283BACB443C096"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/linux_autostart_config",
+    "bytes": 187,
+    "sha256": "CBD00C326902300E55C62DDA2918C8E151D52F63833C99F39B685629E5703FF6"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/mozilla_roots_pem",
+    "bytes": 184832,
+    "sha256": "7FE219AE0ED86B44EB61B75D129D5F3CDFCEBFD417BE5EF9ED108B03B914AE50"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/pac",
+    "bytes": 199264,
+    "sha256": "1DBB51A7740A5F8DFC893B5CF2A25F95EE5253F3123EF2E934413558D809647D"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/proxy_set_linux_sh",
+    "bytes": 5714,
+    "sha256": "AD1C3CE831F6014130C0F34F3112F16B2C8F06BE960C433594C3159DD9F88A00"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/proxy_set_osx_sh",
+    "bytes": 2425,
+    "sha256": "129166BE58A81FC3D6E1CCD2AE6FB6987BE3591261446FC344A14480E78A0975"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/SampleClientConfig",
+    "bytes": 326,
+    "sha256": "F119EA1602176A4470CD9A6B5F34F85FD37946523F06984042AD1BB78EEA190F"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/SampleHttpRequest",
+    "bytes": 211,
+    "sha256": "FE9F0F49BCEDEFCF4666A19BE9F6C885EAFB934622208C80A9769CDBA83463F8"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/SampleHttpResponse",
+    "bytes": 198,
+    "sha256": "C9E1B0576E68F6610B0A68B20A404B8575478AFF0AB084AF98E19B8F495C8227"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/SampleInbound",
+    "bytes": 265,
+    "sha256": "6B5120B40ABB5A5AF15E809F5FB54CFEC6934F51D3BB3F876222F25A34B2C2CB"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/SampleOutbound",
+    "bytes": 523,
+    "sha256": "4EFB887BC9C8E5C1A1882034BF10929F2DF0054D34009B4EDCBAF09894ED3725"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/SampleTunInbound",
+    "bytes": 447,
+    "sha256": "25CE59CADFF3B967DB7C3A1C25316E8E6D9B026E89D0746C300FE6F91C64BD84"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/SampleTunRules",
+    "bytes": 198,
+    "sha256": "65D46A43B5CDE5245F74744CCF6D129C2BC48C360E31A381642F5E4BCF0057B9"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/singbox_fakeip_filter",
+    "bytes": 2105,
+    "sha256": "59C3413CA30B5855666A90637D27B9D8B8124FA4F6E18788631CF95C70587188"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/SingboxSampleClientConfig",
+    "bytes": 186,
+    "sha256": "5AEFBA9A367F2FB4A3A8FC47237361767379A7595ADB64C701EFA7F7D99F3897"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/SingboxSampleOutbound",
+    "bytes": 81,
+    "sha256": "6378C0609ABC8675729C2C8C6506F4B232E95B95381753F047F94778EDAE4B40"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/tun_singbox_dns",
+    "bytes": 557,
+    "sha256": "4EB00228240EC7CBE3A41A6A2025065BC32C0AA58DF80E91F35FE2DF2F80D9DA"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/tun_singbox_inbound",
+    "bytes": 252,
+    "sha256": "BEBA7ABCCCADDB987FDA8582163F98C9C82B285A5E5A7CDCEB777C2BD02A5013"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Sample/tun_singbox_rules",
+    "bytes": 245,
+    "sha256": "F6B962923BCAEF6537B8C71FF0E97731A407B402462C40AACC6380EC09E2FFC8"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ServiceLib.csproj",
+    "bytes": 4124,
+    "sha256": "2A1E182694AE38697F898D78B99C1BD74EE9204772F628DAE362AD208B77561A"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/AgentVSubscriptionService.cs",
+    "bytes": 5914,
+    "sha256": "CBAE03F8B8D3C9CB7392A377848FE3ED51D457CA60A4591878489FC0751EC2CD"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/CoreConfig/CoreConfigClashService.cs",
+    "bytes": 7773,
+    "sha256": "F604D51A46B3685BF4C2563A293E1B19C0FD8CF42240C812C671EAF06DD108A0"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/CoreConfig/Singbox/CoreConfigSingboxService.cs",
+    "bytes": 8254,
+    "sha256": "C2984ECECFB7571A88CE26A7812595F2E9142D66E3E2F03A1BCC53AD3D0E8199"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/CoreConfig/Singbox/SingboxConfigTemplateService.cs",
+    "bytes": 3762,
+    "sha256": "0B8E26E26B7501716DE93C326A05F6B5AFB07CAA50B421EC4F09CFB9B14A43F1"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/CoreConfig/Singbox/SingboxDnsService.cs",
+    "bytes": 19501,
+    "sha256": "B5DA07B4C27D9FEE4C5121B522A7D37C8747458BE9D3E9F5BEC62CA8223FC7A9"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/CoreConfig/Singbox/SingboxInboundService.cs",
+    "bytes": 3763,
+    "sha256": "30AED791F9F3DC8647560DB00D7F5E3C44F22289877F0BFCEDC711176CA3B49E"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/CoreConfig/Singbox/SingboxLogService.cs",
+    "bytes": 1078,
+    "sha256": "C3BFD2419CC2E69189B70F657858ECD080CBE1DDBF970413F01B73F0876E4990"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/CoreConfig/Singbox/SingboxOutboundService.cs",
+    "bytes": 33691,
+    "sha256": "FABC6A6C6A3A319536810411B386AA099EFEC1AFA7778D29CC7CB16CBBB1FC8B"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/CoreConfig/Singbox/SingboxRoutingService.cs",
+    "bytes": 20698,
+    "sha256": "8C7C7C74674A740204FB788E74317F6680A0348F3C1A8C4F9159AE8E90EB9B02"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/CoreConfig/Singbox/SingboxRulesetService.cs",
+    "bytes": 4540,
+    "sha256": "0FF1A8BDAE8AE9FFDA978AEDBF4F17DB0E42EF1ECC0D798338C8FC1771ACC7EA"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/CoreConfig/Singbox/SingboxStatisticService.cs",
+    "bytes": 889,
+    "sha256": "2B274ACED8AA5E75547B20BF6084E49E68C1E41BD4681F2BBAECFCC1948AC93E"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/CoreConfig/V2ray/CoreConfigV2rayService.cs",
+    "bytes": 10267,
+    "sha256": "510F0DCB5C48FC5F557B7E222E6125D83F857B4583285DB90DFA1F534006F8D4"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/CoreConfig/V2ray/V2rayBalancerService.cs",
+    "bytes": 4561,
+    "sha256": "1D666F0F758660ED18FF2F72E16021489449C382650271980F635E01B22C49A3"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/CoreConfig/V2ray/V2rayConfigTemplateService.cs",
+    "bytes": 8132,
+    "sha256": "B57493C3B26BEE1D2B97D5FB85002D690ED5C6940D60579F7C6C0B8B5641789F"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/CoreConfig/V2ray/V2rayDnsService.cs",
+    "bytes": 21314,
+    "sha256": "9B7961364549DFB8345DB39A8274CDCA911657B41C007303033906F5CC883E3F"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/CoreConfig/V2ray/V2rayInboundService.cs",
+    "bytes": 6937,
+    "sha256": "F685D04DCFDD6808D771A928141E95A7F583E29D4F231FFEE6BA2A96FC970850"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/CoreConfig/V2ray/V2rayLogService.cs",
+    "bytes": 871,
+    "sha256": "1DC23AA80A17696CB6BE099B0CEB71F76EABC096DCE83ECAB554CBB05A4EBD6A"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/CoreConfig/V2ray/V2rayOutboundService.cs",
+    "bytes": 40908,
+    "sha256": "57A0400E843901A6BBFD0ACE7F700FB190FA479E45E6551D9E7CEDC77E7D7EC4"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/CoreConfig/V2ray/V2rayRoutingService.cs",
+    "bytes": 9501,
+    "sha256": "3092AEC9814A8B80BA3BC07E0628399312E4A02F2DF1C064064D80EEED94D386"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/CoreConfig/V2ray/V2rayStatisticService.cs",
+    "bytes": 811,
+    "sha256": "7A6349EFE025C6203C47AB04C6CD00DD2AFE3A7AD3737F8D1C0A155154CDD90A"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/DownloadService.cs",
+    "bytes": 10664,
+    "sha256": "97C23C529EE8393EF830852A8F857E88E73862F352297B19D238188DA8E6AD64"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/ProcessService.cs",
+    "bytes": 7045,
+    "sha256": "89769AC3F668096204F1F12CE03D4A01EB4A3AE45FDC28AB101472282A6609F1"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/SpeedtestService.cs",
+    "bytes": 18179,
+    "sha256": "1932E3A2D75BAD2822C789B234D249EB9A25598CBB65489E151BD22A2079D79C"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/Statistics/StatisticsSingboxService.cs",
+    "bytes": 3633,
+    "sha256": "6BD7576267BFB827D9645A01BECB10989DD1939C60A23B2C9767065FF6639AC3"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/Statistics/StatisticsXrayService.cs",
+    "bytes": 3312,
+    "sha256": "482F4B32A3022C0E3222E04B8B6B49017C6C684CBD0EECB7D96FB9E2D0235809"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/SubscriptionFileImportService.cs",
+    "bytes": 1607,
+    "sha256": "024DE9405881CA59152782FE82136A6F039273EB27CCAD3DC7DC4C296C2FF97D"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/SubscriptionVlessExportService.cs",
+    "bytes": 11215,
+    "sha256": "2DC679BCD412C544D22DBD00B3BC36C8F586D76F89CA467BED09C82D7E133F06"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/UpdateService.cs",
+    "bytes": 19238,
+    "sha256": "BDBEC9B9C8EFD5D3F44A460E5A193CB7B2A3F7F98A493E708160BA8A4B7B61EB"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/WindowsJobService.cs",
+    "bytes": 4716,
+    "sha256": "BE890021324F05DA73F6776F7C1C995500643D64A52F80E0FAC89086ACC1314F"
+  },
+  {
+    "path": "v2rayN/ServiceLib/Services/XKeenExportService.cs",
+    "bytes": 17549,
+    "sha256": "8D1488102BE5974F186528DC8703B6A1B8A46E884270841B22F763366580D4B8"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/AddGroupServerViewModel.cs",
+    "bytes": 9058,
+    "sha256": "C8CBAEC219A9DFC60CA5B99C6F419DD3FCE44FE6481B902D4DD0032CEA2B1E13"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/AddServer2ViewModel.cs",
+    "bytes": 3670,
+    "sha256": "303CD1495C440578E0269B61325E4C029FE70B4DD409EBE53025ED8E90C8A90E"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/AddServerViewModel.cs",
+    "bytes": 18542,
+    "sha256": "4138A90F7401930D582C7A1CA66CF9B5E35827B22377B474F4A63A7570738B90"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/BackupAndRestoreViewModel.cs",
+    "bytes": 5247,
+    "sha256": "EF9BAAB0D27515466F8560088D779FF031C67025B8E78BD0DF790A04EB3DF01A"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/CheckUpdateViewModel.cs",
+    "bytes": 13425,
+    "sha256": "579F57FEAF3836163762063B2AC0A70DDEF16B825882D1BC516B07081519BD24"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/ClashConnectionsViewModel.cs",
+    "bytes": 4540,
+    "sha256": "3839582E336A5CD25B5F7C8D04C69B588659949CC5CF3C3DA303B000C22DC9E1"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/ClashProxiesViewModel.cs",
+    "bytes": 13234,
+    "sha256": "EC7B1DDF08EED9DFE61F3F093603490FF2461AE4ADDB831C901ED40A58F73E6F"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/DNSSettingViewModel.cs",
+    "bytes": 9305,
+    "sha256": "256EA164A27C77E038367F377F05CAF058531A957CFA863D1D225B8B52D0AB30"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/FullConfigTemplateViewModel.cs",
+    "bytes": 3841,
+    "sha256": "B9D7FDBB673A7E965F3080A3C543EB8BDB96C570334FE9CBC4F294E8D0772649"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/GlobalHotkeySettingViewModel.cs",
+    "bytes": 1507,
+    "sha256": "149CC3FE636F1D015AB6E128CACEB8B55D8857FCD2E06420326BC50AB1EFD4A9"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/MainWindowViewModel.cs",
+    "bytes": 28153,
+    "sha256": "3F3C0BD5F72F780C730F98BB47D5760FA9577BC7658C46429863CBD2F8B196CC"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/MsgViewModel.cs",
+    "bytes": 3108,
+    "sha256": "5DBB18958D51CDBA9AD3CE8635DE2F276A585530B057C82DF276B062C9631CE7"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/OptionSettingViewModel.cs",
+    "bytes": 18685,
+    "sha256": "CBD6626305300AA55DA091CE2B54F9DAD68F3A377616069FBFE29482950343C7"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/ProfilesSelectViewModel.cs",
+    "bytes": 9222,
+    "sha256": "96ECA0D993D37B03B85BCD68EBFE55C7613771F4CC0086D1816AA037D64FF3FA"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/ProfilesViewModel.cs",
+    "bytes": 30586,
+    "sha256": "7185365D097936E375EBF5B1EC0A0E062D2A5C6AAAAC1A1A1404EE5761D23409"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/RoutingRuleDetailsViewModel.cs",
+    "bytes": 3924,
+    "sha256": "ADFF66CAB685B829108C5A73C24B0615DFD349B1B9F45546D6C132313E75D94D"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/RoutingRuleSettingViewModel.cs",
+    "bytes": 11238,
+    "sha256": "9F0A458D7EB8309C1A1DB037E01D5BD96E801DAE032A8D1CF5F4D8A9744085A9"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/RoutingSettingViewModel.cs",
+    "bytes": 5879,
+    "sha256": "C5C513BE1D4B32F0A8057FAB70495FE3748F5D593EC5FA380F9D4C17B814FE7D"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/StatusBarViewModel.cs",
+    "bytes": 17692,
+    "sha256": "AB48C0B7FFB9913CF2A9B9FA2CB0FF06C9643D4D409A90966DD65B9EB0542798"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/SubEditViewModel.cs",
+    "bytes": 3131,
+    "sha256": "CEA8F78C33C991B19087922C94ED5E39739FE35CFF064583610889B6DB1D667D"
+  },
+  {
+    "path": "v2rayN/ServiceLib/ViewModels/SubSettingViewModel.cs",
+    "bytes": 4266,
+    "sha256": "1FA1852BFB4DD13C27E974244D6479F0946D86A1FF6D6818D121FCC68E8BCC87"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/App.axaml",
+    "bytes": 4692,
+    "sha256": "15948F8E8210C05498267D0937A84F2A25B47AF12D4FC2EF7DAB989962071572"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/App.axaml.cs",
+    "bytes": 4756,
+    "sha256": "9175718515BD3D065D7E053E5F9B1EA6B73083AF1F3264B09E249883F5935F98"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Assets/Fonts/NotoSansSC-Regular.ttf",
+    "bytes": 10560616,
+    "sha256": "5CF8B2A0576D5680284AB03A7A8219499D59BBE981A79BB3DC0031F251C39736"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Assets/GlobalResources.axaml",
+    "bytes": 6608,
+    "sha256": "58FACD7BC31F7D7743654E88A6C1D392FC310655E52708D70E072828E2D2E65C"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Assets/GlobalStyles.axaml",
+    "bytes": 1431,
+    "sha256": "9FFA0C2AB75D549BF740756C71AC9B3C813F8B92935E229C9BD497295C1A6E96"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Assets/NotifyIcon1.ico",
+    "bytes": 61439,
+    "sha256": "1C41E4E4DF0C16F0536005EB7F9F9F3806A999E70B70A3B79C0378CB7FF5132F"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Assets/NotifyIcon2.ico",
+    "bytes": 56851,
+    "sha256": "FB8C38E43E214DB7CBCEA2C5360CA957C81CC215351B68840090B9B3A1C3D95D"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Assets/NotifyIcon3.ico",
+    "bytes": 57065,
+    "sha256": "8F10B936E042DBFED5907F4E64B3A35EE6671E4A2F689DA072B141A67E9DA276"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Assets/NotifyIcon4.ico",
+    "bytes": 61117,
+    "sha256": "C2B9CA11C995C6A16713FA02E87B9BCFB8EA3353FF0282090B10D3F38C67EBE2"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Assets/v2rayN.ico",
+    "bytes": 61439,
+    "sha256": "1C41E4E4DF0C16F0536005EB7F9F9F3806A999E70B70A3B79C0378CB7FF5132F"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Base/WindowBase.cs",
+    "bytes": 1746,
+    "sha256": "194F99535E92DDF59056B55246AB1B7ACA7F6F92A35FD54FBD481BEE118CA4C9"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Common/AppBuilderExtension.cs",
+    "bytes": 1498,
+    "sha256": "22EC26F11F917387468341A7F57F9D43B5AF17C0C16275E11F737424B54E4025"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Common/AvaUtils.cs",
+    "bytes": 1354,
+    "sha256": "D20B75A9D89075D4ADFA687CAE213EF5FDEA7E9489396BDAB1DBBCC8766AD4F4"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Common/ButtonResult.cs",
+    "bytes": 109,
+    "sha256": "BCE7E0B7FC2E91216B9B800923C4CA0D92AFEDE67AEA7680B828FAA2F47727C0"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Common/MacAppUtils.cs",
+    "bytes": 1412,
+    "sha256": "D42077CCC756DBEEE3A9A4DC74F5DC35662E86CEC709D2DEE1A2ACEFCA627B43"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Common/QRCodeAvaloniaUtils.cs",
+    "bytes": 5685,
+    "sha256": "7566E73F271F73B9D1E81A55394BA080479ADC173B8C52D659547B0C9D3389E3"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Common/SimpleViewLocator.cs",
+    "bytes": 2932,
+    "sha256": "EFF47F4C686AC3D66F0326C6D7E2FD760315C26C5BEC74AA09AFD853B7DA763C"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Common/TextEditorKeywordHighlighter.cs",
+    "bytes": 3731,
+    "sha256": "CF5503016B241E390ADF43642E3D88D1EA8322DA42C84C9BD440415EFD95F81B"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Common/UI.cs",
+    "bytes": 1982,
+    "sha256": "FFC3FE2C1D2B2AA21AE2703F9B781639EC9222512CA86C2D9154B3B3A60CA76E"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Converters/DelayColorConverter.cs",
+    "bytes": 658,
+    "sha256": "0A43375791446892DE427896D6420524D5B4845AA1AE08362A6D1851D604B36E"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/DesignData/DesignData.cs",
+    "bytes": 5113,
+    "sha256": "D266122BC60667E16074734690588BAC9BF0F82E23081132DA83EBF01B0EF4DB"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/FodyWeavers.xml",
+    "bytes": 144,
+    "sha256": "7E0B889EF2EC0B3F2928AB12D6E8372964CD8ED3371F170BB10D15FA43FF375D"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/FodyWeavers.xsd",
+    "bytes": 1257,
+    "sha256": "EBE83D211B3B66854284BE0F25BF1C924496D756E6F9EC413D849D433E69B305"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/GlobalUsings.cs",
+    "bytes": 1372,
+    "sha256": "455CB795029C3A8B7B29F23578D270B987B26B96C28A063AE6E22FF4983AFBC2"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Manager/HotkeyManager.cs",
+    "bytes": 2422,
+    "sha256": "ED4700BBEA4C04C7B2D44E8BCA6F0BD1DCF89DD5830C06CFD83CE2B4A1746D1C"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Manager/WindowDialog.cs",
+    "bytes": 2004,
+    "sha256": "56B7200F48B0C098A6F50612AE00E040C6B9A88F304D1452EC360C3BADDEB9C7"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Program.cs",
+    "bytes": 2255,
+    "sha256": "CB1A659B86F000EEF2F074538EA25E0D616A41A753B11453353E8CF87EE04183"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/v2rayN.Desktop.csproj",
+    "bytes": 2186,
+    "sha256": "FA520F32F2EB27267359FE677363F5FC9991A16E809C8E94851E35EEC33313D1"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/v2rayN.icns",
+    "bytes": 23708,
+    "sha256": "6A1BA2D66B0F9D78EDA1D2FC1D9A2188A49A9904B025BAAAEFAA58D3B65286C9"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/v2rayN.png",
+    "bytes": 8771,
+    "sha256": "DC5577105E8806E4AC70137052DDB796734B773888D7BC39A454CB0F1C0D7F31"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/ViewModels/ThemeSettingViewModel.cs",
+    "bytes": 5290,
+    "sha256": "BD205394DD82A6DE96946B00EE290300EAA081ED96C6D097B5906383208769E4"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/AddGroupServerWindow.axaml",
+    "bytes": 11602,
+    "sha256": "CBF5F6048AAD8EF7BFE5AED4CE3566FFEC69EA56DF40C293000E91BC65B12326"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/AddGroupServerWindow.axaml.cs",
+    "bytes": 6004,
+    "sha256": "2F01E79F9AA8A965F9D908A3892F3BA7C18EF5845678B13FAE80A9091DAEC926"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/AddServer2Window.axaml",
+    "bytes": 6651,
+    "sha256": "8039830BD483D30F0E342C1CBCC2FEF8DE6C9D9FC7102C5B847D4E5A1F1DF4B8"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/AddServer2Window.axaml.cs",
+    "bytes": 1839,
+    "sha256": "4404EB8AF38E041D9799A64F8FD4C07330A6F8A57C9DCE8A586FF94796A213C8"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/AddServerWindow.axaml",
+    "bytes": 64174,
+    "sha256": "D2B970FB5E37B576DA974C21496765049E2ECA53661BC02BCE2749A75E56698D"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/AddServerWindow.axaml.cs",
+    "bytes": 21297,
+    "sha256": "093794680F28920E795FF09E563D9E8140B4A6C8F2F4327CAFACB001630128E8"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/BackupAndRestoreView.axaml",
+    "bytes": 10637,
+    "sha256": "80E0B98E31A98B3DE998379E8FD9C618EE59685CE391ED8CE541530989AC9186"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/BackupAndRestoreView.axaml.cs",
+    "bytes": 1949,
+    "sha256": "C7568A79B6C99B1C47F93B3AD831CA547F75CFCC52660E13EB0D7E3EDCF11F65"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/CheckUpdateView.axaml",
+    "bytes": 4195,
+    "sha256": "2DB39A343E560B0F1767BF4AD1EF89176DD4D198852C8171851597FF669A7958"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/CheckUpdateView.axaml.cs",
+    "bytes": 773,
+    "sha256": "C299D3D4DAE67035DFE9AFE1A740A5655C41C170361598325505A533FB4A6932"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/ClashConnectionsView.axaml",
+    "bytes": 4332,
+    "sha256": "391E1E364DC90731F04DD49D5D2F3593DBC1B07E9DDC93936820D558164A5230"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/ClashConnectionsView.axaml.cs",
+    "bytes": 4251,
+    "sha256": "A33DA1429E76DB6DB610EE04DDA6EC3267DAEDD35193302E7400C387C4ED93A0"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/ClashProxiesView.axaml",
+    "bytes": 7350,
+    "sha256": "213976B184192F24D37E132A08DD28C01E96BE0C11CBC69D504794475CA07BEC"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/ClashProxiesView.axaml.cs",
+    "bytes": 2241,
+    "sha256": "C63D87CF9A1197BDC8135BA711F5DBE0DA2044208088298E71FEC73159BC821C"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/DNSSettingWindow.axaml",
+    "bytes": 27723,
+    "sha256": "0E8F36A49220F25837700C37D4B1C1246DAF32EC009CC08AB141DC77D9AE3350"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/DNSSettingWindow.axaml.cs",
+    "bytes": 6254,
+    "sha256": "FF0E42CE9092C4711BE482937F88EEBC9B2A20B2BAE778798B735B6C54A9FD79"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/FullConfigTemplateWindow.axaml",
+    "bytes": 9954,
+    "sha256": "BF74A95851EDDFBD405B68977C51D260F0B7C9F9360214034479802BD4225FDE"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/FullConfigTemplateWindow.axaml.cs",
+    "bytes": 2322,
+    "sha256": "9B98EE5A47378226F642F7122B77167440620621C90B9415D4262B8EA9F0DA2F"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/GlobalHotkeySettingWindow.axaml",
+    "bytes": 5728,
+    "sha256": "367079C07021DBCADAFF88DFA52209278A75F0FDF34235D0FDEEEEA49D40243E"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/GlobalHotkeySettingWindow.axaml.cs",
+    "bytes": 3757,
+    "sha256": "322CF35183D5DBC328442CEFFF2874C740C47A74C6268258E13A2596C42A4AA6"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/JsonEditor.axaml",
+    "bytes": 1162,
+    "sha256": "EBCF90F4048B97FEC831DD9F287EC26A07CF7E6F0089BCBBFD80A966F641CB17"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/JsonEditor.axaml.cs",
+    "bytes": 3786,
+    "sha256": "9248E499DBC3FA680CC1A5A43565A0D70363B79EAA8CB90726F8E63FAE148247"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/MainWindow.axaml",
+    "bytes": 10090,
+    "sha256": "7457406FC0C0875D3F0327AA604BB02B871E83391D20D7903DA640329870496C"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/MainWindow.axaml.cs",
+    "bytes": 21372,
+    "sha256": "EB2D8F1CAF071E5B16133BB4177C853BF8F77B390768BA979212018B603191A9"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/MessageBoxDialog.axaml",
+    "bytes": 1795,
+    "sha256": "2D346A437FD0D3F3930CFF6797FA30FA74336681293568F811AEC757CB25EB52"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/MessageBoxDialog.axaml.cs",
+    "bytes": 863,
+    "sha256": "F85441CE60940B0C58378B072A85BB4B5DBBA9392E96A229996825EEDA9103E4"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/MsgView.axaml",
+    "bytes": 4517,
+    "sha256": "4B678B1BFCA290DF2D1ACE8C3D1662E1D449110F2676DEBF4545B21E4AF293FA"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/MsgView.axaml.cs",
+    "bytes": 2649,
+    "sha256": "DC2B698CCE2442F8BAAC2F9C27F81BD437AC4B788B659EDCA95C03C2E924CC53"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/OptionSettingWindow.axaml",
+    "bytes": 60216,
+    "sha256": "B5B75920C3998D4DA9564FAC58FDE7FAD7A8D70DD88480D6A1CAABCF4E4B8303"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/OptionSettingWindow.axaml.cs",
+    "bytes": 13970,
+    "sha256": "369199D7816F3655AF793FFDDE66BF23F1BEF50F7C68FFDB6B37841DED382D1E"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/ProfilesSelectWindow.axaml",
+    "bytes": 5869,
+    "sha256": "46EC96B555462BD8F6A5C60824BA08E7B712AE58708AB0449DF12D1756FB979A"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/ProfilesSelectWindow.axaml.cs",
+    "bytes": 4716,
+    "sha256": "87B7E938E53D1A492C029920002A5B86271586C64DB3C0D36F8E2A0FCB35533C"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/ProfilesView.axaml",
+    "bytes": 17386,
+    "sha256": "EAD420C3F480FF887925F505A4BBD9733B51A75F6916000616243C2583019A9C"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/ProfilesView.axaml.cs",
+    "bytes": 19781,
+    "sha256": "2384D8D4CAA9CC9D602C04A40EC66DDAFC840B9F34F0AD7FD82071DE2236C80B"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/QrcodeView.axaml",
+    "bytes": 1089,
+    "sha256": "2BD78E11FECAA371DF820CB38CAB86812A85B36431002E2FF4D02789005E4990"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/QrcodeView.axaml.cs",
+    "bytes": 1223,
+    "sha256": "4F41EC581800DC7FA1AC0CA288ADF4B412F1671066D7B0C2AAB874E42E74167D"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/RoutingRuleDetailsWindow.axaml",
+    "bytes": 10152,
+    "sha256": "243CF0211D34EEF7B050334011726A7988CA8A5F67F406D12AA3E0C5B47C3B23"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/RoutingRuleDetailsWindow.axaml.cs",
+    "bytes": 3705,
+    "sha256": "C0117D7AE5BA89F700DD1795042932B2B57EF7D0A17395DA6880F1AC5A1E5987"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/RoutingRuleSettingWindow.axaml",
+    "bytes": 11349,
+    "sha256": "1B19E874C66C6E16D0FF53377935D4B0C183F90EA760618BA22BF58CB824F10D"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/RoutingRuleSettingWindow.axaml.cs",
+    "bytes": 7340,
+    "sha256": "C11990AC7D3A6B974403CD555D62E86E64E0D2F7C20093914C3A1665A32EA4F0"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/RoutingSettingWindow.axaml",
+    "bytes": 5959,
+    "sha256": "A7045C4EDEF8BB34D33780ED8039561C850EDA7CD9D7306D09903DC1E1EC312E"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/RoutingSettingWindow.axaml.cs",
+    "bytes": 4736,
+    "sha256": "80B33CEF7792F51388630ED00114FD7FE5FF5E339A078A243402C5C7C51BB0B5"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/StatusBarView.axaml",
+    "bytes": 3722,
+    "sha256": "F4E98E7D5336D9F92F04CFA0EBB5F0A62730ED867F9F20E87910ACB14C15A1ED"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/StatusBarView.axaml.cs",
+    "bytes": 4040,
+    "sha256": "A806824D82E029C34B76D00172E4F68FDFDA110BF8AAF714D694EAD464EC8318"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/SubEditWindow.axaml",
+    "bytes": 11577,
+    "sha256": "62BDFAB1034D08DFF52A5BB93A5D32E7799DB7170ADBC566F7ED919C719026D0"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/SubEditWindow.axaml.cs",
+    "bytes": 2477,
+    "sha256": "94D3A25D51E6017D8F5A1D32DEE3193AD22DE31E8189EDF18A1587B0A8FC2FE2"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/SubSettingWindow.axaml",
+    "bytes": 4104,
+    "sha256": "9CD2283A93A1818A00FCA56AF7EBBDE7BCFFE615FFF5C5EC271EB5A2703DB121"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/SubSettingWindow.axaml.cs",
+    "bytes": 3986,
+    "sha256": "A5FDDB09C4304746A933E5BA40C230898AFDA39917C9A649E401B09C7BFEB45C"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/SudoPasswordInputView.axaml",
+    "bytes": 2538,
+    "sha256": "964FC7875D432E07F94C60F297B8BFF23E3A1943C1871FB1C26CABDFB863121F"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/SudoPasswordInputView.axaml.cs",
+    "bytes": 2235,
+    "sha256": "1A24B7BA510384C68D9764D82CBD8B49B9EE168D6EA8B4E8A90EB23D80BE6000"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/ThemeSettingView.axaml",
+    "bytes": 3100,
+    "sha256": "D76CFB71291600FA32A6643204DC85A3A48E3F3D2BFF45247D0A618F16B14CFE"
+  },
+  {
+    "path": "v2rayN/v2rayN.Desktop/Views/ThemeSettingView.axaml.cs",
+    "bytes": 1035,
+    "sha256": "9C3FABEA82CD8CFC6E2F8B45655124B6463D5ED4DBE663CAAA8A78310CDA2738"
+  },
+  {
+    "path": "v2rayN/v2rayN.sln",
+    "bytes": 5255,
+    "sha256": "4C712EF5D3163148765F71DAF2470C2571DFB76A6C68DC491A4EC21153E15069"
+  },
+  {
+    "path": "v2rayN/v2rayN.slnx",
+    "bytes": 1145,
+    "sha256": "728BB46DDFF2E9EF69933AD54D14D90818A79CCD355C13E8E520F787C6E835A2"
+  },
+  {
+    "path": "v2rayN/v2rayN/app.manifest",
+    "bytes": 568,
+    "sha256": "BEAF44C6FC2DAD152E6D4F77547D748998C931C80C6EFFE3BEFA72A13E4FC7B5"
+  },
+  {
+    "path": "v2rayN/v2rayN/App.xaml",
+    "bytes": 11375,
+    "sha256": "EC95A09742B1AA8CF0BE3AEFF80090E5B516A547C0909EFBDAB70E2E457F9A3B"
+  },
+  {
+    "path": "v2rayN/v2rayN/App.xaml.cs",
+    "bytes": 4941,
+    "sha256": "F32A3151A6A923A0D6D0BC9ED36EF1B40F2DA7CAA08C7B0AADED8D68F469D90A"
+  },
+  {
+    "path": "v2rayN/v2rayN/AssemblyInfo.cs",
+    "bytes": 580,
+    "sha256": "66455D26D9B58514D2DE03759159408445D1D082781A469AA7130648F49C31AC"
+  },
+  {
+    "path": "v2rayN/v2rayN/Base/MyDGTextColumn.cs",
+    "bytes": 158,
+    "sha256": "442F5117B8C1F6D062B70FF0944C1D9D65C7F690F655FAD0AE7BADE02F18EBC6"
+  },
+  {
+    "path": "v2rayN/v2rayN/Base/ViewHost.cs",
+    "bytes": 450,
+    "sha256": "C48F6ECF81DBB43F0793B7656353982AC549AA65D370273333A312827434411D"
+  },
+  {
+    "path": "v2rayN/v2rayN/Base/WindowBase.cs",
+    "bytes": 1155,
+    "sha256": "4805CAB41722BCAA70265C43B547758859F26D8BB785B8C4BDE6019ECA5A8A19"
+  },
+  {
+    "path": "v2rayN/v2rayN/Common/QRCodeWindowsUtils.cs",
+    "bytes": 2001,
+    "sha256": "1C420BC48822F155F7ED945817F929A015EB5C72FBDA4C1D0DB02ABEAE3024EC"
+  },
+  {
+    "path": "v2rayN/v2rayN/Common/SimpleViewLocator.cs",
+    "bytes": 2914,
+    "sha256": "6F9B8AE123CA84FB42CF68DFEEEF605EB4B6AA0BCB5E2042A87E36ED6702E92B"
+  },
+  {
+    "path": "v2rayN/v2rayN/Common/UI.cs",
+    "bytes": 1354,
+    "sha256": "1BB072AFFA214A776BB9CEB4DC5E73524B00D45497A885E84800EAF29117351A"
+  },
+  {
+    "path": "v2rayN/v2rayN/Common/WindowsUtils.cs",
+    "bytes": 2801,
+    "sha256": "59DA37599C752B327D649604871346ABE437E066EDF833E7D5D1607B94F41D97"
+  },
+  {
+    "path": "v2rayN/v2rayN/Converters/DelayColorConverter.cs",
+    "bytes": 683,
+    "sha256": "3395037C8D723983B7A60DBB2611CE3FE756956E90817ED0B8B2DAFBB3186D86"
+  },
+  {
+    "path": "v2rayN/v2rayN/Converters/InverseBooleanConverter.cs",
+    "bytes": 592,
+    "sha256": "0FCEC266D632096B097755F547977FE6CBDC774ECC4295F1F8A6CE32EE17EB92"
+  },
+  {
+    "path": "v2rayN/v2rayN/Converters/MaterialDesignFonts.cs",
+    "bytes": 631,
+    "sha256": "14F751F10F052A78C0CD080622286289FA1390DFA4ABA0E0D7C2C419827F7302"
+  },
+  {
+    "path": "v2rayN/v2rayN/FodyWeavers.xml",
+    "bytes": 144,
+    "sha256": "7E0B889EF2EC0B3F2928AB12D6E8372964CD8ED3371F170BB10D15FA43FF375D"
+  },
+  {
+    "path": "v2rayN/v2rayN/FodyWeavers.xsd",
+    "bytes": 1257,
+    "sha256": "EBE83D211B3B66854284BE0F25BF1C924496D756E6F9EC413D849D433E69B305"
+  },
+  {
+    "path": "v2rayN/v2rayN/GlobalUsings.cs",
+    "bytes": 1342,
+    "sha256": "7A4697BDE6494817C5DFC55DE702CEB286640AF9E4E5C76AEEE4BD1FD426A922"
+  },
+  {
+    "path": "v2rayN/v2rayN/Manager/HotkeyManager.cs",
+    "bytes": 6011,
+    "sha256": "3E82CCBD5D2D30562F9921B14F67CFD899AC55687F27FF37B6F048BA0BEEB7AF"
+  },
+  {
+    "path": "v2rayN/v2rayN/Manager/WindowDialog.cs",
+    "bytes": 999,
+    "sha256": "753920C2297FA750649C8FC370D6AE4E00B4D7EEFC7D98170379CB9DDB6EF76A"
+  },
+  {
+    "path": "v2rayN/v2rayN/Manager/WindowsManager.cs",
+    "bytes": 3600,
+    "sha256": "22E7B9E2FF5C532B06F9841F52DE2EFED2A8BF6960774C987D1A3097AF3EDD7F"
+  },
+  {
+    "path": "v2rayN/v2rayN/Properties/Resources.Designer.cs",
+    "bytes": 9276,
+    "sha256": "2921C9EC80F496CAFA1918F4A0022412E25D493F745B489E97DE492051AB15CB"
+  },
+  {
+    "path": "v2rayN/v2rayN/Properties/Resources.resx",
+    "bytes": 6957,
+    "sha256": "433D3339EC4FACD0C8DE2D3EA15251C1CD49A9CE44D46A0CB303E3838ED02191"
+  },
+  {
+    "path": "v2rayN/v2rayN/Resources/NotifyIcon1.ico",
+    "bytes": 61439,
+    "sha256": "1C41E4E4DF0C16F0536005EB7F9F9F3806A999E70B70A3B79C0378CB7FF5132F"
+  },
+  {
+    "path": "v2rayN/v2rayN/Resources/NotifyIcon2.ico",
+    "bytes": 56851,
+    "sha256": "FB8C38E43E214DB7CBCEA2C5360CA957C81CC215351B68840090B9B3A1C3D95D"
+  },
+  {
+    "path": "v2rayN/v2rayN/Resources/NotifyIcon3.ico",
+    "bytes": 57065,
+    "sha256": "8F10B936E042DBFED5907F4E64B3A35EE6671E4A2F689DA072B141A67E9DA276"
+  },
+  {
+    "path": "v2rayN/v2rayN/Resources/NotifyIcon4.ico",
+    "bytes": 61117,
+    "sha256": "C2B9CA11C995C6A16713FA02E87B9BCFB8EA3353FF0282090B10D3F38C67EBE2"
+  },
+  {
+    "path": "v2rayN/v2rayN/Resources/v2rayN.ico",
+    "bytes": 61439,
+    "sha256": "1C41E4E4DF0C16F0536005EB7F9F9F3806A999E70B70A3B79C0378CB7FF5132F"
+  },
+  {
+    "path": "v2rayN/v2rayN/v2rayN.csproj",
+    "bytes": 1476,
+    "sha256": "672CF2DA931A5359CFCA4905F2A7C54D3E82F458FFD69D51EE4D5BDD6B2D333B"
+  },
+  {
+    "path": "v2rayN/v2rayN/ViewModels/ThemeSettingViewModel.cs",
+    "bytes": 5775,
+    "sha256": "599A1DE185FCDE9C3A0DCB9FD47BFE9C09B43BEEC3F529B324A2B353625AF680"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/AddGroupServerWindow.xaml",
+    "bytes": 15193,
+    "sha256": "1EAE77457A18A306511A9E3C27C9D061162C7BA1550C6C98D6594D90095B38E8"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/AddGroupServerWindow.xaml.cs",
+    "bytes": 5836,
+    "sha256": "9795D50287FEA997A638A8A39A2EDA9A155557EA31E453364A2946376C8226AD"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/AddServer2Window.xaml",
+    "bytes": 9309,
+    "sha256": "E1752B630DE9BC69992CE931E511C6F515CA595D8FC2F8DC28824448438F30AE"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/AddServer2Window.xaml.cs",
+    "bytes": 1928,
+    "sha256": "C23706D92591FEC9F2300270B0D8ECA4DC35F8C9169E23FAC77256BA8E774F6B"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/AddServerWindow.xaml",
+    "bytes": 85462,
+    "sha256": "68CA7968FC18933B48DE2CD4F61A2DE125A623CEB31391012211AF9EB67D61DB"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/AddServerWindow.xaml.cs",
+    "bytes": 21874,
+    "sha256": "83E98EBA548EA4E3B35AF4802CB28C22C5D62745DA2A186C5892FB31BD5B8FBA"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/BackupAndRestoreView.xaml",
+    "bytes": 12970,
+    "sha256": "18E7EE17DAEE7F276002EAAA8E0C7DC45C8D5FB397B49C59D208CD3F2BFFF513"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/BackupAndRestoreView.xaml.cs",
+    "bytes": 1797,
+    "sha256": "1CE801936539489BF5C2076EE066D0D783CBEDA8762FEB62C00ED0C888041F13"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/CheckUpdateView.xaml",
+    "bytes": 4622,
+    "sha256": "95EDE438C4DD39F05B8C9A846D1E8B167DA498722BD21D820171AA255776D7BE"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/CheckUpdateView.xaml.cs",
+    "bytes": 721,
+    "sha256": "2A91065F8AC863E42D825463F01D0F4C3BFEC0FB432D057045DBDAF963984093"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/ClashConnectionsView.xaml",
+    "bytes": 4915,
+    "sha256": "D1F4844DC5AB6B04546990ABD66467A25D8371DD0A47C526C5D4A9065E93587E"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/ClashConnectionsView.xaml.cs",
+    "bytes": 4087,
+    "sha256": "9B0E5538D7138EA69A414C70BA9F556D27721027EBDE849EF2C446806957F999"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/ClashProxiesView.xaml",
+    "bytes": 9904,
+    "sha256": "849D8E089E21AB66515433F17968A1EE980DAF70E219B84C54C21D5D4AB759BF"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/ClashProxiesView.xaml.cs",
+    "bytes": 2233,
+    "sha256": "A0F32B48BDE9C1D4C978A12284268B3D079D196A20F361E9C315A3BE3F007E47"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/DNSSettingWindow.xaml",
+    "bytes": 33990,
+    "sha256": "496ED73985DDD29117D4F8BCD100AA3B96DD589CC0C7C3DCEAF3E1A3D7C3F114"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/DNSSettingWindow.xaml.cs",
+    "bytes": 6247,
+    "sha256": "C1B291F8E26903050278C8C5F9DB375A94E1941C6E1CE051D7E72A06E50F9F67"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/FullConfigTemplateWindow.xaml",
+    "bytes": 12767,
+    "sha256": "7C3262897912F6F88FE46CBA07AAD6961F16A032D5197449A5743704C84D0977"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/FullConfigTemplateWindow.xaml.cs",
+    "bytes": 2141,
+    "sha256": "76B68AEC2DB6B2DBB02E1CC52736C3BBD797AB7E4732F65925CE33F127840540"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/GlobalHotkeySettingWindow.xaml",
+    "bytes": 7838,
+    "sha256": "DC4E3D5507338AA27DAF51C144503D5E719F1DD767AE1A9FB951DE315BD4A16B"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/GlobalHotkeySettingWindow.xaml.cs",
+    "bytes": 3625,
+    "sha256": "D23B6CB7733F5857195D403560C66E3AA5D93F820FEECE6298204423913A1A86"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/MainWindow.xaml",
+    "bytes": 28730,
+    "sha256": "05CCF30EEEF5C58259ED10E30D1B6ED171EE46660CDCC83BE77AF3FC26252374"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/MainWindow.xaml.cs",
+    "bytes": 20911,
+    "sha256": "85BE87F2551F4DA78619BB840BA32D315EEDC7461B4BA85ED309D5E2BF7DC67E"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/MsgView.xaml",
+    "bytes": 5402,
+    "sha256": "0130D1C9AE73A7C77CD9C135DF3FC7EF82F7D748A9F61826265F5953B3570A02"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/MsgView.xaml.cs",
+    "bytes": 2364,
+    "sha256": "81FB4F49A3E7230422999F46C85BBB29C14523A589C3A93C06C7C1F839FD18C5"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/OptionSettingWindow.xaml",
+    "bytes": 76062,
+    "sha256": "135B0B77881EDAD04E1570A8A6D3457A00AE662D2F83D7629E2191BF5AE8ECE4"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/OptionSettingWindow.xaml.cs",
+    "bytes": 14846,
+    "sha256": "AEE766501352336B89BE600AEAFF8C2F7B2B120FCFAAD5DA158979D40F58F1C0"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/ProfilesSelectWindow.xaml",
+    "bytes": 8112,
+    "sha256": "45D62FB560C5AA175E88E8898465E43EF15D154B6212313CBB73CB86727197F3"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/ProfilesSelectWindow.xaml.cs",
+    "bytes": 4947,
+    "sha256": "F28E61F6624C9CC0CC3DC4581421C4D0B505E5B149CB162660E6D8C9E8E12256"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/ProfilesView.xaml",
+    "bytes": 20899,
+    "sha256": "EB50F3851AAC624F458C8B4FB5628B0D31CF91967A47F9ABE9D6FD824F43B977"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/ProfilesView.xaml.cs",
+    "bytes": 19058,
+    "sha256": "1743A00D1B755C3EB436C4D2825D95DBE7E4A55FBDE32A967F9B8AC59CD3D9B9"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/QrcodeView.xaml",
+    "bytes": 1702,
+    "sha256": "5BDFF8BFF47C8A37542D73D7FF3C7BB8EE95AD5ACB3DF908FDFBA24ACE584BEB"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/QrcodeView.xaml.cs",
+    "bytes": 185,
+    "sha256": "4A0A8C8C8B94C57F1EF704E161EFFD06447E825061BB4293637DB7D2022FD604"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/RoutingRuleDetailsWindow.xaml",
+    "bytes": 12244,
+    "sha256": "959635B75E8E1B79CB84529E6A18B10B7B4FC777674E49838AA45F9412141DB3"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/RoutingRuleDetailsWindow.xaml.cs",
+    "bytes": 3566,
+    "sha256": "F02DA95849F8E45BC4A05B3836A6CCAAAC3366243D7783A42A64DAA1A174B19D"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/RoutingRuleSettingWindow.xaml",
+    "bytes": 15758,
+    "sha256": "41952E193444400E1A23808C45D1C0969886C054DC4C554EB74BAAECFAC2C268"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/RoutingRuleSettingWindow.xaml.cs",
+    "bytes": 7473,
+    "sha256": "DDE2D54EA5D7DCE0DBBA2E76D1B37F08F5D9832E1A9606BE75957CDFAD697DD9"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/RoutingSettingWindow.xaml",
+    "bytes": 9130,
+    "sha256": "4152B85D53595828A018AF8EA71929633ADCFD415E3C7A8181114BDA142739EE"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/RoutingSettingWindow.xaml.cs",
+    "bytes": 4533,
+    "sha256": "6C88002C9CFF4028A906751DA2347174184CF2C0E95B02421F12EE1B5A1EB02B"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/StatusBarView.xaml",
+    "bytes": 12838,
+    "sha256": "49B120759AA3F55C41D9682212F41F878BF1416A64BDDF0AD120D8A4CE2165D7"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/StatusBarView.xaml.cs",
+    "bytes": 6496,
+    "sha256": "8A9D5D122CB7EED93750A941E3270AB3E0BA7CFB28381FDB26CCC6457AE120E5"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/SubEditWindow.xaml",
+    "bytes": 14934,
+    "sha256": "E38837A5B4C4F429B72A888A9064185F713C221CD44B16E4303C98D7AABEEC57"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/SubEditWindow.xaml.cs",
+    "bytes": 2442,
+    "sha256": "8945761F19DA51D3DA0D9DC0F0706B0939BCD15EEA63F49432FA12D11BE85632"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/SubSettingWindow.xaml",
+    "bytes": 7881,
+    "sha256": "60F7350DE981656FA7617FD922DA0946AB3305A6E5B368CAFBF43D2E6D706A6A"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/SubSettingWindow.xaml.cs",
+    "bytes": 4288,
+    "sha256": "6FE4E6F691D1017620DA86BBA78886F839819FA31F55198259E9B862409E6611"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/ThemeSettingView.xaml",
+    "bytes": 3450,
+    "sha256": "F9A6B49A4CEF54EB4830304B1C92E1D8A5661E0F32F051C604B1D67B9F4C9172"
+  },
+  {
+    "path": "v2rayN/v2rayN/Views/ThemeSettingView.xaml.cs",
+    "bytes": 1208,
+    "sha256": "4D3EA9B34FA88EE3D307921529853738C48A933F4A3449568F8BE96ED9C31D9E"
+  }
+]

@@ -1,0 +1,9 @@
+.c
+.h
+.pas
+.dpr
+.md
+.ps1
+.json
+.kt
+.kts

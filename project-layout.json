@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "project_name": "v2rayN_alex",
+  "paths": {
+    "temp_dir": "temp_fldr",
+    "working_data": "working_data",
+    "workflow_state": "working_data/workflow_state",
+    "migrations": "working_data/migrations",
+    "component_data": "working_data/v2rayn",
+    "rules": "project_rules",
+    "requirements": "project_items/v2rayn/task",
+    "docs": "project_items/v2rayn/docs"
+  },
+  "profiles": {},
+  "git": {
+    "remote": "origin",
+    "branch": "subs-modify",
+    "url": "https://github.com/PrtUsr1976/v2rayN.git"
+  },
+  "v2rayn": {
+    "source": "v2rayN",
+    "application_project": "v2rayN/v2rayN/v2rayN.csproj",
+    "test_project": "v2rayN/ServiceLib.Tests/ServiceLib.Tests.csproj",
+    "replacement_output": "working_data/v2rayn/replacement_bins",
+    "framework": "net10.0-windows10.0.19041.0"
+  },
+  "runner": {
+    "project_action_overrides": [
+      "PackageFiles"
+    ]
+  }
+}

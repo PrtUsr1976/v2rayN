@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "external_tools_root": null,
+  "project_skill": {
+    "path": null
+  },
+  "dotnet": null,
+  "git": null,
+  "gh": null,
+  "rg": null,
+  "legacy_workspace_root": null,
+  "file_roots": {
+    "external_tools": {
+      "toolchain_key": "external_tools_root",
+      "ready": false,
+      "writable": false
+    },
+    "legacy_workspace": {
+      "toolchain_key": "legacy_workspace_root",
+      "ready": false,
+      "writable": false
+    }
+  }
+}

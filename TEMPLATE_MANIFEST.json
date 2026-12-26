@@ -1,0 +1,536 @@
+{
+  "schema_version": 1,
+  "project_name": "v2rayN_alex",
+  "files": [
+    {
+      "path": "ps_scripts/Inspect-GithubRepository.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 789,
+      "sha256": "69FDDB452E525F396B4916AC33F9220F066BD071B3D76A5A3E98DFBDA563271F"
+    },
+    {
+      "path": "ps_scripts/Get-ProjectLayout.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 547,
+      "sha256": "2D003E3FC282E80383959E1ACB184F8E22D5A3AEAC9BF0AD58E6EFA04128BBB3"
+    },
+    {
+      "path": "ps_scripts/Project-Common.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 43303,
+      "sha256": "522BD13448EADD81ECCA05462D5EE01BB4C8835A21CFB439B28BB517171AE02B"
+    },
+    {
+      "path": "ps_scripts/Workflow-Access.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 20856,
+      "sha256": "4F11E820698254133CB0976966A0871E35B885E59CA075EC7884975D74673602"
+    },
+    {
+      "path": "ps_scripts/Git-AuditGithub.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 3650,
+      "sha256": "A34CF9E88521C7B95CE6F33888229D2533E6A361739E0F3E1987FB4ABAF2457E"
+    },
+    {
+      "path": "ps_scripts/Git-Common.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 3345,
+      "sha256": "09AE72AB3E669FF104CDBEC2721A867A2B187CA1E28E5A113056A9863BC7DACA"
+    },
+    {
+      "path": "ps_scripts/Git-LockPolicy.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 1019,
+      "sha256": "5D9BF01527190AFB60FC67C3C4DEE8F07F5598A5235136BCFD282C9BF6DF8CCD"
+    },
+    {
+      "path": "ps_scripts/Git-Untrack.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 1478,
+      "sha256": "DA71B9410C81EF1E4BEE6F3D526BDE6D49AADF00DE0FC0E067387C2BB3EC5A1C"
+    },
+    {
+      "path": "ps_scripts/Git-Project.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 8672,
+      "sha256": "3E12BF864D09201194A52264A5B3F092E7FC06A2C40B5B842217CBFFA9B9CE7B"
+    },
+    {
+      "path": "ps_scripts/Git-Diff.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 4782,
+      "sha256": "C5662471571DFA13A1AF194A8DC932D9901F358C591BFC787264A215B6D2104A"
+    },
+    {
+      "path": "ps_scripts/Git-CompareGithub.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 655,
+      "sha256": "426BC9179EB5DD8FD2ABEB26A3296C57490E0FF9D6A6AEA65E8925A8DA9C388F"
+    },
+    {
+      "path": "ps_scripts/Workflow-Requests.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 6656,
+      "sha256": "AA1CD9CEEA2DEA4F4CB3E1476E6382D30B3D652FE19A02968EB26BA62165D95A"
+    },
+    {
+      "path": "ps_scripts/Workflow-Locks.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 21053,
+      "sha256": "5B1DB0AEE5174D3F1EDAD2A4F4977F2C10181B973EA70B2DCA180D0196357828"
+    },
+    {
+      "path": "ps_scripts/Update-ProjectManifest.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 1938,
+      "sha256": "F20E330C2B31C7EC97D30403E3D5173F1C635C66DD0C6F9C05745CBC1FB21150"
+    },
+    {
+      "path": "ps_scripts/Test-ProjectLayout.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 1332,
+      "sha256": "332A9B546247229AE0266A06DCAC5C6C5F445DA8D8BA1E26F8F9DEAC4C35761A"
+    },
+    {
+      "path": "ps_scripts/Run-ExternalTool.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 4776,
+      "sha256": "AA044AF9E50DE92B2A14859DF71EB471D0F79985FFB33882E912925B11EB8B5F"
+    },
+    {
+      "path": "ps_scripts/Read-ZipText.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 1423,
+      "sha256": "0A376ADAAF81A0572C1BCA2280676F6D7E9DDCA33F5082A0D0B3D638175378B7"
+    },
+    {
+      "path": "ps_scripts/Read-Text.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 1972,
+      "sha256": "C9BBB92B2E3AAB72FBB404A5B4E818AAA84EED2B1076E639A20274FA8C442CBB"
+    },
+    {
+      "path": "ps_scripts/Package-Project.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 1564,
+      "sha256": "2538B927750BF795D9A45151D1EFBABDF0454B1731714045D6EDFBAF0B4E4238"
+    },
+    {
+      "path": "ps_scripts/Normalize-LineEndings.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 384,
+      "sha256": "C2E9D33C8071BA153F0F59024932E077B89EEFB5BA38653E3B4842DD33CD3777"
+    },
+    {
+      "path": "ps_scripts/Manage-ProjectProcesses.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 813,
+      "sha256": "B2D4E36FFAC4E9019293AC07AF8C9515640F201EB2D6BE43F5EE522EC049B7A7"
+    },
+    {
+      "path": "ps_scripts/Invoke-CodexWorkflow.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 18818,
+      "sha256": "D0DDA9E6A2DC6D50A2F899F0EC8A6A04A8FDFBC03196D3B7D1EA993028C2D867"
+    },
+    {
+      "path": "ps_scripts/Get-FileHashes.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 314,
+      "sha256": "D4F4AC8BE63B070AE91664AAD0BEB8D6853DDE173B424B2B405E23EC92EC90A7"
+    },
+    {
+      "path": "ps_scripts/Find-Text.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 4358,
+      "sha256": "260113DDBD4DF23D92EDD62D0545AB4F4C9CB96F2340747559105665A97098B7"
+    },
+    {
+      "path": "ps_scripts/Find-ProjectFiles.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 359,
+      "sha256": "39E729D16B2F6FDC60F9FAD791EA8DA1747FE4D42BA9FAC2656778162C8D8D39"
+    },
+    {
+      "path": "ps_scripts/Extend-Project.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 21077,
+      "sha256": "45E1AD79F703D66F01EA4FDD23211336FF2A17CAC6740617444937E7CF01119D"
+    },
+    {
+      "path": "ps_scripts/Edit-TextFile.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 2913,
+      "sha256": "ABADBCDD74560152A15711610704F9794752837AF881780164B3D0698C2F3BB0"
+    },
+    {
+      "path": "ps_scripts/Delete-ProjectFiles.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 713,
+      "sha256": "8036E47A0837795EE0C23050D3F22BD4AAB6BFFA684FE8297A25D6A73014E646"
+    },
+    {
+      "path": "ps_scripts/Convert-TextEncoding.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 577,
+      "sha256": "45F715888ACCD83DE54C4D18085239245DC269B4A078036C6F2984603F9EBEBD"
+    },
+    {
+      "path": "ps_scripts/Clear-CodexTemp.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 2600,
+      "sha256": "F78AC79A8058BAFEC3DB3126DCFEF6D7DAD6639CD37BCCF3505827AAFD03E8D4"
+    },
+    {
+      "path": "ps_scripts/Check-Scripts.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 659,
+      "sha256": "AAF3CD4A12F986E5368C314691BF49AAB2CB11312E4114A354051FDA33E467F7"
+    },
+    {
+      "path": "ps_scripts/Check-Project.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 6093,
+      "sha256": "BCF88C683D4760F05E07935F0046ADA455B18E2FA2E0A2473575ECC1528407A3"
+    },
+    {
+      "path": "ps_scripts/TextFileExtensions.txt",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": true,
+      "bytes": 49,
+      "sha256": "01589C4126A9AF55F125218C3622602095C1AC2B3F3D9874C9927DE990D3B88D"
+    },
+    {
+      "path": "AGENTS.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 7564,
+      "sha256": "C6EF5588F857AA133D7740542AF134A7810DC204F0A0AE10BBE5EC4A50282E74"
+    },
+    {
+      "path": "project_items/README.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 108,
+      "sha256": "310AB78B630157FBD6E9F3C24174DB1DC70C0D5312B781A059E38998A34B53FF"
+    },
+    {
+      "path": "project_items/v2rayn/README.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 1008,
+      "sha256": "04AA3DA7BAB798274BDF50A5FE9FA7B5DA139633B3F7FC6801420D27E33CB411"
+    },
+    {
+      "path": "project_items/v2rayn/docs/CURRENT_STATE.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 2971,
+      "sha256": "61C89ADC42AFE8CD90295E86D18B81E98B0B2C1CA941F7827C59C60ECD75DC70"
+    },
+    {
+      "path": "project_items/v2rayn/docs/HISTORY.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 2063,
+      "sha256": "506AC5237F996D26509D0F62EE1F57A711D08E8448E518163ECBE26178ADE014"
+    },
+    {
+      "path": "project_items/v2rayn/docs/IMPLEMENTATION_PLAN.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 1526,
+      "sha256": "56A7F3CC7285B22E61774BB6FB25B1CA96909AE5C8184798256112DAFC113D60"
+    },
+    {
+      "path": "project_items/v2rayn/task/REQUIREMENTS.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 2103,
+      "sha256": "DB86B7A8B8CEE09DB37A7C87BE67E2AE7909D4099009566B99E8790CFEC4D331"
+    },
+    {
+      "path": "project_rules/CHECKLIST.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 1461,
+      "sha256": "D10E3A3286CBBE3E5D9093AAA765F032353AEAFA861513CA7D38B2F33DAAB653"
+    },
+    {
+      "path": "project_rules/CONCURRENCY.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 38804,
+      "sha256": "CD7E7AA79A375C5080A6196370A252118B4CD9253AE2D7086E78A3C7832A0480"
+    },
+    {
+      "path": "project_rules/CONTEXT.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 5288,
+      "sha256": "6AF60C57412EB3C95DF8FD6FBFA1D2862667E714987105B4746455189973E6EC"
+    },
+    {
+      "path": "project_rules/DOCUMENTATION_LAYOUT.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 1952,
+      "sha256": "1EE48E04299380F1710F5FC42EBDF8079FBA838F53C54D632F18E4617575E5F7"
+    },
+    {
+      "path": "project_rules/EDIT_RULES.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 7002,
+      "sha256": "53C0924671C7FC88DA8D631A5A9731D2CEAF1FF4647DC8093CF1AFB17725A7AC"
+    },
+    {
+      "path": "project_rules/EXTERNAL_TOOLS.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 11560,
+      "sha256": "C83BAEBB4AB4340B6D8849F60BE0B4A9F8D68C5088A381D9AD4B0777E8518803"
+    },
+    {
+      "path": "project_rules/GIT.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 6780,
+      "sha256": "B1E1F0938FEF450917FF6231B3F440913C34165C25560C13BE1033358B267C07"
+    },
+    {
+      "path": "project_rules/README.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 1970,
+      "sha256": "1E1ECE5235CC2DFBBCDA5CF26F489C91AE6ABD86C30B3C39B80E1BC5410B50A5"
+    },
+    {
+      "path": "project-layout.json",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 942,
+      "sha256": "F75FD90B886ECBE6E7608BCA12E16FB7B4716A447A503AFCB84771F5D81CBD04"
+    },
+    {
+      "path": "toolchains.example.json",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 490,
+      "sha256": "CE4C42D0C2A5E9EACFF380EE50C4427A61018DC06DBEA4791780BBFECC51039C"
+    },
+    {
+      "path": "toolkit-profiles.json",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 68,
+      "sha256": "518190679E0641FBF5EE100DFCB3405C78DF7F10426902333D560F3A69AD7EBB"
+    },
+    {
+      "path": "ps_scripts/README.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 10471,
+      "sha256": "47637B6B81FE93AAAB6F77485F0316A8F4904F158E41F582D1BDAEA7E45C7F0A"
+    },
+    {
+      "path": "ps_scripts/WORKFLOW_RUNTIME.json",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 8347,
+      "sha256": "8153840CD32CB6169804C286D134BE8FFF29DE7A49F2DDD6EBB0BEA15808B159"
+    },
+    {
+      "path": ".gitignore",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "source_copy": false,
+      "bytes": 7765,
+      "sha256": "82986252B1C9DFAED956711797AA73DB1C2EAB16602C504F80E526454675ABBC"
+    },
+    {
+      "path": "project_rules/PROJECT.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "bytes": 4578,
+      "sha256": "7C6D44CE60056568DF3E7CCA502C05E9459D337C908AA1D1C538EFDFB4F3AE72"
+    },
+    {
+      "path": "SCRIPTS_RULES.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "bytes": 719,
+      "sha256": "1A2ADC185F6920366BBD3AB0595C507D991784D5F38F03395D6A22362FF094E8"
+    },
+    {
+      "path": "docs/TUN_STARTUP_FIX.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "bytes": 288,
+      "sha256": "9B549EBE0BC03E8477FBA16C2B2F226EAF98C0C564A0E03738B4EFE13FF4369B"
+    },
+    {
+      "path": "project_items/v2rayn/docs/TUN_STARTUP_FIX.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "bytes": 6501,
+      "sha256": "F356274CFBEE11B2B3C4C6310128C4BAE60E2374084036CE34EE69798752F39E"
+    },
+    {
+      "path": "ps_scripts/Project-Actions.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "bytes": 3616,
+      "sha256": "E95B1A8BDF9EED578D362191B4CEB9C2BD67215665F8918E6D29034E347FAA9E"
+    },
+    {
+      "path": "ps_scripts/Project-V2RayN.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "bytes": 10347,
+      "sha256": "C0C631690D7412EAAEA03E9F018588E3A973621650580097BBC029094C8DB0E2"
+    },
+    {
+      "path": "ps_scripts/Project-Git.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "bytes": 2479,
+      "sha256": "A70A632F4FAD63F2626A9116273F7150C398A1DA311E83455666B0C302A050CA"
+    },
+    {
+      "path": "ps_scripts/Project-WorkflowValidation.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "bytes": 3273,
+      "sha256": "B48E50AB5BA8A9371142505C8E63B98C667F3D021E4B4A9ADFECF5F179AD1081"
+    },
+    {
+      "path": "README.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "bytes": 34333,
+      "sha256": "F21228DCB311CCA066D06C849147C7CC3B1EF6152FEF876E09D0E1574F00DD7C"
+    },
+    {
+      "path": "ps_scripts/Project-LockPolicy.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "bytes": 6901,
+      "sha256": "AF4CDCFD71CB68DBA05F0E271ADABCE0A23D54DB04164FD4D55C7D5194B10F95"
+    },
+    {
+      "path": "project_items/v2rayn/reports/SOURCE_BASELINE.json",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "bytes": 78662,
+      "sha256": "8EA77781FFBE1972E21CA4A1E823CD9EDA60100B43722DAD27E190484A5E9B06"
+    },
+    {
+      "path": "project_items/v2rayn/reports/WORKFLOW_MIGRATION.md",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "bytes": 7969,
+      "sha256": "427A0E0F1442D7363E3FF1BF00A5CAF431355EADA978532617AC78FA8E9BAD25"
+    },
+    {
+      "path": "ps_scripts/Git-PreCommitCheck.ps1",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "bytes": 1398,
+      "sha256": "EBE66ED4E3B57F333CE1869D3173E503017937924FEECD3DB6135DA39F17ADC7"
+    },
+    {
+      "path": ".gitattributes",
+      "encoding": "Utf8",
+      "eol": "CRLF",
+      "bytes": 2989,
+      "sha256": "75FB683C2CC26B5952C7F79CEA0D94AEB1BA3C6ED33779B6C1FD6925821C5125"
+    }
+  ]
+}

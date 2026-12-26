@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "source": "external_tools/new-project",
+  "source_manifest_sha256": "4CA45DD808AF43FFD3D05141FCD69FA070ED0FC8854B22A907447AAE0AF13EC3",
+  "files": [
+    {
+      "path": "ps_scripts/Inspect-GithubRepository.ps1",
+      "source": "assets/runtime/Inspect-GithubRepository.ps1",
+      "sha256": "69FDDB452E525F396B4916AC33F9220F066BD071B3D76A5A3E98DFBDA563271F",
+      "bytes": 789
+    },
+    {
+      "path": "ps_scripts/Get-ProjectLayout.ps1",
+      "source": "assets/template-library/ps_scripts/Get-ProjectLayout.ps1",
+      "sha256": "2D003E3FC282E80383959E1ACB184F8E22D5A3AEAC9BF0AD58E6EFA04128BBB3",
+      "bytes": 547
+    },
+    {
+      "path": "ps_scripts/Project-Common.ps1",
+      "source": "assets/runtime/Project-Common.ps1",
+      "sha256": "522BD13448EADD81ECCA05462D5EE01BB4C8835A21CFB439B28BB517171AE02B",
+      "bytes": 43303
+    },
+    {
+      "path": "ps_scripts/Workflow-Access.ps1",
+      "source": "assets/runtime/Workflow-Access.ps1",
+      "sha256": "4F11E820698254133CB0976966A0871E35B885E59CA075EC7884975D74673602",
+      "bytes": 20856
+    },
+    {
+      "path": "ps_scripts/Git-AuditGithub.ps1",
+      "source": "assets/runtime/Git-AuditGithub.ps1",
+      "sha256": "A34CF9E88521C7B95CE6F33888229D2533E6A361739E0F3E1987FB4ABAF2457E",
+      "bytes": 3650
+    },
+    {
+      "path": "ps_scripts/Git-Common.ps1",
+      "source": "assets/runtime/Git-Common.ps1",
+      "sha256": "09AE72AB3E669FF104CDBEC2721A867A2B187CA1E28E5A113056A9863BC7DACA",
+      "bytes": 3345
+    },
+    {
+      "path": "ps_scripts/Git-LockPolicy.ps1",
+      "source": "assets/runtime/Git-LockPolicy.ps1",
+      "sha256": "5D9BF01527190AFB60FC67C3C4DEE8F07F5598A5235136BCFD282C9BF6DF8CCD",
+      "bytes": 1019
+    },
+    {
+      "path": "ps_scripts/Git-Untrack.ps1",
+      "source": "assets/runtime/Git-Untrack.ps1",
+      "sha256": "DA71B9410C81EF1E4BEE6F3D526BDE6D49AADF00DE0FC0E067387C2BB3EC5A1C",
+      "bytes": 1478
+    },
+    {
+      "path": "ps_scripts/Git-Project.ps1",
+      "source": "assets/runtime/Git-Project.ps1",
+      "sha256": "3E12BF864D09201194A52264A5B3F092E7FC06A2C40B5B842217CBFFA9B9CE7B",
+      "bytes": 8672
+    },
+    {
+      "path": "ps_scripts/Git-PreCommitCheck.ps1",
+      "source": "assets/runtime/Git-PreCommitCheck.ps1",
+      "sha256": "405CEE32C24CB5BD177A3736D219E3824B4DF746D07E3DFDA7C4CEF48148952D",
+      "bytes": 1006,
+      "customized": true
+    },
+    {
+      "path": "ps_scripts/Git-Diff.ps1",
+      "source": "assets/runtime/Git-Diff.ps1",
+      "sha256": "C5662471571DFA13A1AF194A8DC932D9901F358C591BFC787264A215B6D2104A",
+      "bytes": 4782
+    },
+    {
+      "path": "ps_scripts/Git-CompareGithub.ps1",
+      "source": "assets/template-library/ps_scripts/Git-CompareGithub.ps1",
+      "sha256": "426BC9179EB5DD8FD2ABEB26A3296C57490E0FF9D6A6AEA65E8925A8DA9C388F",
+      "bytes": 655
+    },
+    {
+      "path": "ps_scripts/Project-LockPolicy.ps1",
+      "source": "assets/runtime/Project-LockPolicy.ps1",
+      "sha256": "6855BE2B62B9611D0E71CE1235D121FCDDD3358F2E29863A87A53DAD37370626",
+      "bytes": 941,
+      "customized": true
+    },
+    {
+      "path": "ps_scripts/Workflow-Requests.ps1",
+      "source": "assets/runtime/Workflow-Requests.ps1",
+      "sha256": "AA1CD9CEEA2DEA4F4CB3E1476E6382D30B3D652FE19A02968EB26BA62165D95A",
+      "bytes": 6656
+    },
+    {
+      "path": "ps_scripts/Workflow-Locks.ps1",
+      "source": "assets/runtime/Workflow-Locks.ps1",
+      "sha256": "5B1DB0AEE5174D3F1EDAD2A4F4977F2C10181B973EA70B2DCA180D0196357828",
+      "bytes": 21053
+    },
+    {
+      "path": "ps_scripts/Update-ProjectManifest.ps1",
+      "source": "assets/runtime/Update-ProjectManifest.ps1",
+      "sha256": "F20E330C2B31C7EC97D30403E3D5173F1C635C66DD0C6F9C05745CBC1FB21150",
+      "bytes": 1938
+    },
+    {
+      "path": "ps_scripts/Test-ProjectLayout.ps1",
+      "source": "assets/runtime/Test-ProjectLayout.ps1",
+      "sha256": "332A9B546247229AE0266A06DCAC5C6C5F445DA8D8BA1E26F8F9DEAC4C35761A",
+      "bytes": 1332
+    },
+    {
+      "path": "ps_scripts/Run-ExternalTool.ps1",
+      "source": "assets/runtime/Run-ExternalTool.ps1",
+      "sha256": "AA044AF9E50DE92B2A14859DF71EB471D0F79985FFB33882E912925B11EB8B5F",
+      "bytes": 4776
+    },
+    {
+      "path": "ps_scripts/Read-ZipText.ps1",
+      "source": "assets/template-library/ps_scripts/Read-ZipText.ps1",
+      "sha256": "0A376ADAAF81A0572C1BCA2280676F6D7E9DDCA33F5082A0D0B3D638175378B7",
+      "bytes": 1423
+    },
+    {
+      "path": "ps_scripts/Read-Text.ps1",
+      "source": "assets/runtime/Read-Text.ps1",
+      "sha256": "C9BBB92B2E3AAB72FBB404A5B4E818AAA84EED2B1076E639A20274FA8C442CBB",
+      "bytes": 1972
+    },
+    {
+      "path": "ps_scripts/Package-Project.ps1",
+      "source": "assets/runtime/Package-Project.ps1",
+      "sha256": "2538B927750BF795D9A45151D1EFBABDF0454B1731714045D6EDFBAF0B4E4238",
+      "bytes": 1564
+    },
+    {
+      "path": "ps_scripts/Normalize-LineEndings.ps1",
+      "source": "assets/template-library/ps_scripts/Normalize-LineEndings.ps1",
+      "sha256": "C2E9D33C8071BA153F0F59024932E077B89EEFB5BA38653E3B4842DD33CD3777",
+      "bytes": 384
+    },
+    {
+      "path": "ps_scripts/Manage-ProjectProcesses.ps1",
+      "source": "assets/runtime/Manage-ProjectProcesses.ps1",
+      "sha256": "B2D4E36FFAC4E9019293AC07AF8C9515640F201EB2D6BE43F5EE522EC049B7A7",
+      "bytes": 813
+    },
+    {
+      "path": "ps_scripts/Invoke-CodexWorkflow.ps1",
+      "source": "assets/runtime/Invoke-CodexWorkflow.ps1",
+      "sha256": "D0DDA9E6A2DC6D50A2F899F0EC8A6A04A8FDFBC03196D3B7D1EA993028C2D867",
+      "bytes": 18818
+    },
+    {
+      "path": "ps_scripts/Get-FileHashes.ps1",
+      "source": "assets/runtime/Get-FileHashes.ps1",
+      "sha256": "D4F4AC8BE63B070AE91664AAD0BEB8D6853DDE173B424B2B405E23EC92EC90A7",
+      "bytes": 314
+    },
+    {
+      "path": "ps_scripts/Find-Text.ps1",
+      "source": "assets/template-library/ps_scripts/Find-Text.ps1",
+      "sha256": "260113DDBD4DF23D92EDD62D0545AB4F4C9CB96F2340747559105665A97098B7",
+      "bytes": 4358
+    },
+    {
+      "path": "ps_scripts/Find-ProjectFiles.ps1",
+      "source": "assets/template-library/ps_scripts/Find-ProjectFiles.ps1",
+      "sha256": "39E729D16B2F6FDC60F9FAD791EA8DA1747FE4D42BA9FAC2656778162C8D8D39",
+      "bytes": 359
+    },
+    {
+      "path": "ps_scripts/Extend-Project.ps1",
+      "source": "assets/runtime/Extend-Project.ps1",
+      "sha256": "45E1AD79F703D66F01EA4FDD23211336FF2A17CAC6740617444937E7CF01119D",
+      "bytes": 21077
+    },
+    {
+      "path": "ps_scripts/Edit-TextFile.ps1",
+      "source": "assets/runtime/Edit-TextFile.ps1",
+      "sha256": "ABADBCDD74560152A15711610704F9794752837AF881780164B3D0698C2F3BB0",
+      "bytes": 2913
+    },
+    {
+      "path": "ps_scripts/Delete-ProjectFiles.ps1",
+      "source": "assets/template-library/ps_scripts/Delete-ProjectFiles.ps1",
+      "sha256": "8036E47A0837795EE0C23050D3F22BD4AAB6BFFA684FE8297A25D6A73014E646",
+      "bytes": 713
+    },
+    {
+      "path": "ps_scripts/Convert-TextEncoding.ps1",
+      "source": "assets/template-library/ps_scripts/Convert-TextEncoding.ps1",
+      "sha256": "45F715888ACCD83DE54C4D18085239245DC269B4A078036C6F2984603F9EBEBD",
+      "bytes": 577
+    },
+    {
+      "path": "ps_scripts/Clear-CodexTemp.ps1",
+      "source": "assets/runtime/Clear-CodexTemp.ps1",
+      "sha256": "F78AC79A8058BAFEC3DB3126DCFEF6D7DAD6639CD37BCCF3505827AAFD03E8D4",
+      "bytes": 2600
+    },
+    {
+      "path": "ps_scripts/Check-Scripts.ps1",
+      "source": "assets/template-library/ps_scripts/Check-Scripts.ps1",
+      "sha256": "AAF3CD4A12F986E5368C314691BF49AAB2CB11312E4114A354051FDA33E467F7",
+      "bytes": 659
+    },
+    {
+      "path": "ps_scripts/Check-Project.ps1",
+      "source": "assets/runtime/Check-Project.ps1",
+      "sha256": "BCF88C683D4760F05E07935F0046ADA455B18E2FA2E0A2473575ECC1528407A3",
+      "bytes": 6093
+    },
+    {
+      "path": "ps_scripts/TextFileExtensions.txt",
+      "source": "assets/template-library/ps_scripts/TextFileExtensions.txt",
+      "sha256": "01589C4126A9AF55F125218C3622602095C1AC2B3F3D9874C9927DE990D3B88D",
+      "bytes": 49
+    }
+  ]
+}
