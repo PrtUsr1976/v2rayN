@@ -39,10 +39,10 @@ Behavior:
 
 ## TUN startup retry and fallback
 
-On Windows, when TUN is enabled with Xray or sing-box, the custom startup logic observes the newly started core process.
+On Windows, when TUN is enabled with Xray or sing-box, the custom startup logic observes the process responsible for TUN. This can be the main core or a separate TUN pre-core used with a custom profile.
 
 - The default observation period is 20 seconds.
-- If the core exits during the observation period, startup is retried.
+- If no process is created or the core exits during the observation period, startup is retried.
 - A maximum of three attempts is made.
 - The pause between attempts is five seconds.
 - If TUN is disabled manually during observation or the retry delay, the pending sequence is cancelled.
@@ -56,22 +56,45 @@ TunStartObservationSeconds=20
 
 Accepted values are 20–300 seconds. Missing or invalid values are replaced with the default value of 20 seconds.
 
+A successful observation means that the watched process stayed running for the configured period. It does not check the TUN interface, routes or end-to-end connectivity. The startup path no longer removes Wintun devices with `pnputil /remove-device` before launching the core.
+
+## Custom Xray/HAPP JSON profiles
+
+When importing a full Xray JSON configuration, the application detects the first SOCKS inbound with a valid port (1–65535) and retains it as the pre-SOCKS port. Array imports perform the same detection for each configuration. An explicitly supplied import port takes precedence; otherwise the detected port is preserved.
+
+For a custom profile that uses a separate TUN pre-core, startup proceeds in this order:
+
+1. Start the main core with the custom configuration.
+2. Wait for the proxy port used by the pre-core, for up to five seconds.
+3. Start and observe the TUN pre-core, with up to three attempts and five-second pauses.
+4. If startup fails, stop the processes, disable TUN, save the setting and restart the selected profile without TUN.
+
+Disabling TUN during observation or a retry delay cancels the pending sequence. The processes are stopped so the queued reload without TUN can continue.
+
+## Core reload queue and process shutdown
+
+Reload requests carry a sequence number, source, selected profile ID and TUN state. While a reload is active, only the latest pending request is kept. Before execution, a request is discarded if its profile or TUN state no longer matches the current selection. This applies to startup, manual reloads, profile changes, settings changes and subscription/update notifications.
+
+When stopping a core, the application sends a termination request and waits for process exit for up to five seconds. If that wait times out and the process is still running, it attempts termination again and logs the result; startup can continue even if the old process has not exited.
+
 ## Diagnostics
 
 Check the v2rayN log for messages related to:
 
 - application startup and the parsed `-tundelay` value;
 - delayed TUN activation;
-- proxy-core start and stop operations;
+- reload request numbers and sources, queued/replaced requests and `discarded as stale` messages;
+- core load numbers, main/pre-core types and process IDs;
+- proxy-core start and stop operations, stop duration, exit codes and termination timeouts;
 - TUN attempt numbers and observation results;
 - retry delays and cancellation;
 - fallback startup without TUN;
 - TUN initialization or process-exit errors;
 - subscription request headers.
 
-## Custom subscription headers
+## HWID and custom subscription headers
 
-The application can load HTTP headers for subscription requests from the `agent_v` file. This is useful when a subscription service requires device or client headers.
+The application reads the subscription HWID and other HTTP headers from `hwid` next to the executable, falling back to `agent_v` only when `hwid` is absent. An `x_hwid` or `x-hwid` entry is sent as the `x-hwid` HTTP header. This supports subscription services that require a device identifier or client headers.
 
 Supported keys include:
 
@@ -83,7 +106,11 @@ x_ver_os=10.0.17763
 x_device_model=VirtualBox
 ```
 
-By default, the file is read from the application directory. The `V2RAYN_AGENT_V_PATH` environment variable can specify another path.
+Both files accept UTF-8 text with `key=value` or whitespace-separated `key value` entries, blank lines, and comments beginning with `;` or `#`. Header names may use underscores or hyphens; the last duplicate key wins without case sensitivity. A custom User-Agent is passed unchanged to both HTTP download paths.
+
+The `V2RAYN_AGENT_V_PATH` environment variable can select a different file or directory. If it specifies a directory, the same `hwid`-first priority applies. Relative paths are resolved from the application directory, and environment variables in the configured path are expanded.
+
+Request diagnostics log the server origin without the URL path, user information or query string. Authorization, cookie, API-key, token and secret headers recognized by the logger are masked. See [the README](../README.md) for the header mapping and examples.
 
 ## Scope and status
 
